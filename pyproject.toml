@@ -1,0 +1,9 @@
+[project]
+name = "emotion-recognition"
+version = "0.1.0"
+description = "Прототип API анализа эмоций на видео"
+requires-python = ">=3.13,<3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
