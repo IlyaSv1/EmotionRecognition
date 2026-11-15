@@ -100,6 +100,15 @@ python -m venv .venv
 Активация окружения не обязательна. В Linux/macOS вместо `.venv\Scripts\python.exe`
 используйте `.venv/bin/python`.
 
+Используется только пакет `opencv-python`: такой же пакет требуется ML-библиотеке
+EmotiEffLib. Одновременная установка с `opencv-python-headless` приводит к перекрытию
+файлов модуля `cv2`. Если окружение создано до этой замены, переустановите OpenCV:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip uninstall -y opencv-python opencv-python-headless
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
 Откройте [Swagger UI](http://127.0.0.1:8000/docs). Проверка работоспособности:
 `GET /api/health`. До добавления frontend корневая страница перенаправляет в Swagger.
 Для frontend предусмотрены `app/static/index.html` и раздача ресурсов по `/static`.
