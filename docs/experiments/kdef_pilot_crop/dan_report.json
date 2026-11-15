@@ -1,0 +1,160 @@
+{
+  "model": "dan",
+  "dataset": "KDEF original: 7 posed colour expressions, session A frontal, 30 subjects (default)",
+  "evaluation_mode": "shared_yunet_face_prep_crop",
+  "manifest": "D:\\Projects\\emotion-ml-test\\data\\kdef_pilot\\crop\\manifest.csv",
+  "n_manifest": 210,
+  "n_duplicates_excluded": 0,
+  "n_used_unique": 210,
+  "per_class_unique": {
+    "angry": 30,
+    "disgust": 30,
+    "fear": 30,
+    "happy": 30,
+    "neutral": 30,
+    "sad": 30,
+    "surprise": 30
+  },
+  "batch_size": 4,
+  "python": "3.13.1",
+  "created_utc": "2026-11-13T16:26:04.772148+00:00",
+  "inference_plus_preprocessing_and_image_io_seconds": 5.091,
+  "latency_is_not_comparable_to_smoke_test_ms": true,
+  "limitations": [
+    "Pilot: 30 subjects x 7 expressions (if default preparation was used), not proof of 98% accuracy.",
+    "KDEF photographs are posed, studio-lit, and front-facing, not natural video frames.",
+    "Same source identities across all seven expression classes; do not treat images as independent subjects.",
+    "KDEF might occur in undisclosed model pretraining: no strict train/test disjointness guarantee.",
+    "Crops from YuNet; in crop mode NO five-point alignment, aligned mode is separate.",
+    "FER classifier-specific resizing/normalization still applies.",
+    "KDEF is non-commercial scientific research only; NEVER redistribute its pictures.",
+    "Exact duplicate image bytes skipped consistently across all models."
+  ],
+  "predictions_csv": "D:\\Projects\\emotion-ml-test\\results\\kdef_pilot_crop\\dan_predictions.csv",
+  "mapping_verified": true,
+  "metrics": {
+    "n_unique": 210,
+    "n_success": 210,
+    "n_failed": 0,
+    "coverage": 1.0,
+    "accuracy_all_samples_failures_as_errors": 0.538095,
+    "accuracy_only_successfully_processed": 0.538095,
+    "macro_f1_all_7_classes_failures_as_fn": 0.512441,
+    "per_class": {
+      "angry": {
+        "precision": 0.395833,
+        "recall": 0.633333,
+        "f1": 0.487179,
+        "support": 30
+      },
+      "disgust": {
+        "precision": 0.413793,
+        "recall": 0.4,
+        "f1": 0.40678,
+        "support": 30
+      },
+      "fear": {
+        "precision": 0.5,
+        "recall": 0.133333,
+        "f1": 0.210526,
+        "support": 30
+      },
+      "happy": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.666667,
+        "support": 30
+      },
+      "neutral": {
+        "precision": 0.833333,
+        "recall": 0.333333,
+        "f1": 0.47619,
+        "support": 30
+      },
+      "sad": {
+        "precision": 0.479167,
+        "recall": 0.766667,
+        "f1": 0.589744,
+        "support": 30
+      },
+      "surprise": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "support": 30
+      }
+    },
+    "confusion_matrix": {
+      "angry": {
+        "angry": 19,
+        "disgust": 8,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 1,
+        "sad": 1,
+        "surprise": 1,
+        "ERROR": 0
+      },
+      "disgust": {
+        "angry": 12,
+        "disgust": 12,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 6,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "fear": {
+        "angry": 2,
+        "disgust": 2,
+        "fear": 4,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 4,
+        "surprise": 18,
+        "ERROR": 0
+      },
+      "happy": {
+        "angry": 9,
+        "disgust": 2,
+        "fear": 2,
+        "happy": 15,
+        "neutral": 1,
+        "sad": 1,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "neutral": {
+        "angry": 5,
+        "disgust": 0,
+        "fear": 1,
+        "happy": 0,
+        "neutral": 10,
+        "sad": 13,
+        "surprise": 1,
+        "ERROR": 0
+      },
+      "sad": {
+        "angry": 1,
+        "disgust": 5,
+        "fear": 1,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 23,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "surprise": {
+        "angry": 0,
+        "disgust": 0,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 0,
+        "surprise": 30,
+        "ERROR": 0
+      }
+    }
+  }
+}

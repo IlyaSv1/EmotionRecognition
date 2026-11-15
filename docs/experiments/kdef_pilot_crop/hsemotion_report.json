@@ -1,0 +1,160 @@
+{
+  "model": "hsemotion",
+  "dataset": "KDEF original: 7 posed colour expressions, session A frontal, 30 subjects (default)",
+  "evaluation_mode": "shared_yunet_face_prep_crop",
+  "manifest": "D:\\Projects\\emotion-ml-test\\data\\kdef_pilot\\crop\\manifest.csv",
+  "n_manifest": 210,
+  "n_duplicates_excluded": 0,
+  "n_used_unique": 210,
+  "per_class_unique": {
+    "angry": 30,
+    "disgust": 30,
+    "fear": 30,
+    "happy": 30,
+    "neutral": 30,
+    "sad": 30,
+    "surprise": 30
+  },
+  "batch_size": 4,
+  "python": "3.13.1",
+  "created_utc": "2026-11-13T16:22:23.136603+00:00",
+  "inference_plus_preprocessing_and_image_io_seconds": 8.912,
+  "latency_is_not_comparable_to_smoke_test_ms": true,
+  "limitations": [
+    "Pilot: 30 subjects x 7 expressions (if default preparation was used), not proof of 98% accuracy.",
+    "KDEF photographs are posed, studio-lit, and front-facing, not natural video frames.",
+    "Same source identities across all seven expression classes; do not treat images as independent subjects.",
+    "KDEF might occur in undisclosed model pretraining: no strict train/test disjointness guarantee.",
+    "Crops from YuNet; in crop mode NO five-point alignment, aligned mode is separate.",
+    "FER classifier-specific resizing/normalization still applies.",
+    "KDEF is non-commercial scientific research only; NEVER redistribute its pictures.",
+    "Exact duplicate image bytes skipped consistently across all models."
+  ],
+  "predictions_csv": "D:\\Projects\\emotion-ml-test\\results\\kdef_pilot_crop\\hsemotion_predictions.csv",
+  "mapping_verified": true,
+  "metrics": {
+    "n_unique": 210,
+    "n_success": 210,
+    "n_failed": 0,
+    "coverage": 1.0,
+    "accuracy_all_samples_failures_as_errors": 0.87619,
+    "accuracy_only_successfully_processed": 0.87619,
+    "macro_f1_all_7_classes_failures_as_fn": 0.874762,
+    "per_class": {
+      "angry": {
+        "precision": 0.96,
+        "recall": 0.8,
+        "f1": 0.872727,
+        "support": 30
+      },
+      "disgust": {
+        "precision": 0.833333,
+        "recall": 1.0,
+        "f1": 0.909091,
+        "support": 30
+      },
+      "fear": {
+        "precision": 0.692308,
+        "recall": 0.9,
+        "f1": 0.782609,
+        "support": 30
+      },
+      "happy": {
+        "precision": 1.0,
+        "recall": 0.933333,
+        "f1": 0.965517,
+        "support": 30
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 0.966667,
+        "f1": 0.983051,
+        "support": 30
+      },
+      "sad": {
+        "precision": 0.903226,
+        "recall": 0.933333,
+        "f1": 0.918033,
+        "support": 30
+      },
+      "surprise": {
+        "precision": 0.818182,
+        "recall": 0.6,
+        "f1": 0.692308,
+        "support": 30
+      }
+    },
+    "confusion_matrix": {
+      "angry": {
+        "angry": 24,
+        "disgust": 4,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 1,
+        "surprise": 1,
+        "ERROR": 0
+      },
+      "disgust": {
+        "angry": 0,
+        "disgust": 30,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 0,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "fear": {
+        "angry": 0,
+        "disgust": 1,
+        "fear": 27,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 0,
+        "surprise": 2,
+        "ERROR": 0
+      },
+      "happy": {
+        "angry": 0,
+        "disgust": 0,
+        "fear": 0,
+        "happy": 28,
+        "neutral": 0,
+        "sad": 1,
+        "surprise": 1,
+        "ERROR": 0
+      },
+      "neutral": {
+        "angry": 0,
+        "disgust": 0,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 29,
+        "sad": 1,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "sad": {
+        "angry": 1,
+        "disgust": 1,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 28,
+        "surprise": 0,
+        "ERROR": 0
+      },
+      "surprise": {
+        "angry": 0,
+        "disgust": 0,
+        "fear": 12,
+        "happy": 0,
+        "neutral": 0,
+        "sad": 0,
+        "surprise": 18,
+        "ERROR": 0
+      }
+    }
+  }
+}

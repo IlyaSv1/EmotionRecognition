@@ -1,0 +1,38 @@
+{
+  "model": "poster_v2",
+  "dataset": "KDEF original: 7 posed colour expressions, session A frontal, 30 subjects (default)",
+  "evaluation_mode": "shared_yunet_face_prep_crop",
+  "manifest": "D:\\Projects\\emotion-ml-test\\data\\kdef_pilot\\crop\\manifest.csv",
+  "n_manifest": 210,
+  "n_duplicates_excluded": 0,
+  "n_used_unique": 210,
+  "per_class_unique": {
+    "angry": 30,
+    "disgust": 30,
+    "fear": 30,
+    "happy": 30,
+    "neutral": 30,
+    "sad": 30,
+    "surprise": 30
+  },
+  "batch_size": 4,
+  "python": "3.13.1",
+  "created_utc": "2026-11-13T16:28:47.704391+00:00",
+  "inference_plus_preprocessing_and_image_io_seconds": 16.668,
+  "latency_is_not_comparable_to_smoke_test_ms": true,
+  "limitations": [
+    "Pilot: 30 subjects x 7 expressions (if default preparation was used), not proof of 98% accuracy.",
+    "KDEF photographs are posed, studio-lit, and front-facing, not natural video frames.",
+    "Same source identities across all seven expression classes; do not treat images as independent subjects.",
+    "KDEF might occur in undisclosed model pretraining: no strict train/test disjointness guarantee.",
+    "Crops from YuNet; in crop mode NO five-point alignment, aligned mode is separate.",
+    "FER classifier-specific resizing/normalization still applies.",
+    "KDEF is non-commercial scientific research only; NEVER redistribute its pictures.",
+    "Exact duplicate image bytes skipped consistently across all models."
+  ],
+  "predictions_csv": "D:\\Projects\\emotion-ml-test\\results\\kdef_pilot_crop\\poster_v2_predictions.csv",
+  "mapping_verified": false,
+  "metrics": null,
+  "reason": "Checkpoint class_index -> emotion mapping not verified. Saved raw indices only.",
+  "n_success": 210
+}
