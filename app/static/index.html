@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный анализ эмоций человека по видеопотоку">
+  <title>EmotionRecognition — анализ эмоций</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Считываем эмоции.</h1>
+      <p class="hero-copy">Программный комплекс для распознавания эмоций человека в режиме реального времени на основе анализа видеопотока и/или аудиопотока — данных с видеокамер.</p>
+      <div class="hero-meta" aria-label="Особенности системы">
+        <details class="emotion-details">
+          <summary class="emotion-summary">
+            <span><b>7</b> классов эмоций</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+          </summary>
+          <div class="emotion-menu">
+            <div class="emotion-menu-head">
+              <div><span>Модель распознаёт</span><strong>Базовые эмоциональные состояния</strong></div>
+              <small>Нажмите повторно, чтобы свернуть</small>
+            </div>
+            <div class="emotion-list">
+              <div class="emotion-item"><i class="emotion-dot neutral"></i><div><strong>Нейтральность</strong><span>Спокойное выражение без ярко выраженной эмоции</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot happy"></i><div><strong>Радость</strong><span>Улыбка и положительное эмоциональное состояние</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot sad"></i><div><strong>Грусть</strong><span>Пониженное настроение и печальное выражение</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot angry"></i><div><strong>Гнев</strong><span>Раздражение, напряжение или недовольство</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot fear"></i><div><strong>Страх</strong><span>Тревога и реакция на возможную угрозу</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot disgust"></i><div><strong>Отвращение</strong><span>Неприятие или выраженная негативная реакция</span></div></div>
+              <div class="emotion-item"><i class="emotion-dot surprise"></i><div><strong>Удивление</strong><span>Реакция на неожиданное событие</span></div></div>
+            </div>
+            <nav class="emotion-docs" aria-label="Документация распознавания эмоций">
+              <a href="/docs">API документация <span>↗</span></a>
+              <a href="https://github.com/IlyaSv1/EmotionRecognition/blob/main/docs/contracts.md" target="_blank" rel="noopener">Контракт данных <span>↗</span></a>
+              <a href="https://github.com/IlyaSv1/EmotionRecognition/blob/main/docs/ml.md" target="_blank" rel="noopener">Описание ML-модели <span>↗</span></a>
+            </nav>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Анализ медиаконтента">
+      <div class="panel upload-panel" id="upload-panel">
+        <div class="panel-head">
+          <div>
+            <span class="step-number">01</span>
+            <h2 id="source-title">Исходное видео</h2>
+          </div>
+          <button class="text-button is-hidden" id="replace-button" type="button">Заменить файл</button>
+        </div>
+
+        <div class="media-switch" role="group" aria-label="Тип медиаконтента">
+          <button class="media-option active" type="button" data-mode="video" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h7A2.5 2.5 0 0 1 16 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="m16 10 4-2v8l-4-2"/></svg>
+            Видео
+          </button>
+          <button class="media-option" type="button" data-mode="audio" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+            Аудио / музыка
+          </button>
+        </div>
+
+        <input type="file" id="file-input" accept="video/mp4,.mp4" hidden>
+        <button class="dropzone" id="dropzone" type="button">
+          <span class="scanner-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          </span>
+          <strong id="drop-title">Перетащите видео сюда</strong>
+          <span>или нажмите, чтобы выбрать файл</span>
+          <small id="drop-requirements">MP4 · H.264 · до 100 МиБ · до 60 секунд</small>
+        </button>
+
+        <div class="file-card is-hidden" id="file-card">
+          <div class="file-preview">
+            <video id="source-preview" muted playsinline></video>
+            <div class="audio-visual is-hidden" id="audio-visual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <audio class="is-hidden" id="source-audio" controls preload="metadata"></audio>
+            <span class="video-badge" id="format-badge">MP4</span>
+          </div>
+          <div class="file-info">
+            <strong id="file-name"></strong>
+            <span id="file-details"></span>
+            <div class="file-meter"><span id="file-meter-value"></span></div>
+          </div>
+          <span class="file-ok" aria-label="Файл выбран">
+            <svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17.5 8"/></svg>
+          </span>
+        </div>
+
+        <div class="message is-hidden" id="message" role="alert"></div>
+
+        <button class="primary-button" id="analyze-button" type="button" disabled>
+          <span>Начать анализ</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+
+      <div class="flow-line" aria-hidden="true">
+        <span></span><i></i><i></i><i></i>
+      </div>
+
+      <div class="panel result-panel" id="result-panel">
+        <div class="panel-head">
+          <div>
+            <span class="step-number">02</span>
+            <h2>Результат анализа</h2>
+          </div>
+          <span class="result-status waiting" id="result-status">Ожидает файл</span>
+        </div>
+
+        <div class="empty-result" id="empty-result">
+          <div class="face-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <div class="face-outline"><i></i><b></b></div>
+          </div>
+          <strong>Здесь появится результат</strong>
+          <p>Мы покажем размеченное видео и данные по каждому обнаруженному лицу.</p>
+        </div>
+
+        <div class="processing is-hidden" id="processing" aria-live="polite">
+          <div class="radar" aria-hidden="true"><span></span><i></i></div>
+          <div>
+            <strong id="processing-title">Подготавливаем видео</strong>
+            <p id="processing-copy">Проверяем формат и параметры файла…</p>
+            <div class="progress-track"><span id="progress-value"></span></div>
+            <small id="progress-label">0 кадров обработано</small>
+          </div>
+        </div>
+
+        <div class="result-content is-hidden" id="result-content">
+          <div class="result-video-wrap">
+            <video id="result-video" controls playsinline preload="metadata"></video>
+            <span class="ai-badge"><i></i> AI analysis</span>
+          </div>
+
+          <div class="result-summary">
+            <div><span>Кадров</span><strong id="frames-count">—</strong></div>
+            <div><span>Лиц найдено</span><strong id="faces-count">—</strong></div>
+            <div><span>Частота анализа</span><strong id="analysis-fps">—</strong></div>
+          </div>
+
+          <div class="emotion-strip" id="emotion-strip" aria-label="Распределение эмоций"></div>
+
+          <div class="download-row">
+            <a class="secondary-button" id="video-download" download>
+              <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+              Скачать видео
+            </a>
+            <a class="secondary-button" id="json-download" download>
+              <svg viewBox="0 0 24 24"><path d="M8 9 5 12l3 3m8-6 3 3-3 3m-5.5 2 3-10"/></svg>
+              Скачать JSON
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-note">
+      <div class="privacy-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.2 7 10 4.2-1.8 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div><strong>Данные остаются внутри системы</strong><span>Обработка выполняется локально. Видео не передаётся во внешние облачные сервисы.</span></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>EmotionRecognition · исследовательский прототип</span>
+    <a href="/docs">API документация <span>↗</span></a>
+    <div class="eyebrow footer-label"><span>Локальная AI-система</span><i></i><span>v0.1</span></div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
