@@ -34,7 +34,7 @@ def wait_for_job(client, job_id):
 
 
 def test_upload_analyze_download_and_range(tmp_path, valid_video):
-    with TestClient(create_app(Settings(storage_dir=tmp_path))) as client:
+    with TestClient(create_app(Settings(storage_dir=tmp_path), StubAnalyzer())) as client:
         assert client.get("/api/health").json() == {"status": "ok"}
         assert client.get("/openapi.json").status_code == 200
         job_id = submit(client, valid_video)
@@ -66,7 +66,7 @@ def test_upload_analyze_download_and_range(tmp_path, valid_video):
     ("video.mp4", b"a" * 1025, 413, "FILE_TOO_LARGE"),
 ])
 def test_upload_errors_clean_partial_files(tmp_path, filename, data, status, code):
-    with TestClient(create_app(Settings(storage_dir=tmp_path, max_upload_bytes=1024))) as client:
+    with TestClient(create_app(Settings(storage_dir=tmp_path, max_upload_bytes=1024), StubAnalyzer())) as client:
         response = upload(client, data, filename)
         assert response.status_code == status
         assert response.json()["detail"]["code"] == code
@@ -82,14 +82,14 @@ def test_upload_errors_clean_partial_files(tmp_path, filename, data, status, cod
 ])
 def test_validate_real_video_parameters(tmp_path, video_factory, options, status, code):
     data = video_factory(**options)
-    with TestClient(create_app(Settings(storage_dir=tmp_path))) as client:
+    with TestClient(create_app(Settings(storage_dir=tmp_path), StubAnalyzer())) as client:
         response = upload(client, data)
         assert response.status_code == status, response.text
         assert response.json()["detail"]["code"] == code
 
 
 def test_unknown_identifiers_and_invalid_request(tmp_path):
-    with TestClient(create_app(Settings(storage_dir=tmp_path))) as client:
+    with TestClient(create_app(Settings(storage_dir=tmp_path), StubAnalyzer())) as client:
         assert client.post("/api/jobs", json={"video_id": str(uuid4())}).status_code == 404
         assert client.post("/api/jobs", json={"video_id": "invalid"}).status_code == 422
         for suffix in ("", "/result", "/video"):
@@ -141,10 +141,75 @@ def test_restart_invalidates_ids_and_only_cleans_managed_files(tmp_path, valid_v
     settings = Settings(storage_dir=tmp_path)
     unrelated = tmp_path / "keep.txt"
     unrelated.write_text("Не удалять", encoding="utf-8")
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings, StubAnalyzer())) as client:
         job_id = submit(client, valid_video)
         assert wait_for_job(client, job_id)["status"] == "completed"
         assert list(tmp_path.glob("result_*.mp4"))
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings, StubAnalyzer())) as client:
         assert client.get(f"/api/jobs/{job_id}").status_code == 404
         assert list(tmp_path.iterdir()) == [unrelated]
+
+
+@pytest.mark.parametrize("has_faces", [True, False])
+def test_default_model_pipeline(tmp_path, valid_video, monkeypatch, has_faces):
+    import app.ml
+    from app.video import FaceDetector
+
+    calls = []
+
+    def detect(self, frame):
+        return [([10, 20, 50, 60], frame[20:60, 10:50].copy())] if has_faces else []
+
+    def predict(crops):
+        assert len(crops) == 1
+        assert crops[0].shape == (40, 40, 3)
+        # Сгенерированный ролик синий: до ML сохраняется порядок BGR.
+        assert crops[0][0, 0, 0] > 200 and crops[0][0, 0, 2] < 20
+        calls.append(crops)
+        return [{"emotion": "happy", "confidence": 0.75}]
+
+    monkeypatch.setattr(FaceDetector, "detect", detect)
+    monkeypatch.setattr(app.ml, "predict", predict)
+    with TestClient(create_app(Settings(storage_dir=tmp_path))) as client:
+        job_id = submit(client, valid_video)
+        state = wait_for_job(client, job_id)
+        assert state["status"] == "completed", state
+        result = client.get(state["result_url"]).json()
+        assert result["analysis_mode"] == "model"
+        assert [frame["timestamp_ms"] for frame in result["frames"]] == [0, 500, 1000]
+        expected = [{"bbox": [10, 20, 50, 60], "emotion": "happy", "confidence": 0.75}]
+        assert all(frame["faces"] == (expected if has_faces else []) for frame in result["frames"])
+        assert len(calls) == (3 if has_faces else 0)
+        output = client.get(state["video_url"])
+        assert output.status_code == 200
+        assert b"ftyp" in output.content[:32]
+        partial = client.get(state["video_url"], headers={"Range": "bytes=0-31"})
+        assert partial.status_code == 206
+        assert partial.content == output.content[:32]
+
+
+def test_model_failure_cleans_result_and_next_job_succeeds(tmp_path, valid_video, monkeypatch):
+    import app.ml
+    from app.video import FaceDetector
+
+    monkeypatch.setattr(FaceDetector, "detect", lambda self, frame: [([0, 0, 40, 40], frame[:40, :40])])
+    calls = 0
+
+    def predict(crops):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise RuntimeError("Модель недоступна")
+        return [{"emotion": "neutral", "confidence": 0.6} for _ in crops]
+
+    monkeypatch.setattr(app.ml, "predict", predict)
+    with TestClient(create_app(Settings(storage_dir=tmp_path))) as client:
+        failed_id = submit(client, valid_video)
+        state = wait_for_job(client, failed_id)
+        assert state["status"] == "failed"
+        assert state["error"]["code"] == "ANALYSIS_FAILED"
+        assert state["result_url"] is None and state["video_url"] is None
+        assert not list(tmp_path.glob(f"result_{failed_id.replace('-', '')}.*"))
+        assert client.get(f"/api/jobs/{failed_id}/result").status_code == 409
+        next_id = submit(client, valid_video)
+        assert wait_for_job(client, next_id)["status"] == "completed"

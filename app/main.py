@@ -7,7 +7,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.analysis import Analyzer, StubAnalyzer
+from app.analysis import Analyzer, VideoAnalyzer
 from app.config import Settings
 from app.media import MediaError, inspect_video
 from app.schemas import AnalysisResult, JobCreate, JobCreated, JobStatus, JobView, VideoCreated
@@ -18,12 +18,20 @@ def fail(status: int, code: str, message: str) -> None:
     raise HTTPException(status, detail={"code": code, "message": message})
 
 
+def _model_analyzer() -> VideoAnalyzer:
+    # ML импортируется при запуске сервера, а веса — при первом лице в видео.
+    from app.ml import predict
+
+    return VideoAnalyzer(predict)
+
+
 def create_app(settings: Settings | None = None, analyzer: Analyzer | None = None) -> FastAPI:
     settings = settings or Settings()
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        service = JobService(settings, analyzer if analyzer is not None else StubAnalyzer())
+        selected = analyzer if analyzer is not None else await asyncio.to_thread(_model_analyzer)
+        service = JobService(settings, selected)
         await asyncio.to_thread(service.prepare_storage)
         application.state.service = service
         worker = asyncio.create_task(service.run())
