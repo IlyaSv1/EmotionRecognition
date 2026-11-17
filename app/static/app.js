@@ -31,8 +31,7 @@ const elements = {
   facesCount: $("#faces-count"),
   analysisFps: $("#analysis-fps"),
   emotionStrip: $("#emotion-strip"),
-  videoDownload: $("#video-download"),
-  jsonDownload: $("#json-download"),
+  newUpload: $("#new-upload-button"),
 };
 
 const emotionLabels = {
@@ -46,9 +45,12 @@ const emotionLabels = {
 };
 
 let selectedFile = null;
-let previewUrl = null;
 let activeRun = 0;
 let mediaMode = "video";
+const mediaSelections = {
+  video: null,
+  audio: null,
+};
 
 const mediaConfig = {
   video: {
@@ -77,9 +79,10 @@ function formatBytes(bytes) {
   return `${value.toLocaleString("ru-RU", { maximumFractionDigits: index ? 1 : 0 })} ${units[index]}`;
 }
 
-function showMessage(text) {
+function showMessage(text, type = "error") {
   elements.message.textContent = text;
   elements.message.classList.toggle("is-hidden", !text);
+  elements.message.classList.toggle("warning", Boolean(text) && type === "warning");
 }
 
 function apiError(payload, fallback) {
@@ -116,11 +119,9 @@ function resetResult() {
   elements.resultVideo.load();
 }
 
-function resetFile() {
+function clearSourceDisplay() {
   selectedFile = null;
   elements.input.value = "";
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = null;
   elements.preview.removeAttribute("src");
   elements.audioPreview.removeAttribute("src");
   elements.preview.load();
@@ -130,8 +131,29 @@ function resetFile() {
   elements.replace.classList.add("is-hidden");
   elements.analyze.disabled = true;
   elements.analyze.querySelector("span").textContent = "Начать анализ";
-  showMessage("");
-  resetResult();
+}
+
+function showSourceSelection(selection) {
+  const { file, url } = selection;
+  const extension = file.name.toLowerCase().split(".").pop();
+  const isAudio = mediaMode === "audio";
+  selectedFile = file;
+  elements.preview.classList.toggle("is-hidden", isAudio);
+  elements.audioPreview.classList.toggle("is-hidden", !isAudio);
+  elements.audioVisual.classList.toggle("is-hidden", !isAudio);
+  if (isAudio) elements.audioPreview.src = url;
+  else elements.preview.src = url;
+  elements.formatBadge.textContent = extension.toUpperCase();
+  elements.fileName.textContent = file.name;
+  elements.fileDetails.textContent = isAudio
+    ? `${formatBytes(file.size)} · доступно для прослушивания`
+    : `${formatBytes(file.size)} · готово к анализу`;
+  elements.meter.style.width = `${Math.max(4, Math.min(100, file.size / (100 * 1024 * 1024) * 100))}%`;
+  elements.dropzone.classList.add("is-hidden");
+  elements.fileCard.classList.remove("is-hidden");
+  elements.replace.classList.remove("is-hidden");
+  elements.analyze.disabled = isAudio;
+  elements.analyze.querySelector("span").textContent = "Начать анализ";
 }
 
 function setMediaMode(mode) {
@@ -147,9 +169,16 @@ function setMediaMode(mode) {
   elements.sourceTitle.textContent = config.title;
   elements.dropTitle.textContent = config.dropTitle;
   elements.dropRequirements.textContent = config.requirements;
-  resetFile();
+  elements.input.value = "";
+  activeRun += 1;
+  showMessage("");
+  const selection = mediaSelections[mode];
+  if (selection) showSourceSelection(selection);
+  else clearSourceDisplay();
   if (mode === "audio") {
-    showMessage("Аудиофайл можно выбрать и прослушать. Для распознавания эмоций требуется подключение отдельной аудиомодели к backend.");
+    showMessage(selection
+      ? "Аудио выбрано. Распознавание станет доступно после подключения аудиомодели к backend."
+      : "Аудиофайл можно выбрать и прослушать. Для распознавания эмоций требуется подключение отдельной аудиомодели к backend.");
   }
 }
 
@@ -176,27 +205,13 @@ function selectFile(file) {
     return;
   }
 
-  selectedFile = file;
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = URL.createObjectURL(file);
-  const isAudio = mediaMode === "audio";
-  elements.preview.classList.toggle("is-hidden", isAudio);
-  elements.audioPreview.classList.toggle("is-hidden", !isAudio);
-  elements.audioVisual.classList.toggle("is-hidden", !isAudio);
-  if (isAudio) elements.audioPreview.src = previewUrl;
-  else elements.preview.src = previewUrl;
-  elements.formatBadge.textContent = extension.toUpperCase();
-  elements.fileName.textContent = file.name;
-  elements.fileDetails.textContent = isAudio
-    ? `${formatBytes(file.size)} · доступно для прослушивания`
-    : `${formatBytes(file.size)} · готово к анализу`;
-  elements.meter.style.width = `${Math.max(4, Math.min(100, file.size / (100 * 1024 * 1024) * 100))}%`;
-  elements.dropzone.classList.add("is-hidden");
-  elements.fileCard.classList.remove("is-hidden");
-  elements.replace.classList.remove("is-hidden");
-  elements.analyze.disabled = isAudio;
+  const previousSelection = mediaSelections[mediaMode];
+  if (previousSelection) URL.revokeObjectURL(previousSelection.url);
+  const selection = { file, url: URL.createObjectURL(file) };
+  mediaSelections[mediaMode] = selection;
+  showSourceSelection(selection);
   resetResult();
-  if (isAudio) showMessage("Аудио выбрано. Распознавание станет доступно после подключения аудиомодели к backend.");
+  if (mediaMode === "audio") showMessage("Аудио выбрано. Распознавание станет доступно после подключения аудиомодели к backend.");
 }
 
 function openPicker() {
@@ -206,10 +221,17 @@ function openPicker() {
 
 elements.dropzone.addEventListener("click", openPicker);
 elements.replace.addEventListener("click", openPicker);
+elements.newUpload.addEventListener("click", openPicker);
 elements.input.addEventListener("change", () => selectFile(elements.input.files[0]));
 for (const option of elements.mediaOptions) {
   option.addEventListener("click", () => setMediaMode(option.dataset.mode));
 }
+
+window.addEventListener("beforeunload", () => {
+  for (const selection of Object.values(mediaSelections)) {
+    if (selection) URL.revokeObjectURL(selection.url);
+  }
+});
 
 for (const eventName of ["dragenter", "dragover"]) {
   elements.dropzone.addEventListener(eventName, (event) => {
@@ -237,10 +259,9 @@ function showProcessing(title, copy) {
 
 function setProgress(job) {
   const processed = job.processed_frames || 0;
-  const total = job.total_frames;
-  const percent = total ? Math.min(100, processed / total * 100) : Math.min(88, 12 + processed * 2.5);
-  elements.progress.style.width = `${percent}%`;
-  elements.progressLabel.textContent = total ? `${processed} из ${total} кадров` : `${processed} кадров обработано`;
+  elements.progress.classList.add("indeterminate");
+  elements.progress.style.removeProperty("width");
+  elements.progressLabel.textContent = `${processed} кадров обработано`;
   if (job.status === "queued") {
     elements.processingTitle.textContent = "Задача в очереди";
     elements.processingCopy.textContent = "Анализ начнётся сразу после освобождения обработчика.";
@@ -252,10 +273,16 @@ function setProgress(job) {
 
 function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
+function assertActiveRun(runId) {
+  if (runId !== activeRun) throw new Error("Анализ отменён.");
+}
+
 async function pollJob(jobId, runId) {
   while (runId === activeRun) {
     const response = await request(`/api/jobs/${jobId}`, undefined, "Не удалось получить состояние анализа.");
+    assertActiveRun(runId);
     const job = await response.json();
+    assertActiveRun(runId);
     setProgress(job);
     if (job.status === "completed") return job;
     if (job.status === "failed") throw new Error(job.error?.message || "Не удалось обработать видео.");
@@ -264,7 +291,7 @@ async function pollJob(jobId, runId) {
   throw new Error("Анализ отменён.");
 }
 
-function renderResult(job, data) {
+function renderResult(job, data, isStub = false) {
   const faces = data.frames.reduce((sum, frame) => sum + frame.faces.length, 0);
   const emotionCounts = {};
   for (const frame of data.frames) {
@@ -273,14 +300,12 @@ function renderResult(job, data) {
 
   elements.processing.classList.add("is-hidden");
   elements.result.classList.remove("is-hidden");
-  elements.resultStatus.className = "result-status done";
-  elements.resultStatus.textContent = "Готово";
+  elements.resultStatus.className = `result-status ${isStub ? "warning" : "done"}`;
+  elements.resultStatus.textContent = isStub ? "Режим заглушки" : "Готово";
   elements.resultVideo.src = job.video_url;
   elements.framesCount.textContent = data.frames.length.toLocaleString("ru-RU");
   elements.facesCount.textContent = faces.toLocaleString("ru-RU");
   elements.analysisFps.textContent = `${data.analysis_fps} FPS`;
-  elements.videoDownload.href = job.video_url;
-  elements.jsonDownload.href = job.result_url;
   elements.emotionStrip.innerHTML = "";
 
   const entries = Object.entries(emotionCounts).sort((a, b) => b[1] - a[1]);
@@ -312,27 +337,36 @@ elements.analyze.addEventListener("click", async () => {
   elements.analyze.querySelector("span").textContent = "Анализируем…";
   elements.replace.disabled = true;
   showProcessing("Загружаем видео", "Безопасно передаём файл локальному обработчику…");
-  elements.progress.style.width = "7%";
+  elements.progress.classList.add("indeterminate");
+  elements.progress.style.removeProperty("width");
   elements.progressLabel.textContent = "Загрузка файла";
 
   try {
     const formData = new FormData();
     formData.append("file", selectedFile, selectedFile.name);
     const uploadResponse = await request("/api/videos", { method: "POST", body: formData }, "Не удалось загрузить видео.");
+    assertActiveRun(runId);
     const { video_id: videoId } = await uploadResponse.json();
+    assertActiveRun(runId);
     const jobResponse = await request("/api/jobs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ video_id: videoId }),
     }, "Не удалось запустить анализ.");
+    assertActiveRun(runId);
     const { job_id: jobId } = await jobResponse.json();
+    assertActiveRun(runId);
     const job = await pollJob(jobId, runId);
+    assertActiveRun(runId);
     const resultResponse = await request(job.result_url, undefined, "Не удалось загрузить результат.");
+    assertActiveRun(runId);
     const data = await resultResponse.json();
-    if (data.analysis_mode === "stub") {
-      throw new Error("Backend запущен в режиме заглушки. Перезапустите сервер и загрузите видео заново.");
+    assertActiveRun(runId);
+    const isStub = data.analysis_mode === "stub";
+    renderResult(job, data, isStub);
+    if (isStub) {
+      showMessage("Показан демонстрационный результат заглушки. Реальное распознавание эмоций не выполнялось.", "warning");
     }
-    renderResult(job, data);
   } catch (error) {
     if (runId !== activeRun) return;
     elements.processing.classList.add("is-hidden");
@@ -349,4 +383,3 @@ elements.analyze.addEventListener("click", async () => {
     }
   }
 });
-

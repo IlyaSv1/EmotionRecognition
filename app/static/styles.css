@@ -121,6 +121,7 @@ h2 { margin: 0; font-family: var(--display); font-size: 15px; font-weight: 500; 
 .primary-button:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.06); }
 .primary-button:disabled { opacity: .28; cursor: not-allowed; }
 .message { margin-top: 14px; padding: 11px 13px; border: 1px solid rgba(255,131,104,.25); border-radius: 10px; color: #ffb3a2; background: rgba(255,131,104,.08); font-size: 11px; line-height: 1.5; }
+.message.warning { color: #f2d680; border-color: rgba(242,214,128,.25); background: rgba(242,214,128,.08); }
 
 .flow-line { position: relative; display: flex; align-items: center; justify-content: center; }
 .flow-line > span { width: 100%; height: 1px; background: var(--line-bright); }
@@ -132,6 +133,7 @@ h2 { margin: 0; font-family: var(--display); font-size: 15px; font-weight: 500; 
 .result-status.processing-state { color: #f2d680; border-color: rgba(242,214,128,.22); background: rgba(242,214,128,.06); }
 .result-status.done { color: var(--lime); border-color: rgba(200,240,90,.22); background: var(--lime-soft); }
 .result-status.error { color: var(--coral); border-color: rgba(255,131,104,.22); background: rgba(255,131,104,.06); }
+.result-status.warning { color: #f2d680; border-color: rgba(242,214,128,.22); background: rgba(242,214,128,.06); }
 .empty-result { min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .empty-result > strong { margin-top: 25px; font-size: 13px; }
 .empty-result p { max-width: 280px; margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
@@ -153,6 +155,8 @@ h2 { margin: 0; font-family: var(--display); font-size: 15px; font-weight: 500; 
 @keyframes scan { to { transform: rotate(360deg); } }
 .progress-track { height: 3px; margin: 22px 0 9px; overflow: hidden; background: rgba(255,255,255,.08); }
 .progress-track span { display: block; width: 12%; height: 100%; background: var(--lime); transition: width .35s ease; }
+.progress-track span.indeterminate { width: 35%; animation: indeterminate-progress 1.2s ease-in-out infinite; }
+@keyframes indeterminate-progress { from { transform: translateX(-110%); } to { transform: translateX(300%); } }
 .processing small { color: #65706c; font-size: 9px; }
 
 .result-video-wrap { position: relative; height: 248px; overflow: hidden; border-radius: 13px; background: #030506; }
@@ -167,9 +171,10 @@ h2 { margin: 0; font-family: var(--display); font-size: 15px; font-weight: 500; 
 .emotion-chip { flex: 1; min-width: 0; padding: 8px 4px; border-radius: 7px; background: rgba(255,255,255,.035); text-align: center; }
 .emotion-chip b { display: block; color: var(--lime); font-size: 10px; }.emotion-chip span { display: block; overflow: hidden; margin-top: 3px; color: var(--muted); font-size: 7px; text-overflow: ellipsis; text-transform: uppercase; }
 .download-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.secondary-button { height: 43px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-bright); border-radius: 9px; font-size: 10px; transition: border-color .2s, background .2s; }
+.secondary-button { height: 43px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-bright); border-radius: 9px; color: inherit; background: transparent; cursor: pointer; font-size: 10px; transition: border-color .2s, background .2s; }
 .secondary-button:hover { border-color: var(--lime); background: var(--lime-soft); }
 .secondary-button svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.new-upload-button { grid-column: 1 / -1; }
 
 .privacy-note { display: flex; align-items: center; gap: 17px; margin-top: 28px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16,21,24,.55); }
 .privacy-icon { flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; color: var(--lime); border-radius: 10px; background: var(--lime-soft); }
