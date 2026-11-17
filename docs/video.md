@@ -53,8 +53,9 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,pix_fmt,avg_frame_ra
 
 Backend может передать `VideoAnalyzer(predict)` из `app/analysis.py` в
 `create_app(analyzer=...)`, где `predict` импортируется из `app.ml`.
-Анализатор реализует общий интерфейс `Analyzer`. API по умолчанию использует заглушку
-до выполнения интеграции в задаче #2.
+Анализатор реализует общий интерфейс `Analyzer`. API уже использует эту связку по умолчанию:
+обычный запуск `uvicorn app.main:app` выполняет реальное распознавание.
+Заглушка доступна только при явной передаче `StubAnalyzer()` в `create_app`.
 
 Веса [YuNet 2023mar](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)
 и MIT-лицензия находятся в `app/models/`. Классификатор получает исходные вырезки BGR.
