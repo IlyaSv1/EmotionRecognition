@@ -27,6 +27,8 @@ const elements = {
   result: $("#result-content"),
   resultStatus: $("#result-status"),
   resultVideo: $("#result-video"),
+  videoDownload: $("#video-download"),
+  jsonDownload: $("#json-download"),
   framesCount: $("#frames-count"),
   facesCount: $("#faces-count"),
   analysisFps: $("#analysis-fps"),
@@ -110,6 +112,7 @@ async function request(url, options, fallback) {
 
 function resetResult() {
   activeRun += 1;
+  elements.replace.disabled = false;
   elements.empty.classList.remove("is-hidden");
   elements.processing.classList.add("is-hidden");
   elements.result.classList.add("is-hidden");
@@ -117,6 +120,8 @@ function resetResult() {
   elements.resultStatus.textContent = "Ожидает файл";
   elements.resultVideo.removeAttribute("src");
   elements.resultVideo.load();
+  elements.videoDownload.removeAttribute("href");
+  elements.jsonDownload.removeAttribute("href");
 }
 
 function clearSourceDisplay() {
@@ -170,7 +175,7 @@ function setMediaMode(mode) {
   elements.dropTitle.textContent = config.dropTitle;
   elements.dropRequirements.textContent = config.requirements;
   elements.input.value = "";
-  activeRun += 1;
+  resetResult();
   showMessage("");
   const selection = mediaSelections[mode];
   if (selection) showSourceSelection(selection);
@@ -215,7 +220,7 @@ function selectFile(file) {
 }
 
 function openPicker() {
-  if (!elements.analyze.disabled && elements.analyze.dataset.running === "true") return;
+  if (elements.replace.disabled) return;
   elements.input.click();
 }
 
@@ -303,6 +308,8 @@ function renderResult(job, data, isStub = false) {
   elements.resultStatus.className = `result-status ${isStub ? "warning" : "done"}`;
   elements.resultStatus.textContent = isStub ? "Режим заглушки" : "Готово";
   elements.resultVideo.src = job.video_url;
+  elements.videoDownload.href = job.video_url;
+  elements.jsonDownload.href = job.result_url;
   elements.framesCount.textContent = data.frames.length.toLocaleString("ru-RU");
   elements.facesCount.textContent = faces.toLocaleString("ru-RU");
   elements.analysisFps.textContent = `${data.analysis_fps} FPS`;
@@ -330,10 +337,10 @@ function renderResult(job, data, isStub = false) {
 
 elements.analyze.addEventListener("click", async () => {
   if (!selectedFile) return;
-  const runId = ++activeRun;
+  resetResult();
+  const runId = activeRun;
   showMessage("");
   elements.analyze.disabled = true;
-  elements.analyze.dataset.running = "true";
   elements.analyze.querySelector("span").textContent = "Анализируем…";
   elements.replace.disabled = true;
   showProcessing("Загружаем видео", "Безопасно передаём файл локальному обработчику…");
@@ -377,7 +384,6 @@ elements.analyze.addEventListener("click", async () => {
   } finally {
     if (runId === activeRun) {
       elements.analyze.disabled = false;
-      elements.analyze.dataset.running = "false";
       elements.analyze.querySelector("span").textContent = "Запустить повторно";
       elements.replace.disabled = false;
     }
