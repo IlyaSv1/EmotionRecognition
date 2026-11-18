@@ -1,0 +1,13 @@
+{
+  "video": "utemo_disgust_actor4_003.mp4",
+  "annotator": "SuvorovOleg19",
+  "annotated_at": "2026-11-18",
+  "fps": null,
+  "frame_sampling": "start / peak / end",
+  "faces": [
+    {"frame_id": 0, "timestamp_ms": null, "bbox": [781, 252, 1086, 602], "emotion": "neutral"},
+    {"frame_id": 68, "timestamp_ms": null, "bbox": [794, 251, 1082, 633], "emotion": "disgust"},
+    {"frame_id": 101, "timestamp_ms": null, "bbox": [778, 246, 1088, 625], "emotion": "disgust"}
+  ],
+  "ambiguous": []
+}
