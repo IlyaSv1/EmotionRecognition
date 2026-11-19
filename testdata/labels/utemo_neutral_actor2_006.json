@@ -1,0 +1,13 @@
+{
+  "video": "utemo_neutral_actor2_006.mp4",
+  "annotator": "SuvorovOleg19",
+  "annotated_at": "2026-11-18",
+  "fps": null,
+  "frame_sampling": "start / peak / end",
+  "faces": [
+    {"frame_id": 0, "timestamp_ms": null, "bbox": [856, 427, 1136, 824], "emotion": "neutral"},
+    {"frame_id": 76, "timestamp_ms": null, "bbox": [855, 432, 1151, 837], "emotion": "neutral"},
+    {"frame_id": 101, "timestamp_ms": null, "bbox": [849, 435, 1142, 824], "emotion": "neutral"}
+  ],
+  "ambiguous": []
+}
