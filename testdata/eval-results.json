@@ -1,0 +1,55 @@
+{
+  "n_evaluated_faces": 24,
+  "accuracy_matched": 0.8333,
+  "macro_f1_matched": 0.597,
+  "detection_recall": 0.8889,
+  "false_positives": 0,
+  "end_to_end_accuracy_all_gt": 0.7407,
+  "per_video": {
+    "utemo_angry_actor7_001.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_angry_actor8_002.mp4": {
+      "gt": 3,
+      "matched": 1,
+      "fp": 0
+    },
+    "utemo_disgust_actor4_003.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_disgust_actor9_004.mp4": {
+      "gt": 3,
+      "matched": 2,
+      "fp": 0
+    },
+    "utemo_neutral_actor1_005.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_neutral_actor2_006.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_sad_actor2_008.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_sad_actor8_007.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    },
+    "utemo_surprise_actor3_009.mp4": {
+      "gt": 3,
+      "matched": 3,
+      "fp": 0
+    }
+  }
+}
