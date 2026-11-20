@@ -1,30 +1,28 @@
 #!/usr/bin/env python3
-"""Оценка качества: матчинг bbox по IoU, accuracy, macro-F1, recall, FP, end-to-end."""
+"""Оценка качества: матчинг bbox по IoU, accuracy, macro-F1, recall, FP, end-to-end.
+Умеет сопоставлять frame_id из ручной разметки с timestamp_ms из предсказаний системы.
+"""
 import argparse
 import json
 from pathlib import Path
 from collections import defaultdict
 
 IOU_THRESHOLD = 0.5
-
+TIME_TOLERANCE_MS = 250  # допуск для поиска ближайшего кадра (система шагает по 500 мс)
 
 def iou(box_a, box_b):
-    """IoU для двух рамок [x1, y1, x2, y2]."""
     ax1, ay1, ax2, ay2 = box_a
     bx1, by1, bx2, by2 = box_b
     ix1, iy1 = max(ax1, bx1), max(ay1, by1)
     ix2, iy2 = min(ax2, bx2), min(ay2, by2)
     iw, ih = max(0, ix2 - ix1), max(0, iy2 - iy1)
     inter = iw * ih
-    if inter == 0:
-        return 0.0
+    if inter == 0: return 0.0
     area_a = max(0, ax2 - ax1) * max(0, ay2 - ay1)
     area_b = max(0, bx2 - bx1) * max(0, by2 - by1)
     return inter / (area_a + area_b - inter)
 
-
 def match_faces(pred_faces, gt_faces, thr=IOU_THRESHOLD):
-    """Greedy-матчинг 1:1 по убыванию IoU. Возвращает (пары, непокрытые gt, лишние pred)."""
     candidates = []
     for i, p in enumerate(pred_faces):
         for j, g in enumerate(gt_faces):
@@ -32,22 +30,17 @@ def match_faces(pred_faces, gt_faces, thr=IOU_THRESHOLD):
             if score >= thr:
                 candidates.append((score, i, j))
     candidates.sort(reverse=True)
-
     used_pred, used_gt, pairs = set(), set(), []
     for score, i, j in candidates:
-        if i in used_pred or j in used_gt:
-            continue
+        if i in used_pred or j in used_gt: continue
         used_pred.add(i)
         used_gt.add(j)
         pairs.append((i, j))
-
     unmatched_gt = [j for j in range(len(gt_faces)) if j not in used_gt]
     unmatched_pred = [i for i in range(len(pred_faces)) if i not in used_pred]
     return pairs, unmatched_gt, unmatched_pred
 
-
 def macro_f1(y_true, y_pred, labels):
-    """Macro-F1: усреднение F1 по классам (без учёта дисбаланса)."""
     f1_scores = []
     for label in labels:
         tp = sum(1 for t, p in zip(y_true, y_pred) if t == label and p == label)
@@ -59,8 +52,7 @@ def macro_f1(y_true, y_pred, labels):
         f1_scores.append(f1)
     return sum(f1_scores) / len(f1_scores) if f1_scores else 0.0
 
-
-def evaluate(pred_dir, label_dir):
+def evaluate(pred_dir, label_dir, fps=30):
     y_true, y_pred = [], []
     total_gt, total_matched, total_fp = 0, 0, 0
     per_video = {}
@@ -76,7 +68,10 @@ def evaluate(pred_dir, label_dir):
             continue
 
         pred_data = json.loads(pred_path.read_text(encoding="utf-8"))
-        pred_by_frame = {f["frame_id"]: f.get("faces", []) for f in pred_data.get("frames", [])}
+        
+        # Индексируем предсказания по timestamp_ms
+        pred_by_time = {f["timestamp_ms"]: f.get("faces", []) for f in pred_data.get("frames", [])}
+        pred_times = sorted(pred_by_time.keys())
 
         gt_by_frame = defaultdict(list)
         for face in gt_data["faces"]:
@@ -84,7 +79,23 @@ def evaluate(pred_dir, label_dir):
 
         v_gt, v_matched, v_fp = 0, 0, 0
         for frame_id, gt_faces in gt_by_frame.items():
-            pred_faces = pred_by_frame.get(frame_id, [])
+            # Пересчитываем frame_id в timestamp_ms
+            target_time = int((frame_id / fps) * 1000)
+            
+            # Ищем ближайший timestamp в предсказаниях
+            closest_time = None
+            min_diff = float('inf')
+            for pt in pred_times:
+                diff = abs(pt - target_time)
+                if diff < min_diff:
+                    min_diff = diff
+                    closest_time = pt
+            
+            # Если нашли в пределах допуска — берем эти лица
+            pred_faces = []
+            if closest_time is not None and min_diff <= TIME_TOLERANCE_MS:
+                pred_faces = pred_by_time[closest_time]
+            
             pairs, unmatched_gt, unmatched_pred = match_faces(pred_faces, gt_faces)
 
             v_gt += len(gt_faces)
@@ -116,22 +127,21 @@ def evaluate(pred_dir, label_dir):
         "per_video": per_video,
     }
 
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pred-dir", required=True, help="папка с JSON предсказаний системы")
     parser.add_argument("--label-dir", required=True, help="папка с ручной разметкой")
+    parser.add_argument("--fps", type=float, default=30.0, help="FPS исходного видео (по умолчанию 30)")
     parser.add_argument("--out", default="docs/eval-results.json", help="куда сохранить результат")
     args = parser.parse_args()
 
-    results = evaluate(args.pred_dir, args.label_dir)
+    results = evaluate(args.pred_dir, args.label_dir, fps=args.fps)
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(json.dumps(results, ensure_ascii=False, indent=2))
-
 
 if __name__ == "__main__":
     main()
