@@ -6,8 +6,8 @@
   "frame_sampling": "start / peak / end",
   "faces": [
     {"frame_id": 0, "timestamp_ms": null, "bbox": [781, 252, 1086, 602], "emotion": "neutral"},
-    {"frame_id": 68, "timestamp_ms": null, "bbox": [794, 251, 1082, 633], "emotion": "disgust"},
-    {"frame_id": 101, "timestamp_ms": null, "bbox": [778, 246, 1088, 625], "emotion": "disgust"}
+    {"frame_id": 60, "timestamp_ms": null, "bbox": [794, 251, 1082, 633], "emotion": "disgust"},
+    {"frame_id": 92, "timestamp_ms": null, "bbox": [778, 246, 1088, 625], "emotion": "disgust"}
   ],
   "ambiguous": []
 }

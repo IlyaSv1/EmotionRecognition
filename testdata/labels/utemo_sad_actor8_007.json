@@ -5,9 +5,9 @@
   "fps": null,
   "frame_sampling": "start / peak / end",
   "faces": [
-    {"frame_id": 0, "timestamp_ms": null, "bbox": [793, 362, 1143, 785], "emotion": "neutral"},
+    {"frame_id": 16, "timestamp_ms": null, "bbox": [793, 362, 1143, 785], "emotion": "sad"},
     {"frame_id": 119, "timestamp_ms": null, "bbox": [782, 361, 1135, 812], "emotion": "sad"},
-    {"frame_id": 146, "timestamp_ms": null, "bbox": [787, 360, 1140, 819], "emotion": "neutral"}
+    {"frame_id": 136, "timestamp_ms": null, "bbox": [787, 360, 1140, 819], "emotion": "sad"}
   ],
   "ambiguous": []
 }

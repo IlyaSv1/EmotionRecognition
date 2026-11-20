@@ -7,7 +7,7 @@
   "faces": [
     {"frame_id": 0, "timestamp_ms": null, "bbox": [739, 410, 1091, 851], "emotion": "neutral"},
     {"frame_id": 58, "timestamp_ms": null, "bbox": [763, 408, 1097, 868], "emotion": "neutral"},
-    {"frame_id": 116, "timestamp_ms": null, "bbox": [771, 398, 1097, 856], "emotion": "neutral"}
+    {"frame_id": 105, "timestamp_ms": null, "bbox": [771, 398, 1097, 856], "emotion": "neutral"}
   ],
   "ambiguous": []
 }
