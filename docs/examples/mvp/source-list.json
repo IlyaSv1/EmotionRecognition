@@ -1,0 +1,113 @@
+{
+  "items": [
+    {
+      "source_id": "00000001-1111-4111-8111-111111111111",
+      "name": "Тестовая камера 1",
+      "kind": "video",
+      "state": "running",
+      "run_id": "33333333-3333-4333-8333-333333333333",
+      "analysis_fps": 2.0,
+      "error": null,
+      "result_age_ms": 100,
+      "stale": false,
+      "stats": {
+        "decoded_frames": 31,
+        "selected_frames": 3,
+        "processed_frames": 3,
+        "dropped_frames": 0,
+        "reconnects": 0
+      },
+      "latest_result": {
+        "source_id": "00000001-1111-4111-8111-111111111111",
+        "run_id": "33333333-3333-4333-8333-333333333333",
+        "sequence": 30,
+        "timestamp_ms": 1000,
+        "media_timestamp_ms": 1000,
+        "captured_at": "2026-11-21T10:00:01.000Z",
+        "processed_at": "2026-11-21T10:00:01.050Z",
+        "processing_latency_ms": 50.0,
+        "width": 1280,
+        "height": 720,
+        "faces": [
+          {
+            "bbox": [
+              100,
+              80,
+              220,
+              240
+            ],
+            "emotion": "happy",
+            "confidence": 0.83
+          }
+        ],
+        "preview_url": "/api/sources/00000001-1111-4111-8111-111111111111/preview?run_id=33333333-3333-4333-8333-333333333333&sequence=30"
+      }
+    },
+    {
+      "source_id": "00000002-1111-4111-8111-111111111111",
+      "name": "Тестовая камера 2",
+      "kind": "video",
+      "state": "stopped",
+      "run_id": null,
+      "analysis_fps": 2.0,
+      "error": null,
+      "result_age_ms": null,
+      "stale": true,
+      "stats": {
+        "decoded_frames": 0,
+        "selected_frames": 0,
+        "processed_frames": 0,
+        "dropped_frames": 0,
+        "reconnects": 0
+      },
+      "latest_result": null
+    },
+    {
+      "source_id": "00000003-1111-4111-8111-111111111111",
+      "name": "Тестовая камера 3",
+      "kind": "video",
+      "state": "reconnecting",
+      "run_id": "33333333-3333-4333-8333-333333333333",
+      "analysis_fps": 2.0,
+      "error": {
+        "code": "READ_TIMEOUT",
+        "message": "Нет новых кадров от источника.",
+        "retryable": true
+      },
+      "result_age_ms": 6000,
+      "stale": true,
+      "stats": {
+        "decoded_frames": 31,
+        "selected_frames": 3,
+        "processed_frames": 3,
+        "dropped_frames": 0,
+        "reconnects": 1
+      },
+      "latest_result": {
+        "source_id": "00000003-1111-4111-8111-111111111111",
+        "run_id": "33333333-3333-4333-8333-333333333333",
+        "sequence": 30,
+        "timestamp_ms": 1000,
+        "media_timestamp_ms": 1000,
+        "captured_at": "2026-11-21T10:00:01.000Z",
+        "processed_at": "2026-11-21T10:00:01.050Z",
+        "processing_latency_ms": 50.0,
+        "width": 1280,
+        "height": 720,
+        "faces": [
+          {
+            "bbox": [
+              100,
+              80,
+              220,
+              240
+            ],
+            "emotion": "happy",
+            "confidence": 0.83
+          }
+        ],
+        "preview_url": "/api/sources/00000003-1111-4111-8111-111111111111/preview?run_id=33333333-3333-4333-8333-333333333333&sequence=30"
+      }
+    }
+  ]
+}
