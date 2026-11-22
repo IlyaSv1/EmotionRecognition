@@ -6,7 +6,7 @@
   "frame_sampling": "start / peak / end",
   "faces": [
     {"frame_id": 0, "timestamp_ms": null, "bbox": [811, 311, 1118, 710], "emotion": "sad"},
-    {"frame_id": 141, "timestamp_ms": null, "bbox": [820, 308, 1156, 717], "emotion": "sad"},
+    {"frame_id": 136, "timestamp_ms": null, "bbox": [807, 330, 1134, 728], "emotion": "sad"},
     {"frame_id": 165, "timestamp_ms": null, "bbox": [805, 308, 1122, 720], "emotion": "sad"}
   ],
   "ambiguous": []
