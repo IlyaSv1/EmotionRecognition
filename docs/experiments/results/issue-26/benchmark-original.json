@@ -1,0 +1,401 @@
+{
+  "mode": "original",
+  "created_utc": "2026-11-27T17:10:34.854229+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 8,
+    "torch_interop_threads": 8,
+    "opencv": "5.0.0",
+    "opencv_threads": 16,
+    "cuda_available": false,
+    "inference_device": "cpu"
+  },
+  "input": {
+    "video": "mixkit_neutral_011.mp4",
+    "video_sha256": "e3ae937d4e249587b5cae7b5ae52097a2127686da7b2fa640bb26f72426afe7a",
+    "video_info": {
+      "width": 1080,
+      "height": 1920,
+      "duration_ms": 16099
+    },
+    "analysis_fps": 2,
+    "crop_sha256": "0ca03ded59a620971f917ce3a34bbf62e721d53e3934e2977d5be4b64d2e259c",
+    "crop_locations": [
+      {
+        "timestamp_ms": 0,
+        "bbox": [
+          342,
+          278,
+          626,
+          644
+        ]
+      },
+      {
+        "timestamp_ms": 500,
+        "bbox": [
+          371,
+          290,
+          651,
+          648
+        ]
+      },
+      {
+        "timestamp_ms": 1001,
+        "bbox": [
+          369,
+          308,
+          632,
+          659
+        ]
+      },
+      {
+        "timestamp_ms": 1502,
+        "bbox": [
+          379,
+          304,
+          662,
+          662
+        ]
+      },
+      {
+        "timestamp_ms": 2002,
+        "bbox": [
+          385,
+          302,
+          666,
+          655
+        ]
+      },
+      {
+        "timestamp_ms": 2502,
+        "bbox": [
+          393,
+          308,
+          703,
+          666
+        ]
+      },
+      {
+        "timestamp_ms": 3003,
+        "bbox": [
+          398,
+          275,
+          685,
+          654
+        ]
+      },
+      {
+        "timestamp_ms": 3504,
+        "bbox": [
+          405,
+          280,
+          697,
+          652
+        ]
+      },
+      {
+        "timestamp_ms": 4004,
+        "bbox": [
+          390,
+          283,
+          687,
+          666
+        ]
+      },
+      {
+        "timestamp_ms": 4504,
+        "bbox": [
+          404,
+          263,
+          702,
+          649
+        ]
+      },
+      {
+        "timestamp_ms": 5005,
+        "bbox": [
+          427,
+          284,
+          726,
+          680
+        ]
+      },
+      {
+        "timestamp_ms": 5506,
+        "bbox": [
+          426,
+          287,
+          729,
+          679
+        ]
+      }
+    ],
+    "crop_shapes": [
+      [
+        366,
+        284,
+        3
+      ],
+      [
+        358,
+        280,
+        3
+      ],
+      [
+        351,
+        263,
+        3
+      ],
+      [
+        358,
+        283,
+        3
+      ],
+      [
+        353,
+        281,
+        3
+      ],
+      [
+        358,
+        310,
+        3
+      ],
+      [
+        379,
+        287,
+        3
+      ],
+      [
+        372,
+        292,
+        3
+      ],
+      [
+        383,
+        297,
+        3
+      ],
+      [
+        386,
+        298,
+        3
+      ],
+      [
+        396,
+        299,
+        3
+      ],
+      [
+        392,
+        303,
+        3
+      ]
+    ]
+  },
+  "classifier_sha256": null,
+  "first_predict_including_model_load": {
+    "wall_seconds": 0.9533808999694884,
+    "cpu_seconds": 1.34375
+  },
+  "protocol": {
+    "warmup_calls_per_batch": 3,
+    "timed_calls_per_batch": 24,
+    "batch_sizes": [
+      1,
+      4
+    ],
+    "video_repeats": 3,
+    "p95": "nearest rank, per predict call",
+    "cpu_scope": "Python process only; video wall includes FFmpeg, CPU excludes child processes",
+    "ram_scope": "lifetime peak Python process RSS/working set including imports and crop preparation; cumulative across phases"
+  },
+  "ml": {
+    "1": {
+      "calls": 24,
+      "units_processed": 24,
+      "wall_seconds": 1.4087023999309167,
+      "cpu_seconds_python_process": 11.265625,
+      "mean_call_ms": 58.695933330454864,
+      "median_call_ms": 59.119499986991286,
+      "p95_call_ms_nearest_rank": 64.67380002140999,
+      "units_per_second": 17.03695542875271,
+      "cpu_percent_one_logical_core": 799.7164625085093,
+      "cpu_percent_of_logical_capacity": 49.98227890678183,
+      "process_lifetime_peak_rss_mib": 653.46484375,
+      "wall_samples_seconds": [
+        0.061953999975230545,
+        0.06082900002365932,
+        0.05792279995512217,
+        0.06210129999089986,
+        0.06308259995421395,
+        0.06467380002140999,
+        0.05922830000054091,
+        0.06037060002563521,
+        0.06088920001639053,
+        0.05716890003532171,
+        0.05539709998993203,
+        0.05998759996145964,
+        0.05901069997344166,
+        0.054754699987825006,
+        0.05421889998251572,
+        0.05586669995682314,
+        0.05180000001564622,
+        0.05926670000189915,
+        0.06568649999098852,
+        0.061248600017279387,
+        0.05295530002331361,
+        0.05495110002811998,
+        0.05764489999273792,
+        0.057693100010510534
+      ],
+      "cpu_samples_seconds": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.484375,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.375,
+        0.5,
+        0.484375,
+        0.375,
+        0.5,
+        0.375,
+        0.484375,
+        0.375,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.375,
+        0.5,
+        0.4375
+      ]
+    },
+    "4": {
+      "calls": 24,
+      "units_processed": 96,
+      "wall_seconds": 6.034420800220687,
+      "cpu_seconds_python_process": 47.875,
+      "mean_call_ms": 251.4342000091953,
+      "median_call_ms": 244.36810001498088,
+      "p95_call_ms_nearest_rank": 309.10430004587397,
+      "units_per_second": 15.908734769787541,
+      "cpu_percent_one_logical_core": 793.365288649561,
+      "cpu_percent_of_logical_capacity": 49.58533054059756,
+      "process_lifetime_peak_rss_mib": 1183.90234375,
+      "wall_samples_seconds": [
+        0.2698073000065051,
+        0.27031890000216663,
+        0.26015909999841824,
+        0.30910430004587397,
+        0.34534200001508,
+        0.24966859997948632,
+        0.24806210002861917,
+        0.24006310000550002,
+        0.24637920001987368,
+        0.25047720002476126,
+        0.2423570000100881,
+        0.23887100000865757,
+        0.23797959997318685,
+        0.24903820001054555,
+        0.24079900002107024,
+        0.22820240003056824,
+        0.232668399985414,
+        0.2378580000367947,
+        0.25089839997235686,
+        0.23933420004323125,
+        0.23558269999921322,
+        0.22972699999809265,
+        0.23305410001194105,
+        0.24866899999324232
+      ],
+      "cpu_samples_seconds": [
+        2.125,
+        2.21875,
+        2.0,
+        2.390625,
+        2.734375,
+        1.984375,
+        1.90625,
+        1.9375,
+        1.921875,
+        2.0,
+        1.96875,
+        1.875,
+        1.875,
+        2.0,
+        2.0,
+        1.75,
+        1.875,
+        1.859375,
+        1.984375,
+        2.03125,
+        1.828125,
+        1.828125,
+        1.8125,
+        1.96875
+      ]
+    }
+  },
+  "video_runs": [
+    {
+      "wall_seconds": 7.383893900027033,
+      "cpu_seconds_python_process": 78.40625,
+      "frames": 33,
+      "faces": 33,
+      "frames_per_second": 4.4691866441741785,
+      "process_lifetime_peak_rss_mib": 1436.734375
+    },
+    {
+      "wall_seconds": 7.377302099950612,
+      "cpu_seconds_python_process": 77.0,
+      "frames": 33,
+      "faces": 33,
+      "frames_per_second": 4.473179971879005,
+      "process_lifetime_peak_rss_mib": 1436.734375
+    },
+    {
+      "wall_seconds": 7.390095200040378,
+      "cpu_seconds_python_process": 77.265625,
+      "frames": 33,
+      "faces": 33,
+      "frames_per_second": 4.46543638569361,
+      "process_lifetime_peak_rss_mib": 1436.734375
+    }
+  ],
+  "video_summary": {
+    "calls": 3,
+    "units_processed": 99,
+    "wall_seconds": 22.151291200018022,
+    "cpu_seconds_python_process": 232.671875,
+    "mean_call_ms": 7383.76373333934,
+    "median_call_ms": 7383.893900027033,
+    "p95_call_ms_nearest_rank": 7390.095200040378,
+    "units_per_second": 4.4692654304467565,
+    "cpu_percent_one_logical_core": 1050.3761288633625,
+    "cpu_percent_of_logical_capacity": 65.64850805396016,
+    "process_lifetime_peak_rss_mib": 1436.734375,
+    "wall_samples_seconds": [
+      7.383893900027033,
+      7.377302099950612,
+      7.390095200040378
+    ],
+    "cpu_samples_seconds": [
+      78.40625,
+      77.0,
+      77.265625
+    ],
+    "units": "analyzed frames",
+    "source_duration_to_wall_ratio": 2.1803243686291616
+  },
+  "process_lifetime_peak_rss_mib": 1436.734375
+}
