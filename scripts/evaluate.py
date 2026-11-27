@@ -7,11 +7,12 @@
 """
 import argparse
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 IOU_THRESHOLD = 0.5
 DEFAULT_FPS = 30000 / 1001  # 29.97, реальный fps клипов UTeMo
+CLASSES = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise")
 
 
 def iou(box_a, box_b):
@@ -66,27 +67,38 @@ def evaluate(pred_dir, label_dir, fps=DEFAULT_FPS):
     errors = []
     total_gt, total_matched, total_fp, total_off_grid = 0, 0, 0, 0
     per_video = {}
+    gt_support = Counter()
+    sampled_support = Counter()
+    label_paths = sorted(p for p in Path(label_dir).glob('*.json') if not p.name.startswith('_'))
+    if not label_paths:
+        raise ValueError(f'Нет файлов разметки: {label_dir}')
 
-    for label_path in sorted(Path(label_dir).glob('*.json')):
+    for label_path in label_paths:
         gt_data = json.loads(label_path.read_text(encoding='utf-8'))
         video_name = gt_data['video']
         video_fps = gt_data.get('fps') or fps
 
         pred_path = Path(pred_dir) / f'{Path(video_name).stem}.json'
         if not pred_path.exists():
-            print(f'[warn] нет предсказания для {video_name}, пропуск')
-            continue
+            raise FileNotFoundError(f'Нет предсказания для {video_name}: {pred_path}')
         pred_data = json.loads(pred_path.read_text(encoding='utf-8'))
 
         # Индекс кадра, который система реально проанализировала -> лица на нём
-        pred_by_frame = {
-            round(f['timestamp_ms'] * video_fps / 1000): f.get('faces', [])
-            for f in pred_data.get('frames', [])
-        }
+        pred_by_frame = {}
+        if video_name in per_video:
+            raise ValueError(f'Повторная разметка видео: {video_name}')
+        for frame in pred_data['frames']:
+            frame_id = round(frame['timestamp_ms'] * video_fps / 1000)
+            if frame_id in pred_by_frame:
+                raise ValueError(f'Повторный индекс кадра {frame_id}: {video_name}')
+            pred_by_frame[frame_id] = frame['faces']
+        if not pred_by_frame:
+            raise ValueError(f'Нет проанализированных кадров: {video_name}')
 
         gt_by_frame = defaultdict(list)
         for face in gt_data['faces']:
             gt_by_frame[face['frame_id']].append(face)
+            gt_support[face['emotion']] += 1
 
         v_gt, v_matched, v_fp, v_off = 0, 0, 0, 0
         for frame_id, gt_faces in sorted(gt_by_frame.items()):
@@ -96,6 +108,7 @@ def evaluate(pred_dir, label_dir, fps=DEFAULT_FPS):
             pred_faces = pred_by_frame[frame_id]
             pairs, _, unmatched_pred = match_faces(pred_faces, gt_faces)
             v_gt += len(gt_faces)
+            sampled_support.update(face['emotion'] for face in gt_faces)
             v_matched += len(pairs)
             v_fp += len(unmatched_pred)
             for i, j in pairs:
@@ -118,6 +131,10 @@ def evaluate(pred_dir, label_dir, fps=DEFAULT_FPS):
     mf1 = macro_f1(y_true, y_pred, labels)
     detection_recall = total_matched / total_gt if total_gt else 0.0
     end_to_end = correct / total_gt if total_gt else 0.0
+    all_gt = total_gt + total_off_grid
+    confusion_labels = list(CLASSES) + sorted((set(gt_support) | set(labels)) - set(CLASSES))
+    counts = Counter(zip(y_true, y_pred))
+    matched_support = Counter(y_true)
 
     return {
         'n_gt_total': total_gt + total_off_grid,
@@ -125,11 +142,21 @@ def evaluate(pred_dir, label_dir, fps=DEFAULT_FPS):
         'n_gt_not_on_sampled_frames': total_off_grid,
         'n_evaluated_faces': len(y_true),
         'n_correct': correct,
+        'n_missed_detection_on_sampled_frames': total_gt - total_matched,
+        'support_gt_by_class': {c: gt_support[c] for c in confusion_labels},
+        'support_sampled_gt_by_class': {c: sampled_support[c] for c in confusion_labels},
+        'support_matched_by_class': {c: matched_support[c] for c in confusion_labels},
+        'macro_f1_labels': labels,
+        'macro_f1_all7_matched': round(macro_f1(y_true, y_pred, CLASSES), 4),
+        'confusion_labels': confusion_labels,
+        'confusion_matrix_matched': [[counts[t, p] for p in confusion_labels] for t in confusion_labels],
         'accuracy_matched': round(accuracy, 4),
         'macro_f1_matched': round(mf1, 4),
         'detection_recall': round(detection_recall, 4),
         'false_positives': total_fp,
-        'end_to_end_accuracy_all_gt': round(end_to_end, 4),
+        'false_positives_scope': 'sampled frames with ground truth only',
+        'end_to_end_accuracy_sampled_gt': round(end_to_end, 4),
+        'end_to_end_accuracy_all_gt': round(correct / all_gt if all_gt else 0.0, 4),
         'classification_errors': errors,
         'per_video': per_video,
     }
