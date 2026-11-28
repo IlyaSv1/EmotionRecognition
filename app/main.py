@@ -1,49 +1,84 @@
 import asyncio
+from collections.abc import Callable
 from contextlib import asynccontextmanager
+from importlib import import_module
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.analysis import Analyzer, VideoAnalyzer
 from app.config import Settings
+from app.inference import SerializedPredict, model_predict
 from app.media import MediaError, inspect_video
 from app.schemas import AnalysisResult, JobCreate, JobCreated, JobStatus, JobView, VideoCreated
 from app.service import JobService, VideoRecord
+from app.source_api import router as sources_router
+from app.sources import SourceService, SourceServiceError
+from app.stream_types import Predict, StreamRuntimeProtocol
 
 
 def fail(status: int, code: str, message: str) -> None:
     raise HTTPException(status, detail={"code": code, "message": message})
 
 
-def _model_analyzer() -> VideoAnalyzer:
-    # ML импортируется при запуске сервера, а веса — при первом лице в видео.
-    from app.ml import predict
+def _stream_runtime(predict: Predict) -> StreamRuntimeProtocol | None:
+    try:
+        module = import_module("app.streaming")
+    except ModuleNotFoundError as exc:
+        if exc.name != "app.streaming":
+            raise
+        return None
+    return module.StreamRuntime(predict)
 
-    return VideoAnalyzer(predict)
 
-
-def create_app(settings: Settings | None = None, analyzer: Analyzer | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, analyzer: Analyzer | None = None, *,
+    predict: Predict | None = None,
+    runtime_factory: Callable[[Predict], StreamRuntimeProtocol | None] | None = None,
+) -> FastAPI:
     settings = settings or Settings()
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        selected = analyzer if analyzer is not None else await asyncio.to_thread(_model_analyzer)
+        shared_predict = SerializedPredict(predict if predict is not None else model_predict)
+        selected = analyzer if analyzer is not None else await asyncio.to_thread(VideoAnalyzer, shared_predict)
         service = JobService(settings, selected)
         await asyncio.to_thread(service.prepare_storage)
         application.state.service = service
+        runtime = await asyncio.to_thread(runtime_factory or _stream_runtime, shared_predict)
+        sources = SourceService(settings, service.videos, runtime)
+        application.state.sources = sources
         worker = asyncio.create_task(service.run())
         try:
             yield
         finally:
-            # Дождаться уже принятых задач перед остановкой; состояния не сохраняются.
-            await service.queue.join()
-            service.queue.put_nowait(None)
-            await worker
+            try:
+                await sources.close()
+            finally:
+                # Дождаться уже принятых задач перед остановкой; состояния не сохраняются.
+                await service.queue.join()
+                service.queue.put_nowait(None)
+                await worker
 
-    application = FastAPI(title="EmotionRecognition API", version="0.1.0", lifespan=lifespan)
+    application = FastAPI(title="EmotionRecognition API", version="0.2.0", lifespan=lifespan)
+    application.include_router(sources_router)
+
+    @application.exception_handler(SourceServiceError)
+    async def source_error(request: Request, exc: SourceServiceError):
+        return JSONResponse(status_code=exc.status, content={"detail": {"code": exc.code, "message": str(exc)}})
+
+    @application.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith("/api/sources"):
+            # Стандартный 422 включает input, где может находиться RTSP-пароль.
+            errors = [{key: error[key] for key in ("type", "loc", "msg")} for error in exc.errors()]
+            return JSONResponse(status_code=422, content={"detail": errors})
+        return await request_validation_exception_handler(request, exc)
 
     @application.get("/api/health", tags=["Service"])
     async def health():

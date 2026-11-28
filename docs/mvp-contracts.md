@@ -1,7 +1,10 @@
 # Контракты MVP: несколько источников
 
 Рабочее решение для задач #24–#28, срок этапа — 28.11.2026.
-Это спецификация для реализации: перечисленные ниже маршруты ещё не реализованы.
+Общие Python-типы и перечисленные ниже HTTP-маршруты реализованы в backend #24.
+Подключение реального runtime #25 и проверка потоков выполняются отдельно:
+до появления `app/streaming.py` запуск источника возвращает `503 RUNTIME_NOT_AVAILABLE`.
+Инструкция подключения компонентов — [mvp-backend.md](mvp-backend.md).
 Существующий API файлов из [контрактов прототипа](contracts.md) продолжает работать.
 Условия стенда и неизвестные параметры — в [плане окружения](mvp-environment.md).
 
@@ -46,10 +49,13 @@ Backend создаёт runtime один раз на приложение. Син
 
 ## Внутренний интерфейс видеомодуля
 
-Файл реализации: `app/streaming.py`. Следующие сигнатуры описывают ожидаемый интерфейс;
-они не означают, что модуль уже существует.
+Файл реализации runtime: `app/streaming.py` (#25, пока отсутствует).
+Общие типы реализованы в `app/stream_types.py`; следующие сигнатуры описывают
+ожидаемый интерфейс runtime.
 
 ```python
+from app.stream_types import StreamConfig
+
 class StreamRuntime:
     def __init__(self, predict): ...
     def start(self, config: StreamConfig, emit) -> None: ...
@@ -76,6 +82,9 @@ class StreamRuntime:
 - `state`: поле `state` из списка состояний ниже. `error`: поля `code`, `message`,
   `retryable`; сообщение без URL с паролем. Ошибка инференса изолируется в текущем
   источнике (`failed`); общий исполнитель продолжает обслуживать остальные.
+  Терминальное событие `failed`/`error` с `retryable=False` означает, что обработчик
+  уже завершён и ресурсы освобождены. Исключение — `STOP_TIMEOUT`: новый запуск
+  и удаление блокируются до успешной повторной остановки.
 - `frame`: поля `sequence`, `timestamp_ms`, `media_timestamp_ms`, `captured_at`,
   `received_monotonic_ns`, `completed_monotonic_ns`, `width`, `height`, `faces`,
   `preview_jpeg: bytes`, `stats`. `faces` использует существующий `FaceResult`.
@@ -164,11 +173,14 @@ RTSP-вариант: `{"name":"Камера 1","kind":"rtsp","url":"rtsp://127.0
 Статические числа и даты в примерах служат для разработки UI, не являются измерениями стенда.
 
 Ошибки используют формат прототипа `{"detail":{"code":"…","message":"…"}}`;
-ошибки схемы запроса — стандартный `422 detail` FastAPI. Коды:
+ошибки схемы запроса — массив `422 detail` FastAPI с `type`, `loc`, `msg`.
+Исходный `input` не возвращается, чтобы не раскрывать RTSP-пароли. Коды:
 
 - `404 SOURCE_NOT_FOUND`, `404 VIDEO_NOT_FOUND`;
 - `409 SOURCE_BUSY`, `409 SOURCE_LIMIT_REACHED`, `409 PREVIEW_NOT_READY`;
 - `409 PREVIEW_REPLACED`, если `run_id`/`sequence` превью уже не соответствуют последнему кадру;
+- `503 RUNTIME_NOT_AVAILABLE`, если потоковый исполнитель ещё не подключён;
+- `503 SERVICE_STOPPING`, если сервер завершает работу и не принимает создание/запуск;
 - в состоянии источника: `CONNECT_FAILED`, `READ_TIMEOUT`, `DECODE_FAILED`,
   `INFERENCE_FAILED`, `STOP_TIMEOUT` с понятным сообщением.
 
