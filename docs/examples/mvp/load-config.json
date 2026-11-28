@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Mixkit с лицом",
+    "kind": "video",
+    "file": "../../../testdata/raw/mixkit/mixkit_happy_007.mp4"
+  },
+  {
+    "name": "Mixkit без лиц",
+    "kind": "video",
+    "file": "../../../testdata/raw/mixkit/mixkit_no_people_015.mp4"
+  }
+]

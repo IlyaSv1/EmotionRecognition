@@ -13,6 +13,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Считываем эмоции.</h1>
       <p class="hero-copy">Программный комплекс для распознавания эмоций человека в режиме реального времени на основе анализа видеопотока и/или аудиопотока — данных с видеокамер.</p>
+      <p><a class="text-button" href="#streams">Перейти к потоковым источникам ↓</a></p>
       <div class="hero-meta" aria-label="Особенности системы">
         <details class="emotion-details">
           <summary class="emotion-summary">
@@ -142,7 +143,7 @@
 
           <div class="result-summary">
             <div><span>Кадров</span><strong id="frames-count">—</strong></div>
-            <div><span>Лиц найдено</span><strong id="faces-count">—</strong></div>
+            <div><span>Обнаружений лиц</span><strong id="faces-count">—</strong></div>
             <div><span>Частота анализа</span><strong id="analysis-fps">—</strong></div>
           </div>
 
@@ -166,6 +167,39 @@
       </div>
     </section>
 
+    <section class="panel stream-panel" id="streams" aria-labelledby="stream-heading">
+      <h2 id="stream-heading">Потоковые источники</h2>
+      <form id="stream-form" class="stream-form" method="post">
+        <label>Название <input name="name" maxlength="100" required></label>
+        <label>Тип источника
+          <select name="kind"><option value="video">Видео MP4</option><option value="rtsp">Камера RTSP</option></select>
+        </label>
+        <label id="stream-file">Файл MP4 <input name="file" type="file" accept="video/mp4,.mp4" required></label>
+        <label id="stream-url" hidden>Адрес RTSP <input name="url" type="password" autocomplete="off" disabled></label>
+        <button class="secondary-button" type="submit">Добавить источник</button>
+      </form>
+      <p class="stream-error" id="stream-form-error" role="alert" hidden></p>
+      <p class="stream-error" id="stream-list-error" role="status" hidden></p>
+      <p id="stream-empty" role="status">Загружаем список источников…</p>
+      <div id="stream-list" class="stream-grid"></div>
+    </section>
+
+    <template id="stream-card">
+      <article class="stream-card">
+        <div class="stream-card-heading"><h3></h3><span class="result-status"></span></div>
+        <div class="stream-preview"><img alt="Последний обработанный кадр" hidden><span>Ожидаем кадр</span></div>
+        <p class="stream-preview-note" hidden></p>
+        <p class="stream-metrics"></p>
+        <ul class="emotion-strip stream-emotions" aria-label="Эмоции на последнем обработанном кадре" hidden></ul>
+        <p class="stream-error" role="status" hidden></p>
+        <div class="stream-actions">
+          <button class="secondary-button" data-action="start" type="button">Запустить</button>
+          <button class="secondary-button" data-action="stop" type="button">Остановить</button>
+          <button class="secondary-button" data-action="delete" type="button">Удалить</button>
+        </div>
+      </article>
+    </template>
+
     <section class="privacy-note">
       <div class="privacy-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.2 7 10 4.2-1.8 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -181,5 +215,6 @@
   </footer>
 
   <script src="/static/app.js" defer></script>
+  <script src="/static/streams.js" defer></script>
 </body>
 </html>
