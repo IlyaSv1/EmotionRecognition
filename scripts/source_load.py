@@ -279,9 +279,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="Новая папка для CSV и JSON")
     args = parser.parse_args()
     try:
-        with httpx.Client(base_url=args.base_url, timeout=30) as client:
-            if client.base_url.scheme not in {"http", "https"} or not client.base_url.host:
-                raise RunError("Укажите HTTP(S) адрес API.")
+        base_url = httpx.URL(args.base_url)
+        if base_url.scheme not in {"http", "https"} or not base_url.host:
+            raise RunError("Укажите HTTP(S) адрес API.")
+        local = base_url.host in {"localhost", "127.0.0.1", "::1"}
+        with httpx.Client(base_url=base_url, timeout=30, trust_env=not local) as client:
             selected = list(islice(cycle(list(profiles(args.config))), args.count))
             args.output.mkdir(parents=True)
             return run(client, selected, args.duration, args.interval, args.output, config=args.config)
