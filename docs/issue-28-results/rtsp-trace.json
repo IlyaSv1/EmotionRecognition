@@ -1,0 +1,1185 @@
+[
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 2,
+      "selected_frames": 1,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 2,
+      "selected_frames": 1,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 2,
+      "selected_frames": 1,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": 904,
+    "stale": false,
+    "stats": {
+      "decoded_frames": 17,
+      "selected_frames": 2,
+      "processed_frames": 1,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 0,
+      "timestamp_ms": 2995,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:20.856867Z",
+      "processed_at": "2026-11-28T12:36:21.526975Z",
+      "processing_latency_ms": 669.2288,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            448,
+            109,
+            714,
+            482
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=0"
+    }
+  },
+  {
+    "source_id": "52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e",
+    "name": "File issue 28",
+    "kind": "video",
+    "state": "running",
+    "run_id": "f1c11726-46aa-4f44-a9e6-efe72a30d4f5",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": 1133,
+    "stale": false,
+    "stats": {
+      "decoded_frames": 44,
+      "selected_frames": 4,
+      "processed_frames": 4,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e",
+      "run_id": "f1c11726-46aa-4f44-a9e6-efe72a30d4f5",
+      "sequence": 36,
+      "timestamp_ms": 2750,
+      "media_timestamp_ms": 1502,
+      "captured_at": "2026-11-28T12:36:20.631938Z",
+      "processed_at": "2026-11-28T12:36:20.760950Z",
+      "processing_latency_ms": 128.1161,
+      "width": 1280,
+      "height": 720,
+      "faces": [],
+      "preview_url": "/api/sources/52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e/preview?run_id=f1c11726-46aa-4f44-a9e6-efe72a30d4f5&sequence=36"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": 941,
+    "stale": false,
+    "stats": {
+      "decoded_frames": 17,
+      "selected_frames": 2,
+      "processed_frames": 1,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 0,
+      "timestamp_ms": 2995,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:20.856867Z",
+      "processed_at": "2026-11-28T12:36:21.526975Z",
+      "processing_latency_ms": 669.2288,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            448,
+            109,
+            714,
+            482
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=0"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1205,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 1,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 0,
+      "timestamp_ms": 2995,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:20.856867Z",
+      "processed_at": "2026-11-28T12:36:21.526975Z",
+      "processing_latency_ms": 669.2288,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            448,
+            109,
+            714,
+            482
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=0"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1230,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 1,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 0,
+      "timestamp_ms": 2995,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:20.856867Z",
+      "processed_at": "2026-11-28T12:36:21.526975Z",
+      "processing_latency_ms": 669.2288,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            448,
+            109,
+            714,
+            482
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=0"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1485,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 1,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 0,
+      "timestamp_ms": 2995,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:20.856867Z",
+      "processed_at": "2026-11-28T12:36:21.526975Z",
+      "processing_latency_ms": 669.2288,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            448,
+            109,
+            714,
+            482
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=0"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1006,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1271,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1532,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 1788,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 2043,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 2305,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 2566,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 2823,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 3078,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 3334,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 3595,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "READ_TIMEOUT",
+      "message": "Нет новых кадров от источника.",
+      "retryable": true
+    },
+    "result_age_ms": 3849,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 26,
+      "selected_frames": 3,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "running",
+    "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": 4120,
+    "stale": false,
+    "stats": {
+      "decoded_frames": 28,
+      "selected_frames": 4,
+      "processed_frames": 2,
+      "dropped_frames": 1,
+      "reconnects": 1
+    },
+    "latest_result": {
+      "source_id": "4a8527c6-b12a-4bb4-81c1-f0bace1d8a81",
+      "run_id": "45471be4-37a8-4ddd-a649-15cf40c654e2",
+      "sequence": 18,
+      "timestamp_ms": 3733,
+      "media_timestamp_ms": null,
+      "captured_at": "2026-11-28T12:36:21.594181Z",
+      "processed_at": "2026-11-28T12:36:22.588028Z",
+      "processing_latency_ms": 992.1361,
+      "width": 1280,
+      "height": 720,
+      "faces": [
+        {
+          "bbox": [
+            453,
+            111,
+            717,
+            484
+          ],
+          "emotion": "happy",
+          "confidence": 1.0
+        }
+      ],
+      "preview_url": "/api/sources/4a8527c6-b12a-4bb4-81c1-f0bace1d8a81/preview?run_id=45471be4-37a8-4ddd-a649-15cf40c654e2&sequence=18"
+    }
+  },
+  {
+    "source_id": "52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e",
+    "name": "File issue 28",
+    "kind": "video",
+    "state": "running",
+    "run_id": "f1c11726-46aa-4f44-a9e6-efe72a30d4f5",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": 574,
+    "stale": false,
+    "stats": {
+      "decoded_frames": 148,
+      "selected_frames": 13,
+      "processed_frames": 12,
+      "dropped_frames": 1,
+      "reconnects": 0
+    },
+    "latest_result": {
+      "source_id": "52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e",
+      "run_id": "f1c11726-46aa-4f44-a9e6-efe72a30d4f5",
+      "sequence": 144,
+      "timestamp_ms": 7262,
+      "media_timestamp_ms": 6006,
+      "captured_at": "2026-11-28T12:36:25.144483Z",
+      "processed_at": "2026-11-28T12:36:25.303462Z",
+      "processing_latency_ms": 158.1718,
+      "width": 1280,
+      "height": 720,
+      "faces": [],
+      "preview_url": "/api/sources/52295d06-0d4d-4f5f-bc79-e2a9d5fd9b1e/preview?run_id=f1c11726-46aa-4f44-a9e6-efe72a30d4f5&sequence=144"
+    }
+  }
+]
