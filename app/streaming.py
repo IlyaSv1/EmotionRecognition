@@ -94,9 +94,7 @@ class StreamRuntime:
                 self._send(source, StreamErrorEvent, code="STOP_TIMEOUT",
                            message="Остановка источника не подтверждена.", retryable=False)
                 raise TimeoutError("Остановка источника не подтверждена.")
-            if self._sources.get(source_id) is source:
-                del self._sources[source_id]
-                self._rotation.remove(source_id)
+            self._forget_source(source)
 
     def close(self, timeout: float = 10.0) -> None:
         deadline = time.monotonic() + max(0.0, timeout)
@@ -131,6 +129,13 @@ class StreamRuntime:
         if source.slot is not None:
             self._count(source, dropped_frames=1)
             source.slot = None
+
+    def _forget_source(self, source: _Source) -> None:
+        # Старый stop/обработчик не должен удалить новый запуск того же source_id.
+        source_id = source.config.source_id
+        if self._sources.get(source_id) is source:
+            del self._sources[source_id]
+            self._rotation.remove(source_id)
 
     @staticmethod
     def _count(source: _Source, **increments) -> None:
@@ -193,8 +198,15 @@ class StreamRuntime:
                 # Нельзя подтверждать завершение, пока общий исполнитель ещё использует источник.
                 while source.busy:
                     self._condition.wait(timeout=0.2)
+                if source.process is not None and source.process.is_alive():
+                    source.failure = "STOP_TIMEOUT"
+                else:
+                    # Backend разрешает удаление/новый запуск после терминального события.
+                    # К этому моменту runtime уже должен освободить свою запись.
+                    self._forget_source(source)
                 if source.failure is not None:
-                    self._state(source, SourceState.FAILED)
+                    if source.failure != "STOP_TIMEOUT":
+                        self._state(source, SourceState.FAILED)
                     self._send(source, StreamErrorEvent, code=source.failure,
                                message="Обработка источника завершилась ошибкой.", retryable=False)
                 else:

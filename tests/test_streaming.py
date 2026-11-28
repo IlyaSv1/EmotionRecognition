@@ -109,6 +109,8 @@ def test_latest_slot_drops_old_frames_and_timeout_can_be_retried(source_file, mo
         assert runtime._sources[source.source_id].slot is not None
         with pytest.raises(TimeoutError):
             runtime.stop(source.source_id, source.run_id, timeout=0.02)
+        assert source.source_id in runtime._sources
+        assert source.source_id in runtime._rotation
         with pytest.raises(RuntimeError):
             runtime.start(source.model_copy(update={"run_id": uuid4()}), events.append)
         release.set()
@@ -142,7 +144,8 @@ def test_inference_failure_isolates_source(source_file, monkeypatch):
         failed = next(e.source_id for e in events if e.type == "error")
         wait_until(lambda: len([e for e in frame_events(events) if e.source_id != failed]) >= 3)
         assert not [e for e in frame_events(events) if e.source_id == failed]
-        assert not runtime._sources[failed].process.is_alive()
+        assert failed not in runtime._sources
+        assert failed not in runtime._rotation
     finally:
         runtime.close()
 
@@ -166,7 +169,7 @@ def test_blocked_decoder_can_be_stopped_and_connect_timeout_is_bounded(source_fi
         runtime.start(source, events.append)
         wait_until(lambda: any(e.type == "error" and not e.retryable for e in events))
         assert events[-1].code == "CONNECT_FAILED"
-        assert not runtime._sources[source.source_id].process.is_alive()
+        assert source.source_id not in runtime._sources
         restarted = config(source_file)
         runtime.start(restarted, events.append)
         wait_until(lambda: runtime._sources[restarted.source_id].process is not None
@@ -203,7 +206,7 @@ def test_read_timeout_terminates_blocked_reader(source_file, monkeypatch):
         runtime.start(source, events.append)
         wait_until(lambda: any(e.type == "error" and not e.retryable for e in events))
         assert events[-1].code == "READ_TIMEOUT"
-        assert not runtime._sources[source.source_id].process.is_alive()
+        assert source.source_id not in runtime._sources
     finally:
         runtime.close()
 
@@ -218,6 +221,8 @@ def test_corrupt_file_is_terminal_and_close_rejects_new_start(tmp_path):
         wait_until(lambda: any(e.type == "error" and not e.retryable for e in events))
         assert events[-1].stats.reconnects == 0
         assert not frame_events(events)
+        assert source.source_id not in runtime._sources
+        assert source.source_id not in runtime._rotation
     finally:
         runtime.close()
     with pytest.raises(RuntimeError):
@@ -314,5 +319,79 @@ def test_resolution_change_does_not_mix_shared_buffers(source_file, monkeypatch)
             preview = cv2.imdecode(np.frombuffer(event.preview_jpeg, np.uint8), cv2.IMREAD_COLOR)
             assert preview.shape[:2] == (event.height, event.width)
             assert preview[:, :, 0].mean() > 240
+    finally:
+        runtime.close()
+
+
+def test_failed_sources_are_removed_from_runtime_across_api_delete_cycles(tmp_path, valid_video, monkeypatch):
+    monkeypatch.setattr("app.streaming.FaceDetector.detect",
+                        lambda _, image: [((0, 0, 20, 20), image[:20, :20])])
+
+    def predict(_):
+        raise RuntimeError("Ошибка анализа для проверки очистки.")
+
+    app = create_app(Settings(storage_dir=tmp_path), StubAnalyzer(), predict=predict)
+    with TestClient(app) as client:
+        runtime = app.state.sources.runtime
+        video_id = client.post("/api/videos", files={
+            "file": ("input.mp4", valid_video, "video/mp4"),
+        }).json()["video_id"]
+        for index in range(3):
+            response = client.post("/api/sources", json={
+                "name": f"Ошибка {index}", "kind": "video", "video_id": video_id,
+            })
+            assert response.status_code == 201
+            source_id = response.json()["source_id"]
+            url = f"/api/sources/{source_id}"
+            assert client.post(url + "/start").status_code == 202
+            wait_until(lambda: client.get(url).json()["state"] == "failed")
+            assert client.get(url).json()["error"]["code"] == "INFERENCE_FAILED"
+            assert client.delete(url).status_code == 204
+            assert client.get("/api/sources").json() == {"items": []}
+            with runtime._condition:
+                assert not runtime._sources
+                assert not runtime._rotation
+            assert not any(p.name.startswith("decoder-") for p in multiprocessing.active_children())
+
+
+def test_terminal_event_allows_immediate_restart_with_same_source_id(source_file, monkeypatch):
+    monkeypatch.setattr("app.streaming.FaceDetector.detect",
+                        lambda _, image: [((0, 0, 20, 20), image[:20, :20])])
+    calls = 0
+
+    def predict(crops):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise RuntimeError("Ошибка первого запуска.")
+        return [{"emotion": "neutral", "confidence": 0.8} for _ in crops]
+
+    runtime, events = StreamRuntime(predict), []
+    first = config(source_file)
+    restarted = first.model_copy(update={"run_id": uuid4()})
+    restart_errors = []
+
+    def emit(event):
+        events.append(event)
+        if event.type == "state" and event.state == "failed" and event.run_id == first.run_id:
+            try:
+                assert first.source_id not in runtime._sources
+                assert first.source_id not in runtime._rotation
+                assert not any(p.name == f"decoder-{first.source_id}"
+                               for p in multiprocessing.active_children())
+                runtime.start(restarted, emit)
+            except Exception as error:
+                restart_errors.append(error)
+
+    try:
+        runtime.start(first, emit)
+        wait_until(lambda: restart_errors or any(
+            event.type == "frame" and event.run_id == restarted.run_id for event in events
+        ))
+        assert not restart_errors
+        assert runtime._sources[first.source_id].config.run_id == restarted.run_id
+        assert list(runtime._rotation) == [first.source_id]
+        runtime.stop(first.source_id, first.run_id)
+        assert runtime._sources[first.source_id].config.run_id == restarted.run_id
     finally:
         runtime.close()
