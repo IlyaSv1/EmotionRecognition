@@ -1,0 +1,257 @@
+(() => {
+  const form = document.querySelector('#stream-form');
+  const list = document.querySelector('#stream-list');
+  const empty = document.querySelector('#stream-empty');
+  const listError = document.querySelector('#stream-list-error');
+  const formError = document.querySelector('#stream-form-error');
+  const template = document.querySelector('#stream-card');
+  const cards = new Map();
+  const states = {
+    stopped: 'Остановлен', starting: 'Подключение', running: 'Работает',
+    reconnecting: 'Переподключение', stopping: 'Остановка', failed: 'Ошибка',
+  };
+  const allowedActions = {
+    stopped: ['start', 'delete'], starting: ['stop'], running: ['stop'],
+    reconnecting: ['stop'], stopping: [], failed: ['start', 'stop', 'delete'],
+  };
+  let listRequest;
+  let refreshPending = false;
+  let generation = 0;
+  let timer;
+
+  function message(element, value) {
+    element.textContent = value;
+    element.hidden = !value;
+  }
+
+  async function request(url, options) {
+    const response = await fetch(url, options);
+    if (response.ok) return response;
+
+    const detail = (await response.json().catch(() => null))?.detail;
+    const error = new Error(detail?.message || detail?.[0]?.msg || `Ошибка HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+
+  function json(method, body) {
+    return {method, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)};
+  }
+
+  function clearPreview(card) {
+    if (card.imageUrl) URL.revokeObjectURL(card.imageUrl);
+    card.imageUrl = null;
+    card.image.removeAttribute('src');
+    card.image.hidden = true;
+    card.placeholder.hidden = false;
+  }
+
+  async function loadPreview(card) {
+    const key = card.frameKey;
+    if (document.hidden || !card.visible || !key || card.attempt === key || card.previewRequest) return;
+
+    card.attempt = key;
+    const controller = new AbortController();
+    card.previewRequest = controller;
+    try {
+      const response = await request(card.source.latest_result.preview_url, {signal: controller.signal});
+      const blob = await response.blob();
+      if (controller.signal.aborted || key !== card.frameKey) return;
+      card.imageUrl = URL.createObjectURL(blob);
+      card.image.src = card.imageUrl;
+      card.image.hidden = false;
+      card.placeholder.hidden = true;
+    } catch (error) {
+      if (controller.signal.aborted) card.attempt = null;
+      else if (key === card.frameKey && error.status !== 409) {
+        card.placeholder.textContent = 'Превью недоступно';
+      }
+    } finally {
+      card.previewRequest = null;
+      if (card.frameKey !== key || controller.signal.aborted) loadPreview(card);
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const card = cards.get(entry.target.dataset.id);
+      if (!card) continue;
+      card.visible = entry.isIntersecting;
+      if (card.visible) loadPreview(card);
+      else card.previewRequest?.abort();
+    }
+  });
+
+  function draw(card, source) {
+    card.source = source;
+    card.title.textContent = source.name;
+    card.status.textContent = states[source.state];
+    const statusStyle = {running: 'done', failed: 'error', reconnecting: 'warning'};
+    card.status.className = `result-status ${statusStyle[source.state] || 'waiting'}`;
+    const result = source.latest_result;
+    const key = result ? `${result.run_id}/${result.sequence}` : null;
+    if (key !== card.frameKey) {
+      card.frameKey = key;
+      card.attempt = null;
+      clearPreview(card);
+      card.placeholder.textContent = result ? 'Загружаем кадр…' : 'Ожидаем кадр';
+    }
+    card.metrics.textContent = result
+      ? `Обнаружений лиц на кадре: ${result.faces.length} · ${source.stale ? 'Устаревший кадр · ' : ''}` +
+        `Возраст результата: ${source.result_age_ms} мс · Задержка обработки: ${Math.round(result.processing_latency_ms)} мс`
+      : `Обработано кадров: ${source.stats.processed_frames}`;
+    message(card.error, card.actionError || source.error?.message || '');
+    for (const button of card.buttons) {
+      button.disabled = card.busy || !allowedActions[source.state]?.includes(button.dataset.action);
+    }
+    loadPreview(card);
+  }
+
+  function removeCard(id) {
+    const card = cards.get(id);
+    if (!card) return;
+    cards.delete(id);
+    card.visible = false;
+    card.previewRequest?.abort();
+    clearPreview(card);
+    observer.unobserve(card.element);
+    card.element.remove();
+  }
+
+  async function act(card, action) {
+    const id = card.source.source_id;
+    card.busy = true;
+    card.actionError = '';
+    draw(card, card.source);
+    try {
+      const path = `/api/sources/${id}`;
+      const response = await request(action === 'delete' ? path : `${path}/${action}`, {
+        method: action === 'delete' ? 'DELETE' : 'POST',
+      });
+      if (action === 'delete') removeCard(id);
+      else card.source = await response.json();
+    } catch (error) {
+      card.actionError = error.message;
+    } finally {
+      generation++;
+      card.busy = false;
+      if (cards.has(id)) draw(card, card.source);
+      refresh();
+    }
+  }
+
+  function showSources(sources) {
+    const ids = new Set(sources.map(source => source.source_id));
+    for (const id of cards.keys()) {
+      if (!ids.has(id)) removeCard(id);
+    }
+    for (const source of sources) {
+      const id = source.source_id;
+      let card = cards.get(id);
+      if (!card) {
+        const element = template.content.firstElementChild.cloneNode(true);
+        element.dataset.id = id;
+        card = {
+          element, title: element.querySelector('h3'), status: element.querySelector('.result-status'),
+          image: element.querySelector('img'), placeholder: element.querySelector('.stream-preview span'),
+          metrics: element.querySelector('.stream-metrics'), error: element.querySelector('.stream-error'),
+          buttons: element.querySelectorAll('button'), frameKey: null, busy: false,
+        };
+        for (const button of card.buttons) {
+          button.addEventListener('click', () => act(card, button.dataset.action));
+        }
+        cards.set(id, card);
+        list.append(element);
+        observer.observe(element);
+      }
+      if (!card.busy) draw(card, source);
+    }
+    message(empty, sources.length ? '' : 'Добавленных источников пока нет.');
+  }
+
+  async function refresh() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    if (listRequest) {
+      refreshPending = true;
+      return;
+    }
+    const version = generation;
+    const controller = new AbortController();
+    listRequest = controller;
+    try {
+      const response = await request('/api/sources', {signal: controller.signal, cache: 'no-store'});
+      const {items} = await response.json();
+      if (!controller.signal.aborted && version === generation) {
+        showSources(items);
+        message(listError, '');
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        message(listError, `Не удалось обновить список. ${error.message}`);
+        empty.hidden = true;
+      }
+    } finally {
+      listRequest = null;
+      const delay = refreshPending ? 0 : 1000;
+      refreshPending = false;
+      if (!document.hidden) timer = setTimeout(refresh, delay);
+    }
+  }
+
+  function updateInput() {
+    const isVideo = form.elements.kind.value === 'video';
+    for (const [name, active] of [['file', isVideo], ['url', !isVideo]]) {
+      const input = form.elements.namedItem(name);
+      input.disabled = !active;
+      input.required = active;
+      input.parentElement.hidden = !active;
+    }
+  }
+
+  form.elements.kind.addEventListener('change', updateInput);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = event.submitter;
+    if (submit.disabled) return;
+    const data = new FormData(form);
+    const payload = {name: data.get('name').trim(), kind: data.get('kind')};
+    if (!payload.name) {
+      message(formError, 'Введите название источника.');
+      return;
+    }
+    submit.disabled = true;
+    message(formError, '');
+    try {
+      if (payload.kind === 'video') {
+        const upload = new FormData();
+        upload.append('file', data.get('file'));
+        const response = await request('/api/videos', {method: 'POST', body: upload});
+        payload.video_id = (await response.json()).video_id;
+      } else {
+        payload.url = data.get('url').trim();
+      }
+      await request('/api/sources', json('POST', payload));
+      form.reset();
+      updateInput();
+      generation++;
+      refresh();
+    } catch (error) {
+      message(formError, error.message);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(timer);
+      listRequest?.abort();
+      for (const card of cards.values()) card.previewRequest?.abort();
+    } else {
+      refresh();
+    }
+  });
+  updateInput();
+  refresh();
+})();
