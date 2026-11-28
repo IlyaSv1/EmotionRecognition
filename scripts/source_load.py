@@ -17,6 +17,8 @@ import httpx
 
 COUNTERS = ("decoded_frames", "selected_frames", "processed_frames", "dropped_frames", "reconnects")
 COLUMNS = (
+    "record_type", "started_at", "requested_sources", "requested_duration_s", "sample_interval_s",
+    "base_url", "config", "profile_index", "input", "operation", "outcome", "http_status", "detail",
     "elapsed_s", "source_id", "name", "kind", "state", "run_id", "stale", "error_code",
     "target_fps", "observed_fps", "result_age_ms", "sequence", "processing_latency_ms", *COUNTERS,
 )
@@ -29,6 +31,7 @@ class RunError(Exception):
 class ApiError(RunError):
     def __init__(self, method, path, status, code):
         self.status = status
+        self.code = code
         super().__init__(f"{method} {path}: HTTP {status} ({code})")
 
 
@@ -60,142 +63,203 @@ def profiles(path):
         kind = entry.get("kind")
         if kind == "video" and set(entry) == {"name", "kind", "file"} and isinstance(entry["file"], str):
             file = (path.parent / entry["file"]).resolve()
-            if not file.is_file() or file.suffix.lower() != ".mp4":
-                raise RunError(f"Профиль {index}: ожидается существующий MP4-файл.")
-            yield {"name": name, "kind": kind, "file": file}
+            if file.suffix.lower() != ".mp4":
+                raise RunError(f"Профиль {index}: ожидается путь к MP4-файлу.")
+            yield {"name": name, "kind": kind, "file": file, "input": entry["file"]}
         elif kind == "rtsp" and set(entry) == {"name", "kind", "url_env"} and isinstance(entry["url_env"], str):
             url = os.environ.get(entry["url_env"], "")
-            if not url.lower().startswith(("rtsp://", "rtsps://")):
-                raise RunError(f"Профиль {index}: задайте RTSP/RTSPS URL в указанной переменной окружения.")
-            yield {"name": name, "kind": kind, "url": url}
+            yield {"name": name, "kind": kind, "url": url, "input": entry["url_env"]}
         else:
             raise RunError(f"Профиль {index}: используйте video с file или rtsp с url_env.")
 
 
-def create_sources(client, selected, owned):
+OPERATION_ERRORS = (RunError, OSError, ValueError, KeyError, TypeError, AttributeError)
+
+
+def error_detail(error):
+    return str(error) if isinstance(error, RunError) else type(error).__name__
+
+
+def create_sources(client, profiles, selected, owned, record):
     uploads = {}
-    for index, profile in enumerate(selected, 1):
-        name = f"{profile['name'].strip()} {index}"
-        payload = {"name": name, "kind": profile["kind"]}
-        if profile["kind"] == "video":
-            file = profile["file"]
-            if file not in uploads:
-                with file.open("rb") as media:
-                    video = request(client, "POST", "/api/videos", files={"file": (file.name, media, "video/mp4")})
-                uploads[file] = video["video_id"]
-            payload["video_id"] = uploads[file]
-        else:
-            payload["url"] = profile["url"]
-        source = request(client, "POST", "/api/sources", json=payload)
-        owned.append(str(UUID(source["source_id"])))
+    for profile, metadata in zip(profiles, selected, strict=True):
+        payload = {key: metadata[key] for key in ("name", "kind")}
+        operation = "create"
+        try:
+            if profile["kind"] == "video":
+                file = profile["file"]
+                if file not in uploads:
+                    operation = "upload"
+                    with file.open("rb") as media:
+                        video = request(client, "POST", "/api/videos", files={"file": (file.name, media, "video/mp4")})
+                    uploads[file] = str(UUID(video["video_id"]))
+                    record(operation, metadata)
+                    operation = "create"
+                payload["video_id"] = uploads[file]
+            else:
+                payload["url"] = profile["url"]
+                if not payload["url"].lower().startswith(("rtsp://", "rtsps://")):
+                    raise RunError("Задайте RTSP/RTSPS URL в указанной переменной окружения.")
+            source = request(client, "POST", "/api/sources", json=payload)
+            source_id = str(UUID(source["source_id"]))
+        except OPERATION_ERRORS as error:
+            record(operation, metadata, error)
+            continue
+        owned[source_id] = {**metadata, "source_id": source_id}
+        record(operation, owned[source_id])
 
 
-def sample(client, source_ids, elapsed, previous):
-    items = request(client, "GET", "/api/sources")["items"]
-    by_id = {source["source_id"]: source for source in items}
-    for source_id in source_ids:
-        source = by_id.get(source_id)
-        if source is None:
-            raise RunError(f"Источник {source_id} исчез во время прогона.")
-        result = source["latest_result"] or {}
-        row = {key: source[key] for key in ("source_id", "name", "kind", "state", "run_id", "stale", "result_age_ms")}
-        row.update({key: source["stats"][key] for key in COUNTERS})
-        before = previous.get(source_id)
-        observed = None
-        if before and before["run_id"] == row["run_id"] and row["run_id"] and elapsed > before["elapsed_s"]:
-            delta = row["processed_frames"] - before["processed_frames"]
-            if delta >= 0:
-                observed = round(delta / (elapsed - before["elapsed_s"]), 3)
-        row.update(
-            elapsed_s=elapsed, target_fps=source["analysis_fps"], observed_fps=observed,
-            error_code=(source["error"] or {}).get("code"), sequence=result.get("sequence"),
-            processing_latency_ms=result.get("processing_latency_ms"),
-        )
-        previous[source_id] = row
-        yield row
+def sample(source, elapsed, previous):
+    source_id = source["source_id"]
+    result = source["latest_result"] or {}
+    row = {key: source[key] for key in ("source_id", "name", "kind", "state", "run_id", "stale", "result_age_ms")}
+    row.update({key: source["stats"][key] for key in COUNTERS})
+    before = previous.get(source_id)
+    observed = None
+    if before and before["run_id"] == row["run_id"] and row["run_id"] and elapsed > before["elapsed_s"]:
+        delta = row["processed_frames"] - before["processed_frames"]
+        if delta >= 0:
+            observed = round(delta / (elapsed - before["elapsed_s"]), 3)
+    row.update(
+        elapsed_s=elapsed, target_fps=source["analysis_fps"], observed_fps=observed,
+        error_code=(source["error"] or {}).get("code"), sequence=result.get("sequence"),
+        processing_latency_ms=result.get("processing_latency_ms"),
+    )
+    previous[source_id] = row
+    return row
 
 
-def clean_up(client, owned):
-    problems = []
+def clean_up(client, owned, record):
     pending = set(owned)
     for source_id in owned:
         try:
-            request(client, "POST", f"/api/sources/{source_id}/stop", timeout=2)
-        except ApiError as error:
-            if error.status == 404:
+            response = request(client, "POST", f"/api/sources/{source_id}/stop", timeout=2)
+            state = response["state"]
+        except OPERATION_ERRORS as error:
+            record("stop", owned[source_id], error)
+            if isinstance(error, ApiError) and error.status == 404:
                 pending.discard(source_id)
-        except RunError:
-            pass  # DELETE below determines whether the source is still present.
+        else:
+            record("stop", {**owned[source_id], "state": state})
 
     deadline = monotonic() + 15
     while pending:
         for source_id in sorted(pending):
             try:
                 request(client, "DELETE", f"/api/sources/{source_id}", timeout=2)
-            except ApiError as error:
-                if error.status == 409:
+            except OPERATION_ERRORS as error:
+                if isinstance(error, ApiError) and error.code == "SOURCE_BUSY" and monotonic() < deadline:
                     continue
-                if error.status != 404:
-                    problems.append(str(error))
-            except RunError as error:
-                problems.append(str(error))
+                record("delete", owned[source_id], error)
+            else:
+                record("delete", owned[source_id])
             pending.remove(source_id)
-        if not pending or monotonic() >= deadline:
-            break
-        sleep(0.25)
-    problems.extend(f"Источник {source_id} остался в реестре после попытки остановки." for source_id in sorted(pending))
-    return problems
+        if pending and monotonic() < deadline:
+            sleep(min(0.25, max(0, deadline - monotonic())))
 
 
-def run(client, selected, duration, interval, output):
-    owned = []
-    samples = []
+def collect_samples(client, started, duration, interval, owned, run_start, write_sample, record):
+    if not started:
+        return
     previous = {}
-    failure = None
-    started_at = datetime.now(UTC).isoformat()
+    pending_frames = set(started)
+    failed_sources = set()
+    start = monotonic()
+    deadline = start + duration
+    while True:
+        now = monotonic()
+        try:
+            items = request(client, "GET", "/api/sources")["items"]
+            by_id = {source["source_id"]: source for source in items}
+        except OPERATION_ERRORS as error:
+            record("list", {}, error)
+        else:
+            for source_id in started:
+                try:
+                    if source_id not in by_id:
+                        raise RunError("Источник отсутствует в ответе API.")
+                    row = sample(by_id[source_id], round(now - run_start, 6), previous)
+                except OPERATION_ERRORS as error:
+                    record("sample", owned[source_id], error)
+                    continue
+                write_sample(row)
+                if row["processed_frames"]:
+                    pending_frames.discard(source_id)
+                if row["state"] == "failed" and source_id not in failed_sources:
+                    failed_sources.add(source_id)
+                    record("process", owned[source_id], RunError(row["error_code"] or "Состояние failed."))
+        if now >= deadline:
+            break
+        sleep(max(0, min(now + interval, deadline) - monotonic()))
+
+    for source_id in started:
+        if source_id in pending_frames and source_id not in failed_sources:
+            record("process", owned[source_id], RunError("Нет обработанных кадров."))
+
+
+def run(client, selected, duration, interval, output, *, config=None):
+    owned = {}
+    started = []
+    samples = []
+    operations = []
+    inputs = [
+        {"profile_index": index, "name": f"{profile['name'].strip()} {index}", "kind": profile["kind"],
+         "input": profile.get("input")}
+        for index, profile in enumerate(selected, 1)
+    ]
+    parameters = {
+        "started_at": datetime.now(UTC).isoformat(), "requested_sources": len(selected),
+        "requested_duration_s": duration, "sample_interval_s": interval,
+        "config": str(config) if config else None,
+        "base_url": str(client.base_url.copy_with(username=None, password=None, query=None, fragment=None)),
+    }
+    run_start = monotonic()
     with (output / "metrics.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, COLUMNS)
         writer.writeheader()
+        writer.writerow({"record_type": "run", **parameters})
+
+        def record(operation, source, error=None):
+            row = {
+                **source, "operation": operation, "outcome": "error" if error else "ok",
+                "detail": error_detail(error) if error else None,
+                "error_code": error.code if isinstance(error, ApiError) else None,
+                "http_status": error.status if isinstance(error, ApiError) else None,
+                "elapsed_s": round(monotonic() - run_start, 6),
+            }
+            operations.append(row)
+            writer.writerow({"record_type": "operation", **row})
+
+        def write_sample(row):
+            samples.append(row)
+            writer.writerow({"record_type": "sample", **row})
+
         try:
-            create_sources(client, selected, owned)
+            create_sources(client, selected, inputs, owned, record)
             for source_id in owned:
-                request(client, "POST", f"/api/sources/{source_id}/start")
-            start = monotonic()
-            deadline = start + duration
-            pending_frames = set(owned)
-            failed_sources = set()
-            while True:
-                now = monotonic()
-                rows = list(sample(client, owned, round(now - start, 6), previous))
-                samples.extend(rows)
-                writer.writerows(rows)
-                file.flush()
-                for row in rows:
-                    if row["processed_frames"]:
-                        pending_frames.discard(row["source_id"])
-                    if row["state"] == "failed":
-                        failed_sources.add(row["source_id"])
-                if now >= deadline:
-                    break
-                sleep(max(0, min(now + interval, deadline) - monotonic()))
-            if pending_frames or failed_sources:
-                failure = f"Без обработанных кадров: {len(pending_frames)}; с состоянием failed: {len(failed_sources)}."
+                try:
+                    response = request(client, "POST", f"/api/sources/{source_id}/start")
+                    state, run_id = response["state"], response["run_id"]
+                except OPERATION_ERRORS as error:
+                    record("start", owned[source_id], error)
+                else:
+                    started.append(source_id)
+                    record("start", {**owned[source_id], "state": state, "run_id": run_id})
+            collect_samples(client, started, duration, interval, owned, run_start, write_sample, record)
         except KeyboardInterrupt:
-            failure = "Прогон прерван пользователем."
-        except (RunError, OSError, ValueError, KeyError, TypeError) as error:
-            failure = str(error) if isinstance(error, RunError) else f"Ошибка чтения профиля или ответа: {type(error).__name__}."
+            record("run", {}, RunError("Прогон прерван пользователем."))
         finally:
-            cleanup_errors = clean_up(client, owned)
+            clean_up(client, owned, record)
+            errors = [operation for operation in operations if operation["outcome"] == "error"]
             report = {
-                "started_at": started_at, "requested_sources": len(selected), "source_ids": owned,
-                "requested_duration_s": duration, "sample_interval_s": interval,
-                "failure": failure, "cleanup_errors": cleanup_errors, "samples": samples,
+                **parameters, "profiles": inputs, "source_ids": list(owned), "started_source_ids": started,
+                "outcome": "error" if errors else "ok", "operations": operations, "samples": samples,
             }
             (output / "metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Показатели сохранены в {output}")
-    for problem in ([failure] if failure else []) + cleanup_errors:
-        print(problem, file=sys.stderr)
-    return 1 if failure or cleanup_errors else 0
+    if errors:
+        print(f"Операций с ошибками: {len(errors)}. Подробности в отчёте.", file=sys.stderr)
+    return int(bool(errors))
 
 
 def positive(value):
@@ -220,7 +284,7 @@ def main():
                 raise RunError("Укажите HTTP(S) адрес API.")
             selected = list(islice(cycle(list(profiles(args.config))), args.count))
             args.output.mkdir(parents=True)
-            return run(client, selected, args.duration, args.interval, args.output)
+            return run(client, selected, args.duration, args.interval, args.output, config=args.config)
     except (RunError, OSError, ValueError, httpx.InvalidURL) as error:
         print(error, file=sys.stderr)
         return 1

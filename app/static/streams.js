@@ -14,6 +14,7 @@
     stopped: ['start', 'delete'], starting: ['stop'], running: ['stop'],
     reconnecting: ['stop'], stopping: [], failed: ['start', 'stop', 'delete'],
   };
+  const statusStyles = {running: 'done', failed: 'error', reconnecting: 'warning'};
   let listRequest;
   let refreshPending = false;
   let generation = 0;
@@ -41,9 +42,16 @@
   function clearPreview(card) {
     if (card.imageUrl) URL.revokeObjectURL(card.imageUrl);
     card.imageUrl = null;
+    card.imageKey = null;
     card.image.removeAttribute('src');
     card.image.hidden = true;
     card.placeholder.hidden = false;
+  }
+
+  function showCardMessages(card) {
+    message(card.error, [card.source.error?.message, card.actionError, card.previewError].filter(Boolean).join(' '));
+    message(card.previewNote, card.imageKey && (card.imageKey !== card.frameKey || card.source.stale)
+      ? 'Показано устаревшее превью.' : '');
   }
 
   async function loadPreview(card) {
@@ -57,14 +65,23 @@
       const response = await request(card.source.latest_result.preview_url, {signal: controller.signal});
       const blob = await response.blob();
       if (controller.signal.aborted || key !== card.frameKey) return;
+      if (card.imageUrl) URL.revokeObjectURL(card.imageUrl);
       card.imageUrl = URL.createObjectURL(blob);
+      card.imageKey = key;
       card.image.src = card.imageUrl;
       card.image.hidden = false;
       card.placeholder.hidden = true;
+      showCardMessages(card);
     } catch (error) {
       if (controller.signal.aborted) card.attempt = null;
-      else if (key === card.frameKey && error.status !== 409) {
-        card.placeholder.textContent = 'Превью недоступно';
+      else if (key === card.frameKey) {
+        if (error.status === 409) {
+          card.placeholder.textContent = 'Ожидаем доступный кадр';
+        } else {
+          card.previewError = `Не удалось обновить превью. ${error.message}`;
+          card.placeholder.textContent = 'Превью недоступно';
+          showCardMessages(card);
+        }
       }
     } finally {
       card.previewRequest = null;
@@ -86,21 +103,29 @@
     card.source = source;
     card.title.textContent = source.name;
     card.status.textContent = states[source.state];
-    const statusStyle = {running: 'done', failed: 'error', reconnecting: 'warning'};
-    card.status.className = `result-status ${statusStyle[source.state] || 'waiting'}`;
+    card.status.className = `result-status ${statusStyles[source.state] || 'waiting'}`;
     const result = source.latest_result;
     const key = result ? `${result.run_id}/${result.sequence}` : null;
     if (key !== card.frameKey) {
       card.frameKey = key;
       card.attempt = null;
-      clearPreview(card);
+      card.previewError = '';
+      if (!result || !card.imageKey?.startsWith(`${result.run_id}/`)) clearPreview(card);
       card.placeholder.textContent = result ? 'Загружаем кадр…' : 'Ожидаем кадр';
+      const emotions = (result?.faces || []).map((face, index) => {
+        const item = document.createElement('li');
+        item.className = 'emotion-chip';
+        item.textContent = `Лицо ${index + 1} · ${emotionLabels[face.emotion] || face.emotion} · ${Math.round(face.confidence * 100)}%`;
+        return item;
+      });
+      card.emotions.replaceChildren(...emotions);
+      card.emotions.hidden = !emotions.length;
     }
     card.metrics.textContent = result
       ? `Обнаружений лиц на кадре: ${result.faces.length} · ${source.stale ? 'Устаревший кадр · ' : ''}` +
         `Возраст результата: ${source.result_age_ms} мс · Задержка обработки: ${Math.round(result.processing_latency_ms)} мс`
       : `Обработано кадров: ${source.stats.processed_frames}`;
-    message(card.error, card.actionError || source.error?.message || '');
+    showCardMessages(card);
     for (const button of card.buttons) {
       button.disabled = card.busy || !allowedActions[source.state]?.includes(button.dataset.action);
     }
@@ -155,6 +180,7 @@
           element, title: element.querySelector('h3'), status: element.querySelector('.result-status'),
           image: element.querySelector('img'), placeholder: element.querySelector('.stream-preview span'),
           metrics: element.querySelector('.stream-metrics'), error: element.querySelector('.stream-error'),
+          emotions: element.querySelector('.stream-emotions'), previewNote: element.querySelector('.stream-preview-note'),
           buttons: element.querySelectorAll('button'), frameKey: null, busy: false,
         };
         for (const button of card.buttons) {

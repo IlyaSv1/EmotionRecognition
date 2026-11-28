@@ -169,7 +169,7 @@
 
     <section class="panel stream-panel" id="streams" aria-labelledby="stream-heading">
       <h2 id="stream-heading">Потоковые источники</h2>
-      <form id="stream-form" class="stream-form">
+      <form id="stream-form" class="stream-form" method="post">
         <label>Название <input name="name" maxlength="100" required></label>
         <label>Тип источника
           <select name="kind"><option value="video">Видео MP4</option><option value="rtsp">Камера RTSP</option></select>
@@ -188,7 +188,9 @@
       <article class="stream-card">
         <div class="stream-card-heading"><h3></h3><span class="result-status"></span></div>
         <div class="stream-preview"><img alt="Последний обработанный кадр" hidden><span>Ожидаем кадр</span></div>
+        <p class="stream-preview-note" hidden></p>
         <p class="stream-metrics"></p>
+        <ul class="emotion-strip stream-emotions" aria-label="Эмоции на последнем обработанном кадре" hidden></ul>
         <p class="stream-error" role="status" hidden></p>
         <div class="stream-actions">
           <button class="secondary-button" data-action="start" type="button">Запустить</button>
