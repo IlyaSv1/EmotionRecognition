@@ -6,6 +6,7 @@
   const formError = document.querySelector('#stream-form-error');
   const template = document.querySelector('#stream-card');
   const cards = new Map();
+  const previewRetryDelay = 2000;
   const states = {
     stopped: 'Остановлен', starting: 'Подключение', running: 'Работает',
     reconnecting: 'Переподключение', stopping: 'Остановка', failed: 'Ошибка',
@@ -56,9 +57,9 @@
 
   async function loadPreview(card) {
     const key = card.frameKey;
-    if (document.hidden || !card.visible || !key || card.attempt === key || card.previewRequest) return;
+    if (document.hidden || !card.visible || !key || card.imageKey === key || card.previewRequest) return;
+    if (performance.now() < card.previewRetryAt) return;
 
-    card.attempt = key;
     const controller = new AbortController();
     card.previewRequest = controller;
     try {
@@ -71,10 +72,11 @@
       card.image.src = card.imageUrl;
       card.image.hidden = false;
       card.placeholder.hidden = true;
+      card.previewError = '';
       showCardMessages(card);
     } catch (error) {
-      if (controller.signal.aborted) card.attempt = null;
-      else if (key === card.frameKey) {
+      if (!controller.signal.aborted && key === card.frameKey) {
+        card.previewRetryAt = performance.now() + previewRetryDelay;
         if (error.status === 409) {
           card.placeholder.textContent = 'Ожидаем доступный кадр';
         } else {
@@ -108,7 +110,7 @@
     const key = result ? `${result.run_id}/${result.sequence}` : null;
     if (key !== card.frameKey) {
       card.frameKey = key;
-      card.attempt = null;
+      card.previewRetryAt = 0;
       card.previewError = '';
       if (!result || !card.imageKey?.startsWith(`${result.run_id}/`)) clearPreview(card);
       card.placeholder.textContent = result ? 'Загружаем кадр…' : 'Ожидаем кадр';
