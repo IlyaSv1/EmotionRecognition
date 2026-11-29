@@ -223,6 +223,7 @@ class StreamRuntime:
         )
         memory = None
         memory_shape = None
+        opening = False
         opened = False
         decoded = selected = 0
         code = "CONNECT_FAILED"
@@ -236,7 +237,11 @@ class StreamRuntime:
             while not source.stopped.is_set():
                 if parent.poll(0.02):
                     message = parent.recv()
-                    if message[0] == "opened":
+                    if message[0] == "opening":
+                        opening = True
+                        activity = time.monotonic()
+                    elif message[0] == "opened":
+                        opening = True
                         opened = True
                         activity = time.monotonic()
                         code = "READ_TIMEOUT"
@@ -288,8 +293,17 @@ class StreamRuntime:
                     with self._condition:
                         self._send(source, StreamStateEvent, state=source.state)
                     heartbeat = now
-                timeout = source.config.read_timeout_s if opened else source.config.connect_timeout_s
-                if now - activity > timeout or not process.is_alive():
+                if opened:
+                    phase, timeout = "read", source.config.read_timeout_s
+                elif opening:
+                    phase, timeout = "open", source.config.connect_timeout_s
+                else:
+                    phase, timeout = "spawn", source.config.decoder_start_timeout_s
+                if now - activity > timeout:
+                    logger.warning("Источник %s: таймаут декодера, фаза=%s, лимит=%.2f с",
+                                   source.config.source_id, phase, timeout)
+                    break
+                if not process.is_alive():
                     break
         except (EOFError, OSError):
             pass

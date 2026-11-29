@@ -151,6 +151,7 @@ def test_inference_failure_isolates_source(source_file, monkeypatch):
 
 
 def blocked_capture(*args):
+    args[1].send(("opening",))
     time.sleep(60)
 
 
@@ -395,3 +396,59 @@ def test_terminal_event_allows_immediate_restart_with_same_source_id(source_file
         assert runtime._sources[first.source_id].config.run_id == restarted.run_id
     finally:
         runtime.close()
+
+
+def slow_process_start(config, control, metadata, guard, stopped):
+    from app._stream_capture import capture_source
+    if not stopped.wait(1):
+        capture_source(config, control, metadata, guard, stopped)
+
+
+def test_decoder_process_start_does_not_consume_connection_timeout(source_file, monkeypatch):
+    monkeypatch.setattr("app.streaming.capture_source", slow_process_start)
+    runtime, events = StreamRuntime(lambda _: []), []
+    source = config(source_file, connect_timeout_s=0.25)
+    try:
+        runtime.start(source, events.append)
+        wait_until(lambda: frame_events(events) or any(e.type == "error" for e in events))
+        assert not [e for e in events if e.type == "error"]
+        assert frame_events(events)
+    finally:
+        runtime.close()
+
+
+def blocked_process_start(config, control, metadata, guard, stopped):
+    stopped.wait(60)
+
+
+def test_decoder_process_start_timeout_still_bounds_waiting(source_file, monkeypatch):
+    monkeypatch.setattr("app.streaming.capture_source", blocked_process_start)
+    runtime, events = StreamRuntime(lambda _: []), []
+    source = config(source_file, decoder_start_timeout_s=0.4)
+    try:
+        started = time.monotonic()
+        runtime.start(source, events.append)
+        wait_until(lambda: any(e.type == "error" and not e.retryable for e in events), timeout=3)
+        assert events[-1].code == "CONNECT_FAILED"
+        assert time.monotonic() - started < 3
+        assert source.source_id not in runtime._sources
+    finally:
+        runtime.close()
+
+
+def test_twenty_file_decoders_open_and_produce_frames(source_file):
+    runtime, events = StreamRuntime(lambda _: []), []
+    sources = [config(source_file) for _ in range(20)]
+    try:
+        for source in sources:
+            runtime.start(source, events.append)
+        wait_until(lambda: len({e.source_id for e in frame_events(events)}) == 20
+                   or any(e.type == "error" for e in events), timeout=40)
+        assert not [e for e in events if e.type == "error"]
+        assert {e.source_id for e in frame_events(events)} == {s.source_id for s in sources}
+        assert all(e.stats.decoded_frames > 0 for e in frame_events(events))
+    finally:
+        runtime.close(timeout=10)
+    assert not runtime._sources
+    assert not runtime._rotation
+    assert not any(p.name.startswith("decoder-") for p in multiprocessing.active_children())

@@ -20,6 +20,8 @@ def capture_source(config, control, metadata, guard, stopped):
     capture = None
     memory = None
     try:
+        # Импорты и spawn завершены. Только теперь начинается открытие источника.
+        control.send(("opening",))
         capture = cv2.VideoCapture(
             config.uri, cv2.CAP_FFMPEG,
             [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, max(1, round(config.connect_timeout_s * 1000)),

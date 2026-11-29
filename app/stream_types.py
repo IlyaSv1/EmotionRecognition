@@ -33,6 +33,7 @@ class StreamConfig(StreamModel):
     kind: SourceKind
     uri: str = Field(repr=False)
     analysis_fps: float = Field(default=2.0, gt=0)
+    decoder_start_timeout_s: float = Field(default=30.0, gt=0)
     connect_timeout_s: float = Field(default=5.0, gt=0)
     read_timeout_s: float = Field(default=5.0, gt=0)
 
