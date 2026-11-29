@@ -1,0 +1,2029 @@
+[
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "starting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": null,
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 0
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 1
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 2
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 3
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "reconnecting",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": true
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  },
+  {
+    "source_id": "72d886e1-ce3f-4515-af40-0df807e1730a",
+    "name": "RTSP issue 28",
+    "kind": "rtsp",
+    "state": "failed",
+    "run_id": "b4a47058-ccbe-4a21-867e-43fb2e148c9e",
+    "analysis_fps": 2.0,
+    "error": {
+      "code": "CONNECT_FAILED",
+      "message": "Не удалось подключиться к источнику.",
+      "retryable": false
+    },
+    "result_age_ms": null,
+    "stale": true,
+    "stats": {
+      "decoded_frames": 0,
+      "selected_frames": 0,
+      "processed_frames": 0,
+      "dropped_frames": 0,
+      "reconnects": 4
+    },
+    "latest_result": null
+  }
+]
