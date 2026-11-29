@@ -1,0 +1,22 @@
+record_type,started_at,requested_sources,requested_duration_s,sample_interval_s,base_url,config,profile_index,input,operation,outcome,http_status,detail,elapsed_s,source_id,name,kind,state,run_id,stale,error_code,target_fps,observed_fps,result_age_ms,sequence,processing_latency_ms,decoded_frames,selected_frames,processed_frames,dropped_frames,reconnects
+run,2026-11-29T16:14:50.136224+00:00,1,12.0,1,http://127.0.0.1:8183,docs\examples\mvp\load-config.json,,,,,,,,,,,,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,upload,ok,,,0.188105,,Mixkit с лицом 1,video,,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,create,ok,,,0.195394,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,start,ok,,,0.202027,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,starting,4367ab0b-5bc8-4370-80c4-4d87e8143214,,,,,,,,,,,,
+sample,,,,,,,,,,,,,0.202098,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,starting,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,,,,,0,0,0,0,0
+sample,,,,,,,,,,,,,1.202303,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,starting,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,0,0,0,0,0
+sample,,,,,,,,,,,,,2.202455,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,2,1,0,0,0
+sample,,,,,,,,,,,,,3.202978,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,22,2,0,0,0
+sample,,,,,,,,,,,,,4.203516,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,48,4,0,2,0
+sample,,,,,,,,,,,,,5.203962,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,73,6,0,4,0
+sample,,,,,,,,,,,,,6.204306,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,98,8,0,6,0
+sample,,,,,,,,,,,,,7.204863,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,124,10,0,8,0
+sample,,,,,,,,,,,,,8.205434,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,149,12,0,10,0
+sample,,,,,,,,,,,,,9.205608,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,174,14,0,12,0
+sample,,,,,,,,,,,,,10.205793,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,200,16,0,14,0
+sample,,,,,,,,,,,,,11.206047,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,225,18,0,16,0
+sample,,,,,,,,,,,,,12.202668,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,running,4367ab0b-5bc8-4370-80c4-4d87e8143214,True,,2.0,0.0,,,,250,20,0,18,0
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,process,error,,Нет обработанных кадров.,12.207064,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,stop,ok,,,12.21063,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,stopping,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,stop,ok,,,22.242729,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,stopping,,,,,,,,,,,,,
+operation,,,,,,,1,../../../testdata/raw/mixkit/mixkit_happy_007.mp4,delete,error,409,DELETE /api/sources/58d92faf-5e73-42e8-b929-d227b6f76ad4: HTTP 409 (SOURCE_BUSY),27.218153,58d92faf-5e73-42e8-b929-d227b6f76ad4,Mixkit с лицом 1,video,,,,SOURCE_BUSY,,,,,,,,,,
