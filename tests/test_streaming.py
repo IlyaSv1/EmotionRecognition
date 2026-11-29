@@ -42,6 +42,37 @@ def source_file(tmp_path, video_factory):
     return path
 
 
+def test_frame_timings_cover_decode_queue_detection_and_inference(source_file, monkeypatch):
+    from app.inference import SerializedPredict
+
+    def detect(_, image):
+        time.sleep(0.02)
+        return [((0, 0, 20, 20), image[:20, :20])]
+
+    def predict(crops):
+        time.sleep(0.03)
+        return [{"emotion": "neutral", "confidence": 0.8} for _ in crops]
+
+    monkeypatch.setattr('app.streaming.FaceDetector.detect', detect)
+    runtime = StreamRuntime(SerializedPredict(predict))
+    events = []
+    source = config(source_file)
+    try:
+        runtime.start(source, events.append)
+        wait_until(lambda: bool(frame_events(events)))
+        event = frame_events(events)[0]
+        timings = event.timings
+        assert timings.decode_ms > 0
+        assert event.stats.decode_time_ms >= timings.decode_ms
+        assert timings.detection_ms >= 15
+        assert timings.inference_ms >= 20
+        latency = (event.completed_monotonic_ns - event.received_monotonic_ns) / 1e6
+        measured = sum(timings.model_dump().values()) - timings.decode_ms
+        assert measured == pytest.approx(latency, abs=0.1)
+    finally:
+        runtime.close()
+
+
 def test_two_looping_sources_pace_timestamps_preview_and_restart(source_file):
     def predict(_):
         pytest.fail("Классификатор не должен вызываться для синего кадра без лиц.")

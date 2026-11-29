@@ -44,6 +44,16 @@ class SourceStats(StreamModel):
     processed_frames: int = Field(default=0, ge=0)
     dropped_frames: int = Field(default=0, ge=0)
     reconnects: int = Field(default=0, ge=0)
+    decode_time_ms: float = Field(default=0, ge=0)
+
+
+class FrameTimings(StreamModel):
+    decode_ms: float = Field(default=0, ge=0)
+    queue_wait_ms: float = Field(default=0, ge=0)
+    detection_ms: float = Field(default=0, ge=0)
+    predict_wait_ms: float = Field(default=0, ge=0)
+    inference_ms: float = Field(default=0, ge=0)
+    preview_ms: float = Field(default=0, ge=0)
 
 
 class SourceError(StreamModel):
@@ -81,6 +91,7 @@ class StreamFrameEvent(EventBase):
     width: int = Field(gt=0)
     height: int = Field(gt=0)
     faces: list[FaceResult] = Field(default_factory=list)
+    timings: FrameTimings = Field(default_factory=FrameTimings)
     preview_jpeg: bytes = Field(min_length=4, max_length=1024 * 1024, repr=False)
 
     @model_validator(mode="after")

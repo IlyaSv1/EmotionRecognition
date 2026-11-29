@@ -16,12 +16,14 @@ import httpx
 
 
 COUNTERS = ("decoded_frames", "selected_frames", "processed_frames", "dropped_frames", "reconnects")
-CLEANUP_TIMEOUT_S = 15.0
+CLEANUP_TIMEOUT_S = 60.0
+TIMINGS = ("decode_ms", "queue_wait_ms", "detection_ms", "predict_wait_ms", "inference_ms", "preview_ms")
 COLUMNS = (
     "record_type", "started_at", "requested_sources", "requested_duration_s", "sample_interval_s",
     "base_url", "config", "profile_index", "input", "operation", "outcome", "http_status", "detail",
-    "elapsed_s", "source_id", "name", "kind", "state", "run_id", "stale", "error_code",
+    "cleanup_timeout_s", "elapsed_s", "source_id", "name", "kind", "state", "run_id", "stale", "error_code",
     "target_fps", "observed_fps", "result_age_ms", "sequence", "processing_latency_ms", *COUNTERS,
+    "decode_time_ms", *TIMINGS,
 )
 
 
@@ -115,6 +117,8 @@ def sample(source, elapsed, previous):
     result = source["latest_result"] or {}
     row = {key: source[key] for key in ("source_id", "name", "kind", "state", "run_id", "stale", "result_age_ms")}
     row.update({key: source["stats"][key] for key in COUNTERS})
+    row["decode_time_ms"] = source["stats"].get("decode_time_ms")
+    row.update({key: result.get("timings", {}).get(key) for key in TIMINGS})
     before = previous.get(source_id)
     observed = None
     if before and before["run_id"] == row["run_id"] and row["run_id"] and elapsed > before["elapsed_s"]:
@@ -130,7 +134,10 @@ def sample(source, elapsed, previous):
     return row
 
 
-def clean_up(client, owned, record):
+def clean_up(client, owned, record, *, timeout=None):
+    timeout = CLEANUP_TIMEOUT_S if timeout is None else timeout
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("Время очистки должно быть конечным положительным числом.")
     pending = set(owned)
     for source_id in owned:
         try:
@@ -143,7 +150,7 @@ def clean_up(client, owned, record):
         else:
             record("stop", {**owned[source_id], "state": state})
 
-    deadline = monotonic() + CLEANUP_TIMEOUT_S
+    deadline = monotonic() + timeout
     while pending:
         for source_id in sorted(pending):
             current = None
@@ -212,7 +219,8 @@ def collect_samples(client, started, duration, interval, owned, run_start, write
             record("process", owned[source_id], RunError("Нет обработанных кадров."))
 
 
-def run(client, selected, duration, interval, output, *, config=None):
+def run(client, selected, duration, interval, output, *, config=None, cleanup_timeout=None):
+    cleanup_timeout = CLEANUP_TIMEOUT_S if cleanup_timeout is None else cleanup_timeout
     owned = {}
     started = []
     samples = []
@@ -225,12 +233,13 @@ def run(client, selected, duration, interval, output, *, config=None):
     parameters = {
         "started_at": datetime.now(UTC).isoformat(), "requested_sources": len(selected),
         "requested_duration_s": duration, "sample_interval_s": interval,
+        "cleanup_timeout_s": cleanup_timeout,
         "config": str(config) if config else None,
         "base_url": str(client.base_url.copy_with(username=None, password=None, query=None, fragment=None)),
     }
     run_start = monotonic()
     with (output / "metrics.csv").open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, COLUMNS)
+        writer = csv.DictWriter(file, COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerow({"record_type": "run", **parameters})
 
@@ -264,7 +273,7 @@ def run(client, selected, duration, interval, output, *, config=None):
         except KeyboardInterrupt:
             record("run", {}, RunError("Прогон прерван пользователем."))
         finally:
-            clean_up(client, owned, record)
+            clean_up(client, owned, record, timeout=cleanup_timeout)
             errors = [operation for operation in operations if operation["outcome"] == "error"]
             report = {
                 **parameters, "profiles": inputs, "source_ids": list(owned), "started_source_ids": started,
@@ -291,6 +300,8 @@ def main():
     parser.add_argument("--count", type=int, choices=(1, 5, 10, 20), required=True)
     parser.add_argument("--duration", type=positive, default=60)
     parser.add_argument("--interval", type=positive, default=1)
+    parser.add_argument("--cleanup-timeout", type=positive, default=CLEANUP_TIMEOUT_S,
+                        help="Окно повторной остановки и удаления, по умолчанию 60 с")
     parser.add_argument("--output", type=Path, required=True, help="Новая папка для CSV и JSON")
     args = parser.parse_args()
     try:
@@ -301,7 +312,8 @@ def main():
         with httpx.Client(base_url=base_url, timeout=30, trust_env=not local) as client:
             selected = list(islice(cycle(list(profiles(args.config))), args.count))
             args.output.mkdir(parents=True)
-            return run(client, selected, args.duration, args.interval, args.output, config=args.config)
+            return run(client, selected, args.duration, args.interval, args.output, config=args.config,
+                       cleanup_timeout=args.cleanup_timeout)
     except (RunError, OSError, ValueError, httpx.InvalidURL) as error:
         print(error, file=sys.stderr)
         return 1

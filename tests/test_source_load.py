@@ -145,3 +145,60 @@ def test_cleanup_timeout_reports_unfinished_source_id_and_reason(tmp_path, monke
         assert source_id in stderr
         assert "STOP_TIMEOUT" in stderr
         assert "secret" not in stderr
+
+
+class SlowCompletingRuntime(FakeRuntime):
+    def stop(self, source_id, run_id, timeout=10.0):
+        import time
+        self.stops.append((source_id, run_id))
+        if not hasattr(self, 'ready_at'):
+            self.ready_at = time.monotonic() + 0.5
+        if time.monotonic() < self.ready_at:
+            time.sleep(min(timeout, self.ready_at - time.monotonic()))
+        if time.monotonic() < self.ready_at:
+            raise TimeoutError('Вызов ML ещё выполняется.')
+
+
+def test_custom_cleanup_budget_waits_past_old_window_and_preserves_other_source(tmp_path, monkeypatch):
+    from scripts.source_load import clean_up
+
+    monkeypatch.setattr('scripts.source_load.CLEANUP_TIMEOUT_S', 0.15)
+    app = create_app(Settings(storage_dir=tmp_path, source_stop_timeout_s=0.05),
+                     StubAnalyzer(), runtime_factory=SlowCompletingRuntime)
+    profile = {'name':'Источник', 'kind':'rtsp', 'url':'rtsp://localhost/camera'}
+    recorded = []
+    with TestClient(app) as client:
+        foreign = request(client, 'POST', '/api/sources', json=profile)
+        owned = request(client, 'POST', '/api/sources', json=profile)
+        source_id = owned['source_id']
+        request(client, 'POST', f'/api/sources/{source_id}/start')
+        clean_up(client, {source_id: {'source_id':source_id}},
+                 lambda op, src, error=None: recorded.append((op, src, error)), timeout=2)
+        assert request(client, 'GET', '/api/sources')['items'] == [foreign]
+        assert len(app.state.sources.runtime.stops) >= 2
+        assert not [error for _, _, error in recorded if error is not None]
+        assert recorded[-1][0] == 'delete'
+
+
+def test_cli_export_preserves_stage_timings_and_cleanup_budget(tmp_path):
+    from app.stream_types import FrameTimings
+
+    class TimedRuntime(FakeRuntime):
+        def start(self, config, emit):
+            super().start(config, emit)
+            event = frame(config)
+            emit(event.model_copy(update={'timings': FrameTimings(
+                decode_ms=1, queue_wait_ms=2, detection_ms=3, predict_wait_ms=4, inference_ms=35, preview_ms=6)}))
+
+    app = create_app(Settings(storage_dir=tmp_path), StubAnalyzer(), runtime_factory=TimedRuntime)
+    profile = {'name':'Источник', 'kind':'rtsp', 'url':'rtsp://localhost/camera'}
+    with TestClient(app) as client:
+        assert run(client, [profile], 0.02, 0.01, tmp_path, cleanup_timeout=7) == 0
+    report = json.loads((tmp_path/'metrics.json').read_text())
+    rows = list(csv.DictReader((tmp_path/'metrics.csv').open()))
+    assert report['cleanup_timeout_s'] == 7
+    row = report['samples'][-1]
+    assert row['predict_wait_ms'] == 4 and row['inference_ms'] == 35
+    exported = [r for r in rows if r['record_type']=='sample'][-1]
+    assert float(exported['inference_ms']) == 35
+    assert float(exported['decode_ms']) == 1

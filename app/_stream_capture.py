@@ -10,6 +10,7 @@ import numpy as np
 
 # Индексы общей метаинформации под одним multiprocessing.Lock.
 DECODED, SELECTED, WIDTH, HEIGHT, RECEIVED, UTC_NS, MEDIA_MS, SEQUENCE = range(8)
+DECODE_NS, FRAME_DECODE_NS = 8, 9
 
 
 def capture_source(config, control, metadata, guard, stopped):
@@ -45,7 +46,11 @@ def capture_source(config, control, metadata, guard, stopped):
         shape = None
 
         while not stopped.is_set():
+            read_started = time.monotonic_ns()
             ok, frame = capture.read()
+            decode_ns = time.monotonic_ns() - read_started
+            with guard:
+                metadata[DECODE_NS] += decode_ns
             if not ok or frame is None:
                 if config.kind == "rtsp":
                     control.send(("error", "READ_TIMEOUT"))
@@ -97,6 +102,7 @@ def capture_source(config, control, metadata, guard, stopped):
                     metadata[RECEIVED], metadata[UTC_NS] = received_ns, utc_ns
                     metadata[MEDIA_MS] = -1 if media_ms is None else round(media_ms)
                     metadata[SEQUENCE] = metadata[DECODED]
+                    metadata[FRAME_DECODE_NS] = decode_ns
                     metadata[DECODED] += 1
             else:
                 with guard:

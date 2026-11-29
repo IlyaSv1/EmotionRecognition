@@ -216,6 +216,7 @@ class SourceService:
                 timestamp_ms=event.timestamp_ms, media_timestamp_ms=event.media_timestamp_ms,
                 captured_at=event.captured_at.astimezone(timezone.utc), processed_at=datetime.now(timezone.utc),
                 processing_latency_ms=(event.completed_monotonic_ns - event.received_monotonic_ns) / 1_000_000,
+                timings=event.timings,
                 width=event.width, height=event.height, faces=event.faces,
                 preview_url=f"/api/sources/{record.source_id}/preview?run_id={record.run_id}&sequence={event.sequence}",
             )
