@@ -16,6 +16,7 @@ import httpx
 
 
 COUNTERS = ("decoded_frames", "selected_frames", "processed_frames", "dropped_frames", "reconnects")
+CLEANUP_TIMEOUT_S = 15.0
 COLUMNS = (
     "record_type", "started_at", "requested_sources", "requested_duration_s", "sample_interval_s",
     "base_url", "config", "profile_index", "input", "operation", "outcome", "http_status", "detail",
@@ -142,15 +143,29 @@ def clean_up(client, owned, record):
         else:
             record("stop", {**owned[source_id], "state": state})
 
-    deadline = monotonic() + 15
+    deadline = monotonic() + CLEANUP_TIMEOUT_S
     while pending:
         for source_id in sorted(pending):
+            current = None
             try:
+                current = request(client, "GET", f"/api/sources/{source_id}", timeout=2)
+                if (current["state"] == "failed"
+                        and (current.get("error") or {}).get("code") == "STOP_TIMEOUT"
+                        and monotonic() < deadline):
+                    response = request(client, "POST", f"/api/sources/{source_id}/stop", timeout=2)
+                    record("stop", {**owned[source_id], "state": response["state"]})
                 request(client, "DELETE", f"/api/sources/{source_id}", timeout=2)
             except OPERATION_ERRORS as error:
+                if isinstance(error, ApiError) and error.status == 404:
+                    record("delete", owned[source_id])
+                    pending.remove(source_id)
+                    continue
                 if isinstance(error, ApiError) and error.code == "SOURCE_BUSY" and monotonic() < deadline:
                     continue
                 record("delete", owned[source_id], error)
+                reason = (current.get("error") or {}).get("code") if current else None
+                detail = f"{reason}: {error_detail(error)}" if reason else error_detail(error)
+                print(f"Не удалось очистить источник {source_id}: {detail}", file=sys.stderr)
             else:
                 record("delete", owned[source_id])
             pending.remove(source_id)
