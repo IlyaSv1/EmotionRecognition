@@ -85,3 +85,63 @@ def test_partial_failure_records_affected_sources_and_continues(tmp_path, monkey
     with (tmp_path / "metrics.csv").open(encoding="utf-8", newline="") as file:
         errors_csv = [row for row in csv.DictReader(file) if row["outcome"] == "error"]
     assert [(row["operation"], row["profile_index"]) for row in errors_csv] == [("upload", "2"), ("start", "3")]
+
+
+class StopTimeoutOnceRuntime(FakeRuntime):
+    def stop(self, source_id, run_id, timeout=10.0):
+        self.stops.append((source_id, run_id))
+        if len(self.stops) == 1:
+            raise TimeoutError("Первый вызов ML ещё не завершился.")
+
+
+def test_cleanup_retries_stop_timeout_and_preserves_other_sources(tmp_path):
+    from scripts.source_load import clean_up
+
+    app = create_app(Settings(storage_dir=tmp_path), StubAnalyzer(), runtime_factory=StopTimeoutOnceRuntime)
+    profile = {"name": "Источник", "kind": "rtsp", "url": "rtsp://localhost/camera"}
+    recorded = []
+    with TestClient(app) as client:
+        foreign = request(client, "POST", "/api/sources", json=profile)
+        owned = request(client, "POST", "/api/sources", json=profile)
+        source_id = owned["source_id"]
+        request(client, "POST", f"/api/sources/{source_id}/start")
+        clean_up(client, {source_id: {"source_id": source_id}},
+                 lambda operation, source, error=None: recorded.append((operation, source, error)))
+        assert [source["source_id"] for source in request(client, "GET", "/api/sources")["items"]] == [foreign["source_id"]]
+        assert len(app.state.sources.runtime.stops) == 2
+        assert [operation for operation, _, error in recorded if error is None] == ["stop", "stop", "delete"]
+        assert not [error for _, _, error in recorded if error is not None]
+
+
+class StopAlwaysTimesOutRuntime(FakeRuntime):
+    def stop(self, source_id, run_id, timeout=10.0):
+        self.stops.append((source_id, run_id))
+        raise TimeoutError("Остановка ещё не подтверждена.")
+
+
+def test_cleanup_timeout_reports_unfinished_source_id_and_reason(tmp_path, monkeypatch, capsys):
+    import time
+    from scripts.source_load import clean_up
+
+    monkeypatch.setattr("scripts.source_load.CLEANUP_TIMEOUT_S", 0.3)
+    app = create_app(Settings(storage_dir=tmp_path), StubAnalyzer(), runtime_factory=StopAlwaysTimesOutRuntime)
+    recorded = []
+    with TestClient(app) as client:
+        owned = request(client, "POST", "/api/sources",
+                        json={"name": "Зависший", "kind": "rtsp", "url": "rtsp://user:secret@localhost/camera"})
+        source_id = owned["source_id"]
+        request(client, "POST", f"/api/sources/{source_id}/start")
+        started = time.monotonic()
+        clean_up(client, {source_id: {"source_id": source_id}},
+                 lambda operation, source, error=None: recorded.append((operation, source, error)))
+        assert time.monotonic() - started < 2
+        assert request(client, "GET", f"/api/sources/{source_id}")["state"] == "failed"
+        failed = [(operation, source, error) for operation, source, error in recorded if error is not None]
+        assert len(failed) == 1
+        assert failed[0][0] == "delete"
+        assert failed[0][1]["source_id"] == source_id
+        assert failed[0][2].code == "SOURCE_BUSY"
+        stderr = capsys.readouterr().err
+        assert source_id in stderr
+        assert "STOP_TIMEOUT" in stderr
+        assert "secret" not in stderr
