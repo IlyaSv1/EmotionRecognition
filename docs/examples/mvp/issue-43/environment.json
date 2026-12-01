@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-29",
+  "base_commit": "eccb6ff7475e9df14ad2ca748dd88af555b42987",
+  "os": "macOS 26.5.1 arm64",
+  "cpu": "Apple M1 Max",
+  "ram_bytes": 34359738368,
+  "python": "3.13.18",
+  "model": "Original HSEmotion enet_b2_7 CPU",
+  "detector": "YuNet face_detection_yunet_2023mar.onnx, original resolution",
+  "duration_s": 60,
+  "source_count": 20,
+  "config": "docs/examples/mvp/load-config.json",
+  "warmup": "API returned a result with a face, source stopped and deleted",
+  "patch": "working tree follow-up #43/#40; both runs use identical code, EMOTION_TORCH_THREADS differs",
+  "weights_cache": "Pre-existing original model, path redirected in verification launcher; runtime/model not stubbed"
+}

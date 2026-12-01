@@ -15,11 +15,13 @@ import numpy as np
 
 from app._stream_capture import (
     DECODED, SELECTED, WIDTH, HEIGHT, RECEIVED, UTC_NS, MEDIA_MS, SEQUENCE, capture_source,
+    DECODE_NS, FRAME_DECODE_NS,
 )
+from app.inference import SerializedPredict
 from app.schemas import FaceResult
 from app.stream_types import (
     Emit, Predict, SourceState, SourceStats, StreamConfig,
-    StreamStateEvent, StreamFrameEvent, StreamErrorEvent,
+    StreamStateEvent, StreamFrameEvent, StreamErrorEvent, FrameTimings,
 )
 from app.video import FaceDetector, draw_faces
 
@@ -34,6 +36,7 @@ class _Frame:
     received_ns: int
     utc_ns: int
     media_ms: int | None
+    decode_ns: int = 0
 
 
 @dataclass
@@ -214,7 +217,7 @@ class StreamRuntime:
 
     def _capture_attempt(self, source: _Source) -> tuple[str, bool]:
         parent, child = self._context.Pipe()
-        metadata = self._context.RawArray("q", 8)
+        metadata = self._context.RawArray("q", 10)
         guard = self._context.Lock()
         stopped = self._context.Event()
         process = self._context.Process(
@@ -226,6 +229,7 @@ class StreamRuntime:
         opening = False
         opened = False
         decoded = selected = 0
+        decode_ns = 0
         code = "CONNECT_FAILED"
         activity = heartbeat = time.monotonic()
         with self._condition:
@@ -259,6 +263,7 @@ class StreamRuntime:
                 if guard.acquire(timeout=0.01):
                     try:
                         current_decoded, current_selected = metadata[DECODED], metadata[SELECTED]
+                        current_decode_ns = metadata[DECODE_NS]
                         pending = None
                         if (current_selected > selected and memory is not None
                                 and (metadata[HEIGHT], metadata[WIDTH], 3) == memory_shape):
@@ -267,12 +272,14 @@ class StreamRuntime:
                             pending = _Frame(
                                 image, base_sequence + metadata[SEQUENCE], metadata[RECEIVED],
                                 metadata[UTC_NS], None if metadata[MEDIA_MS] < 0 else metadata[MEDIA_MS],
+                                metadata[FRAME_DECODE_NS],
                             )
                     finally:
                         guard.release()
                     with self._condition:
                         self._count(source, decoded_frames=current_decoded - decoded,
-                                    selected_frames=current_selected - selected)
+                                    selected_frames=current_selected - selected,
+                                    decode_time_ms=(current_decode_ns - decode_ns) / 1e6)
                         if pending is None:
                             self._count(source, dropped_frames=current_selected - selected)
                         if pending is not None:
@@ -288,6 +295,7 @@ class StreamRuntime:
                     if current_decoded > decoded:
                         activity = time.monotonic()
                     decoded, selected = current_decoded, current_selected
+                    decode_ns = current_decode_ns
                 now = time.monotonic()
                 if now - heartbeat >= 1:
                     with self._condition:
@@ -327,6 +335,7 @@ class StreamRuntime:
                     with self._condition:
                         self._count(source, decoded_frames=metadata[DECODED] - decoded,
                                     selected_frames=metadata[SELECTED] - selected,
+                                    decode_time_ms=(metadata[DECODE_NS] - decode_ns) / 1e6,
                                     dropped_frames=metadata[SELECTED] - selected)
                 finally:
                     guard.release()
@@ -358,10 +367,22 @@ class StreamRuntime:
                 frame, source.slot = source.slot, None
                 source.busy = True
             try:
+                detection_started = time.monotonic_ns()
                 if detector is None:
                     detector = FaceDetector()
                 detected = detector.detect(frame.image)
-                predictions = self.predict([crop for _, crop in detected]) if detected else []
+                detection_completed = time.monotonic_ns()
+                predict_wait_ms = inference_ms = 0.0
+                predictions = []
+                if detected:
+                    crops = [crop for _, crop in detected]
+                    if isinstance(self.predict, SerializedPredict):
+                        predictions, predict_wait_ms, inference_ms = self.predict.measure(crops)
+                    else:
+                        predict_started = time.monotonic_ns()
+                        predictions = self.predict(crops)
+                        inference_ms = (time.monotonic_ns() - predict_started) / 1e6
+                preview_started = time.monotonic_ns()
                 faces = [
                     FaceResult(bbox=box, emotion=prediction["emotion"], confidence=prediction["confidence"])
                     for (box, _), prediction in zip(detected, predictions, strict=True)
@@ -386,6 +407,13 @@ class StreamRuntime:
                             captured_at=datetime.fromtimestamp(frame.utc_ns / 1e9, tz=timezone.utc),
                             received_monotonic_ns=frame.received_ns, completed_monotonic_ns=completed_ns,
                             width=width, height=height, faces=faces, preview_jpeg=jpeg.tobytes(),
+                            timings=FrameTimings(
+                                decode_ms=frame.decode_ns / 1e6,
+                                queue_wait_ms=max(0, detection_started - frame.received_ns) / 1e6,
+                                detection_ms=(detection_completed - detection_started) / 1e6,
+                                predict_wait_ms=predict_wait_ms, inference_ms=inference_ms,
+                                preview_ms=(completed_ns - preview_started) / 1e6,
+                            ),
                             stats=source.stats.model_copy(update={"processed_frames": source.stats.processed_frames + 1}),
                         )
                         source.stats = event.stats

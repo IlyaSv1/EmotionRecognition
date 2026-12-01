@@ -1,0 +1,72 @@
+{
+  "base_commit": "eccb6ff7475e9df14ad2ca748dd88af555b42987",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "cpu": "arm",
+  "python": "3.13.18",
+  "torch_threads": 1,
+  "first_predict_delay_s": 35.0,
+  "duration_s": 12.0,
+  "count": 1,
+  "cli_exit": 1,
+  "remaining": 1,
+  "sources_with_results": 0,
+  "processed_frames": 0,
+  "warm_result": null,
+  "last_samples": [
+    {
+      "source_id": "7f380bb2-70ef-463b-87f3-43733619d756",
+      "name": "Mixkit с лицом 1",
+      "kind": "video",
+      "state": "running",
+      "run_id": "07b0e6c4-cbb9-4538-a67c-3263dba902c2",
+      "stale": true,
+      "result_age_ms": null,
+      "decoded_frames": 273,
+      "selected_frames": 22,
+      "processed_frames": 0,
+      "dropped_frames": 20,
+      "reconnects": 0,
+      "decode_time_ms": 1880.516302,
+      "decode_ms": null,
+      "queue_wait_ms": null,
+      "detection_ms": null,
+      "predict_wait_ms": null,
+      "inference_ms": null,
+      "preview_ms": null,
+      "elapsed_s": 12.049897,
+      "target_fps": 2.0,
+      "observed_fps": 0.0,
+      "error_code": null,
+      "sequence": null,
+      "processing_latency_ms": null
+    }
+  ],
+  "errors": [
+    {
+      "profile_index": 1,
+      "name": "Mixkit с лицом 1",
+      "kind": "video",
+      "input": "../../../testdata/raw/mixkit/mixkit_happy_007.mp4",
+      "source_id": "7f380bb2-70ef-463b-87f3-43733619d756",
+      "operation": "process",
+      "outcome": "error",
+      "detail": "Нет обработанных кадров.",
+      "error_code": null,
+      "http_status": null,
+      "elapsed_s": 12.054485
+    },
+    {
+      "profile_index": 1,
+      "name": "Mixkit с лицом 1",
+      "kind": "video",
+      "input": "../../../testdata/raw/mixkit/mixkit_happy_007.mp4",
+      "source_id": "7f380bb2-70ef-463b-87f3-43733619d756",
+      "operation": "delete",
+      "outcome": "error",
+      "detail": "DELETE /api/sources/7f380bb2-70ef-463b-87f3-43733619d756: HTTP 409 (SOURCE_BUSY)",
+      "error_code": "SOURCE_BUSY",
+      "http_status": 409,
+      "elapsed_s": 27.065291
+    }
+  ]
+}

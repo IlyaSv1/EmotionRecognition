@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.schemas import FaceResult
-from app.stream_types import SourceError, SourceKind, SourceState, SourceStats
+from app.stream_types import FrameTimings, SourceError, SourceKind, SourceState, SourceStats
 
 
 class SourceCreate(BaseModel):
@@ -58,6 +58,7 @@ class SourceFrameResult(BaseModel):
     captured_at: datetime
     processed_at: datetime
     processing_latency_ms: float
+    timings: FrameTimings = Field(default_factory=FrameTimings)
     width: int
     height: int
     faces: list[FaceResult]
