@@ -194,8 +194,8 @@ def test_cli_export_preserves_stage_timings_and_cleanup_budget(tmp_path):
     profile = {'name':'Источник', 'kind':'rtsp', 'url':'rtsp://localhost/camera'}
     with TestClient(app) as client:
         assert run(client, [profile], 0.02, 0.01, tmp_path, cleanup_timeout=7) == 0
-    report = json.loads((tmp_path/'metrics.json').read_text())
-    rows = list(csv.DictReader((tmp_path/'metrics.csv').open()))
+    report = json.loads((tmp_path/'metrics.json').read_text(encoding='utf-8'))
+    rows = list(csv.DictReader((tmp_path/'metrics.csv').open(encoding='utf-8', newline='')))
     assert report['cleanup_timeout_s'] == 7
     row = report['samples'][-1]
     assert row['predict_wait_ms'] == 4 and row['inference_ms'] == 35
