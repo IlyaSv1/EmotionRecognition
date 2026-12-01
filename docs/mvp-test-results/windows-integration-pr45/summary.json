@@ -1,0 +1,70 @@
+{
+  "cold": {
+    "label": "cold-1",
+    "exit_code": 0,
+    "elapsed_s": 13.21,
+    "source_count": 1,
+    "sources_decoded": 1,
+    "sources_processed": 1,
+    "processed_frames": 21,
+    "errors": [],
+    "stop_operations": 1,
+    "remaining_count": 0,
+    "sources_with_result": 1,
+    "frames": 21,
+    "stale_last": 0,
+    "fps_range": [
+      1.7499,
+      1.7499
+    ],
+    "max_stage_sum_residual_ms": 0.018,
+    "controlled_first_predict_delay_s": 0
+  },
+  "warm-20": {
+    "label": "warm-20",
+    "exit_code": 0,
+    "elapsed_s": 61.82,
+    "source_count": 20,
+    "sources_decoded": 20,
+    "sources_processed": 20,
+    "processed_frames": 484,
+    "errors": [],
+    "stop_operations": 20,
+    "remaining_count": 0,
+    "sources_with_result": 20,
+    "frames": 484,
+    "stale_last": 0,
+    "fps_range": [
+      0.4,
+      0.4167
+    ],
+    "max_stage_sum_residual_ms": 0.0644,
+    "controlled_first_predict_delay_s": 0
+  },
+  "cold-delayed": {
+    "label": "cold-1",
+    "exit_code": 1,
+    "elapsed_s": 37.97,
+    "source_count": 1,
+    "sources_decoded": 1,
+    "sources_processed": 0,
+    "processed_frames": 0,
+    "errors": [
+      [
+        "process",
+        "Нет обработанных кадров."
+      ]
+    ],
+    "stop_operations": 3,
+    "remaining_count": 0,
+    "sources_with_result": 0,
+    "frames": 0,
+    "stale_last": 1,
+    "fps_range": [
+      0.0,
+      0.0
+    ],
+    "max_stage_sum_residual_ms": 0,
+    "controlled_first_predict_delay_s": 35
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.7",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "logical_cpus": 16,
+  "ml": "Original CPU; default PR45 torch thread budget = 1; cached weights",
+  "pr44": "ba37df4056cc4f0216e2c10d8fe8603afede0ed9",
+  "pr45": "a083a9ea10616d1e70bbb63a91bf7c2bf4c06a9f",
+  "reviewed_runtime_commit": "a083a9ea10616d1e70bbb63a91bf7c2bf4c06a9f",
+  "test_encoding_fix_commit": "4f89461dadd2664acaa8a5015d4af44405d3c8e7",
+  "merged_runtime_commit": "3d7c1dbf3a624d2d538c73eca7584093da2603ab",
+  "pytest": {
+    "passed": 124,
+    "warnings": 10,
+    "duration_s": 52.97,
+    "utf8_mode_forced": false
+  },
+  "resource_time_series_recorded": false,
+  "os_ram_bytes_recorded_at_publication": 16893206528
+}
