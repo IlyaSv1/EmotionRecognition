@@ -202,3 +202,30 @@ def test_cli_export_preserves_stage_timings_and_cleanup_budget(tmp_path):
     exported = [r for r in rows if r['record_type']=='sample'][-1]
     assert float(exported['inference_ms']) == 35
     assert float(exported['decode_ms']) == 1
+
+
+def test_warmup_only_waits_for_owned_started_sources_and_is_exported(tmp_path):
+    app=create_app(Settings(storage_dir=tmp_path),StubAnalyzer(),runtime_factory=SamplingRuntime)
+    profile={'name':'Источник','kind':'rtsp','url':'rtsp://localhost/camera'}
+    with TestClient(app) as client:
+        foreign=request(client,'POST','/api/sources',json=profile)
+        assert run(client,[profile],.02,.01,tmp_path,warmup_timeout=1)==0
+        assert request(client,'GET','/api/sources')['items']==[foreign]
+    report=json.loads((tmp_path/'metrics.json').read_text(encoding='utf-8'))
+    assert report['warmup_timeout_s']==1
+    warm=[op for op in report['operations'] if op['operation']=='warmup']
+    assert len(warm)==1 and warm[0]['outcome']=='ok'
+    assert warm[0]['source_id']!=foreign['source_id']
+    assert report['samples'][0]['elapsed_s']>=warm[0]['elapsed_s']
+
+
+def test_warmup_timeout_is_reported_and_owned_sources_are_still_cleaned(tmp_path):
+    app=create_app(Settings(storage_dir=tmp_path),StubAnalyzer(),runtime_factory=FakeRuntime)
+    profile={'name':'Источник','kind':'rtsp','url':'rtsp://localhost/camera'}
+    with TestClient(app) as client:
+        assert run(client,[profile],.02,.01,tmp_path,warmup_timeout=.05)==1
+        assert request(client,'GET','/api/sources')['items']==[]
+    report=json.loads((tmp_path/'metrics.json').read_text(encoding='utf-8'))
+    warm=[op for op in report['operations'] if op['operation']=='warmup']
+    assert len(warm)==1 and warm[0]['outcome']=='error'
+    assert any(op['operation']=='delete' and op['outcome']=='ok' for op in report['operations'])

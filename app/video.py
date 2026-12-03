@@ -67,19 +67,29 @@ def sample_frames(source: Path, analysis_fps: int) -> Iterator[tuple[int, Frame]
 
 
 class FaceDetector:
-    def __init__(self) -> None:
+    def __init__(self, max_side: int = 0) -> None:
+        if not isinstance(max_side, int) or max_side < 0:
+            raise ValueError("max_side must be a non-negative integer.")
+        self.max_side = max_side
         model_path = Path(__file__).with_name("models") / "face_detection_yunet_2023mar.onnx"
         self.model = cv2.FaceDetectorYN.create(str(model_path), "", (320, 320), 0.9)
 
     def detect(self, frame: Frame) -> list[tuple[Box, Frame]]:
         height, width = frame.shape[:2]
-        self.model.setInputSize((width, height))
-        _, detections = self.model.detect(frame)
+        scale = min(1.0, self.max_side / max(width, height)) if self.max_side else 1.0
+        image = frame
+        if scale < 1:
+            image = cv2.resize(frame, (max(1, round(width * scale)), max(1, round(height * scale))),
+                               interpolation=cv2.INTER_AREA)
+        self.model.setInputSize((image.shape[1], image.shape[0]))
+        _, detections = self.model.detect(image)
         if detections is None:
             return []
         faces = []
         for detection in detections:
             x, y, w, h = detection[:4]
+            sx, sy = width / image.shape[1], height / image.shape[0]
+            x, y, w, h = x * sx, y * sy, w * sx, h * sy
             x1, y1 = max(0, math.floor(x)), max(0, math.floor(y))
             x2, y2 = min(width, math.ceil(x + w)), min(height, math.ceil(y + h))
             if x1 < x2 and y1 < y2:

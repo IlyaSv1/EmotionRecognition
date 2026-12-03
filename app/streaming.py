@@ -2,6 +2,7 @@
 
 import logging
 import multiprocessing
+import os
 from multiprocessing import shared_memory
 from collections import deque
 from dataclasses import dataclass, field
@@ -27,6 +28,7 @@ from app.video import FaceDetector, draw_faces
 
 logger = logging.getLogger(__name__)
 RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
+MAX_INFERENCE_FACES = 8
 
 
 @dataclass
@@ -54,8 +56,21 @@ class _Source:
     failure: str | None = None
 
 
+@dataclass
+class _Work:
+    source: _Source
+    frame: _Frame
+    detection_started: int = 0
+    detection_completed: int = 0
+    detected: list = field(default_factory=list)
+
+
 class StreamRuntime:
     def __init__(self, predict: Predict):
+        self.batch_size = int(os.environ.get("EMOTION_STREAM_BATCH", "1"))
+        self.detector_max_side = int(os.environ.get("EMOTION_DETECTOR_MAX_SIDE", "0"))
+        if not 1 <= self.batch_size <= 20 or self.detector_max_side < 0:
+            raise ValueError("EMOTION_STREAM_BATCH must be 1..20; EMOTION_DETECTOR_MAX_SIDE must be >= 0.")
         self.predict = predict
         self._context = multiprocessing.get_context("spawn")
         self._condition = threading.Condition(threading.RLock())
@@ -346,85 +361,174 @@ class StreamRuntime:
                 memory.unlink()
         return code, decoded > 0
 
+    def _release_work(self, work: _Work) -> None:
+        with self._condition:
+            work.source.busy = False
+            self._condition.notify_all()
+
+    def _discard_work(self, work: _Work) -> None:
+        with self._condition:
+            self._count(work.source, dropped_frames=1)
+        self._release_work(work)
+
+    def _fail_work(self, work: _Work) -> None:
+        with self._condition:
+            source = work.source
+            self._count(source, dropped_frames=1)
+            if not source.stopped.is_set():
+                source.failure = "INFERENCE_FAILED"
+                source.stopped.set()
+            self._drop_slot(source)
+        self._release_work(work)
+
+    def _predict_crops(self, crops):
+        requested = time.monotonic_ns()
+        predictions = []
+        wait_ms = inference_ms = 0.0
+        for offset in range(0, len(crops), MAX_INFERENCE_FACES):
+            chunk = crops[offset:offset + MAX_INFERENCE_FACES]
+            if isinstance(self.predict, SerializedPredict):
+                result, waiting, running = self.predict.measure(chunk)
+            else:
+                started = time.monotonic_ns()
+                result = self.predict(chunk)
+                waiting, running = 0.0, (time.monotonic_ns() - started) / 1e6
+            if len(result) != len(chunk):
+                raise ValueError("Classifier returned an unexpected number of predictions.")
+            predictions.extend(result)
+            wait_ms += waiting
+            inference_ms += running
+        completed = time.monotonic_ns()
+        if len(predictions) != len(crops):
+            raise ValueError("Classifier returned an unexpected number of predictions.")
+        return predictions, wait_ms, inference_ms, requested, completed
+
+    def _publish_work(self, work, predictions, wait_ms, inference_ms,
+                      requested, prediction_completed, batch_faces):
+        source, frame = work.source, work.frame
+        preview_started = time.monotonic_ns()
+        faces = [
+            FaceResult(bbox=box, emotion=p["emotion"], confidence=p["confidence"])
+            for (box, _), p in zip(work.detected, predictions, strict=True)
+        ]
+        draw_faces(frame.image, faces)
+        height, width = frame.image.shape[:2]
+        scale = min(1.0, 640 / max(width, height))
+        preview = cv2.resize(frame.image, (max(1, round(width * scale)), max(1, round(height * scale))))
+        ok, jpeg = cv2.imencode(".jpg", preview, [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if not ok:
+            raise RuntimeError("Не удалось сформировать JPEG.")
+        completed_ns = time.monotonic_ns()
+        with self._condition:
+            if source.stopped.is_set():
+                self._count(source, dropped_frames=1)
+                return
+            event = StreamFrameEvent(
+                source_id=source.config.source_id, run_id=source.config.run_id,
+                sequence=frame.sequence,
+                timestamp_ms=max(0, (frame.received_ns - source.started_ns) // 1_000_000),
+                media_timestamp_ms=frame.media_ms,
+                captured_at=datetime.fromtimestamp(frame.utc_ns / 1e9, tz=timezone.utc),
+                received_monotonic_ns=frame.received_ns, completed_monotonic_ns=completed_ns,
+                width=width, height=height, faces=faces, preview_jpeg=jpeg.tobytes(),
+                timings=FrameTimings(
+                    decode_ms=frame.decode_ns / 1e6,
+                    queue_wait_ms=max(0, work.detection_started - frame.received_ns) / 1e6,
+                    detection_ms=(work.detection_completed - work.detection_started) / 1e6,
+                    predict_wait_ms=wait_ms, inference_ms=inference_ms,
+                    preview_ms=(completed_ns - preview_started) / 1e6,
+                    batch_wait_ms=(max(0, requested - work.detection_completed)
+                                   + max(0, preview_started - prediction_completed)
+                                   + max(0, prediction_completed - requested
+                                         - round((wait_ms + inference_ms) * 1e6))) / 1e6,
+                    inference_batch_size=batch_faces,
+                ),
+                stats=source.stats.model_copy(update={"processed_frames": source.stats.processed_frames + 1}),
+            )
+            source.stats = event.stats
+            source.emit(event)
+
+    def _process_group(self, group):
+        active = []
+        for work in group:
+            if work.source.stopped.is_set():
+                self._discard_work(work)
+            else:
+                active.append(work)
+        if not active:
+            return
+        crops = [crop for work in active for _, crop in work.detected]
+        try:
+            predictions, wait_ms, inference_ms, requested, completed = self._predict_crops(crops)
+        except Exception:
+            # Ошибка одного набора лиц не должна завершить другие источники пакета.
+            # Повтор по источникам нужен только в ошибочном пути.
+            for work in active:
+                if work.source.stopped.is_set():
+                    self._discard_work(work)
+                    continue
+                if len(active) == 1:
+                    self._fail_work(work)
+                    continue
+                try:
+                    own = [crop for _, crop in work.detected]
+                    result, wait_ms, inference_ms, requested, completed = self._predict_crops(own)
+                    self._publish_work(work, result, wait_ms, inference_ms, requested, completed,
+                                       min(len(own), MAX_INFERENCE_FACES))
+                except Exception:
+                    self._fail_work(work)
+                else:
+                    self._release_work(work)
+            return
+        offset = 0
+        for work in active:
+            count = len(work.detected)
+            try:
+                self._publish_work(work, predictions[offset:offset + count], wait_ms, inference_ms,
+                                   requested, completed, min(len(crops), MAX_INFERENCE_FACES))
+            except Exception:
+                self._fail_work(work)
+            else:
+                self._release_work(work)
+            offset += count
+
     def _process_frames(self) -> None:
         detector = None
         while True:
             with self._condition:
-                ready = None
+                ready = []
                 for _ in range(len(self._rotation)):
                     source_id = self._rotation[0]
                     self._rotation.rotate(-1)
                     source = self._sources[source_id]
                     if source.slot is not None and not source.stopped.is_set():
-                        ready = source
-                        break
-                if ready is None:
+                        frame, source.slot = source.slot, None
+                        source.busy = True
+                        ready.append(_Work(source, frame))
+                        if len(ready) >= self.batch_size:
+                            break
+                if not ready:
                     if self._closed:
                         return
                     self._condition.wait(timeout=0.1)
                     continue
-                source = ready
-                frame, source.slot = source.slot, None
-                source.busy = True
-            try:
-                detection_started = time.monotonic_ns()
-                if detector is None:
-                    detector = FaceDetector()
-                detected = detector.detect(frame.image)
-                detection_completed = time.monotonic_ns()
-                predict_wait_ms = inference_ms = 0.0
-                predictions = []
-                if detected:
-                    crops = [crop for _, crop in detected]
-                    if isinstance(self.predict, SerializedPredict):
-                        predictions, predict_wait_ms, inference_ms = self.predict.measure(crops)
+            group = []
+            for work in ready:
+                if work.source.stopped.is_set():
+                    self._discard_work(work)
+                    continue
+                try:
+                    work.detection_started = time.monotonic_ns()
+                    if detector is None:
+                        detector = FaceDetector(max_side=self.detector_max_side)
+                    work.detected = detector.detect(work.frame.image)
+                    work.detection_completed = time.monotonic_ns()
+                    if work.detected:
+                        group.append(work)
                     else:
-                        predict_started = time.monotonic_ns()
-                        predictions = self.predict(crops)
-                        inference_ms = (time.monotonic_ns() - predict_started) / 1e6
-                preview_started = time.monotonic_ns()
-                faces = [
-                    FaceResult(bbox=box, emotion=prediction["emotion"], confidence=prediction["confidence"])
-                    for (box, _), prediction in zip(detected, predictions, strict=True)
-                ]
-                draw_faces(frame.image, faces)
-                height, width = frame.image.shape[:2]
-                scale = min(1.0, 640 / max(width, height))
-                preview = cv2.resize(frame.image, (max(1, round(width * scale)), max(1, round(height * scale))))
-                ok, jpeg = cv2.imencode(".jpg", preview, [cv2.IMWRITE_JPEG_QUALITY, 80])
-                if not ok:
-                    raise RuntimeError("Не удалось сформировать JPEG.")
-                completed_ns = time.monotonic_ns()
-                with self._condition:
-                    if source.stopped.is_set():
-                        self._count(source, dropped_frames=1)
-                    else:
-                        event = StreamFrameEvent(
-                            source_id=source.config.source_id, run_id=source.config.run_id,
-                            sequence=frame.sequence,
-                            timestamp_ms=max(0, (frame.received_ns - source.started_ns) // 1_000_000),
-                            media_timestamp_ms=frame.media_ms,
-                            captured_at=datetime.fromtimestamp(frame.utc_ns / 1e9, tz=timezone.utc),
-                            received_monotonic_ns=frame.received_ns, completed_monotonic_ns=completed_ns,
-                            width=width, height=height, faces=faces, preview_jpeg=jpeg.tobytes(),
-                            timings=FrameTimings(
-                                decode_ms=frame.decode_ns / 1e6,
-                                queue_wait_ms=max(0, detection_started - frame.received_ns) / 1e6,
-                                detection_ms=(detection_completed - detection_started) / 1e6,
-                                predict_wait_ms=predict_wait_ms, inference_ms=inference_ms,
-                                preview_ms=(completed_ns - preview_started) / 1e6,
-                            ),
-                            stats=source.stats.model_copy(update={"processed_frames": source.stats.processed_frames + 1}),
-                        )
-                        source.stats = event.stats
-                        source.emit(event)
-            except Exception:
-                with self._condition:
-                    self._count(source, dropped_frames=1)
-                    source.failure = "INFERENCE_FAILED"
-                    source.stopped.set()
-                    self._drop_slot(source)
-            finally:
-                with self._condition:
-                    source.busy = False
-                    self._condition.notify_all()
+                        self._publish_work(work, [], 0.0, 0.0,
+                                           work.detection_completed, work.detection_completed, 0)
+                        self._release_work(work)
+                except Exception:
+                    self._fail_work(work)
+            self._process_group(group)

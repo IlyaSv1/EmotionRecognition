@@ -5,6 +5,15 @@ import imageio_ffmpeg
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def isolate_runtime_configuration(monkeypatch):
+    # Тесты должны проходить и из терминала, настроенного для GPU-прогонов.
+    for name in ("EMOTION_DEVICE", "EMOTION_TORCH_THREADS", "EMOTION_STREAM_FPS",
+                 "EMOTION_STREAM_BATCH", "EMOTION_DETECTOR_MAX_SIDE",
+                 "EMOTION_ML_V33_WEIGHTS", "EMOTION_ML_V35"):
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture(scope="session")
 def video_factory(tmp_path_factory):
     directory = tmp_path_factory.mktemp("media")

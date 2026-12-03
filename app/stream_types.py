@@ -54,6 +54,8 @@ class FrameTimings(StreamModel):
     predict_wait_ms: float = Field(default=0, ge=0)
     inference_ms: float = Field(default=0, ge=0)
     preview_ms: float = Field(default=0, ge=0)
+    batch_wait_ms: float = Field(default=0, ge=0)
+    inference_batch_size: int = Field(default=0, ge=0)
 
 
 class SourceError(StreamModel):

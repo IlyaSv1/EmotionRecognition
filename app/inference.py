@@ -18,7 +18,7 @@ def _configure_torch_threads():
     if threads < 1:
         raise ValueError("EMOTION_TORCH_THREADS должен быть положительным целым числом.")
     torch.set_num_threads(threads)
-    logging.getLogger(__name__).info("CPU-инференс: torch_threads=%s", torch.get_num_threads())
+    logging.getLogger(__name__).info("PyTorch CPU threads=%s", torch.get_num_threads())
 
 
 def model_predict(faces_bgr):

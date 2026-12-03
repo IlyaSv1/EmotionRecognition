@@ -28,11 +28,26 @@ EMOTION_MAP = {
 @lru_cache(maxsize=1)
 def _get_model():
     """Load the model once per process."""
-    return EmotiEffLibRecognizer(
+    device = os.environ.get("EMOTION_DEVICE", "cpu").strip().lower()
+    if device not in {"cpu", "cuda", "mps"}:
+        raise ValueError("EMOTION_DEVICE must be cpu, cuda or mps.")
+    if device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA is unavailable; install a compatible CUDA PyTorch build and driver.")
+    if device == "mps" and not torch.backends.mps.is_available():
+        raise RuntimeError("MPS is unavailable on this machine.")
+    if device != "cpu" and os.environ.get(V33_WEIGHTS_ENV):
+        raise ValueError("V33/V35 GPU inference has not been validated; use EMOTION_DEVICE=cpu.")
+    # Original weights contain CUDA storages. Loading through CPU also works
+    # on MPS-only machines; the selected device is applied afterwards.
+    model = EmotiEffLibRecognizer(
         engine="torch",
         model_name=MODEL_NAME,
         device="cpu",
     )
+    if device != "cpu":
+        model.model = model.model.to(device)
+        model.device = device
+    return model
 
 
 # Opt-in local experiment. No model files are distributed with the repository.
@@ -103,6 +118,7 @@ def _predict_v33(faces_rgb, path: str, calibrated: bool = False):
     ]
 
 
+@torch.inference_mode()
 def predict(faces_bgr: list[np.ndarray]) -> list[dict]:
     """Predict emotions for cropped BGR face images."""
     if not faces_bgr:
@@ -138,19 +154,16 @@ def predict(faces_bgr: list[np.ndarray]) -> list[dict]:
 
     model = _get_model()
 
-    emotions, probabilities = model.predict_emotions(
-        faces_rgb,
-        logits=False,
-    )
-
     results = []
-
-    for emotion, scores in zip(
-        emotions, probabilities, strict=True
-    ):
-        results.append({
-            "emotion": EMOTION_MAP[emotion],
-            "confidence": float(np.max(scores)),
-        })
+    # Ограничение относится и к файловому API с большим количеством лиц.
+    # На CPU сохраняется прежний единый вызов.
+    batch_size = 8 if getattr(model, "device", "cpu") != "cpu" else len(faces_rgb)
+    for offset in range(0, len(faces_rgb), batch_size):
+        emotions, probabilities = model.predict_emotions(faces_rgb[offset:offset + batch_size], logits=False)
+        for emotion, scores in zip(emotions, probabilities, strict=True):
+            results.append({
+                "emotion": EMOTION_MAP[emotion],
+                "confidence": float(np.max(scores)),
+            })
 
     return results
