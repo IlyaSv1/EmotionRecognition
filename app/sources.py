@@ -92,7 +92,7 @@ class SourceService:
         )
         return SourceView(
             source_id=record.source_id, name=record.name, kind=record.kind,
-            state=record.state, run_id=record.run_id, analysis_fps=self.settings.analysis_fps,
+            state=record.state, run_id=record.run_id, analysis_fps=self.settings.streaming_fps,
             error=record.error, result_age_ms=age,
             stale=age is None or age > self.settings.source_stale_after_ms or record.state != SourceState.RUNNING,
             stats=record.stats, latest_result=record.latest_result,
@@ -119,7 +119,7 @@ class SourceService:
             record.latest_result = record.preview_jpeg = record.received_monotonic_ns = None
             record.needs_stop = True
             config = StreamConfig(source_id=record.source_id, run_id=record.run_id,
-                                  kind=record.kind, uri=record.uri, analysis_fps=self.settings.analysis_fps)
+                                  kind=record.kind, uri=record.uri, analysis_fps=self.settings.streaming_fps)
             try:
                 await asyncio.to_thread(self.runtime.start, config, self.emit)
             except Exception:

@@ -67,7 +67,7 @@ def test_frame_timings_cover_decode_queue_detection_and_inference(source_file, m
         assert timings.detection_ms >= 15
         assert timings.inference_ms >= 20
         latency = (event.completed_monotonic_ns - event.received_monotonic_ns) / 1e6
-        measured = sum(timings.model_dump().values()) - timings.decode_ms
+        measured = sum(v for k, v in timings.model_dump().items() if k.endswith('_ms')) - timings.decode_ms
         assert measured == pytest.approx(latency, abs=0.1)
     finally:
         runtime.close()

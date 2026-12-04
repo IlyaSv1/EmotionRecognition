@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "eba3c5517124ec3527b46ee4ce67ad3039248a63",
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "ram_bytes": 34359738368,
+    "gpu": "Apple M1 Max GPU / MPS"
+  },
+  "os": "macOS 26.5.1 arm64",
+  "python": "3.13.18",
+  "model": "Original HSEmotion enet_b2_7 FP32",
+  "detector": "YuNet face_detection_yunet_2023mar.onnx",
+  "torch_cpu_threads": 1,
+  "worktree": "issue46 GPU/batch optimization; pending user commit",
+  "sampling": "6 FPS in stress comparisons; 3 FPS in operating-profile check",
+  "warmup": "warm model with a face, remove warm source, then CLI waits for results from all 20 sources before 60s measurement",
+  "resources": "CPU/RSS/GPU memory time series not recorded",
+  "proposed_windows": {
+    "cpu": "Intel Core i3-12100F",
+    "ram": "32 GB DDR4",
+    "gpu": "GTX 1660 Super 6 GB",
+    "tested": false
+  }
+}

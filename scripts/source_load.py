@@ -17,11 +17,12 @@ import httpx
 
 COUNTERS = ("decoded_frames", "selected_frames", "processed_frames", "dropped_frames", "reconnects")
 CLEANUP_TIMEOUT_S = 60.0
-TIMINGS = ("decode_ms", "queue_wait_ms", "detection_ms", "predict_wait_ms", "inference_ms", "preview_ms")
+TIMINGS = ("decode_ms", "queue_wait_ms", "detection_ms", "predict_wait_ms", "inference_ms", "preview_ms",
+           "batch_wait_ms", "inference_batch_size")
 COLUMNS = (
     "record_type", "started_at", "requested_sources", "requested_duration_s", "sample_interval_s",
     "base_url", "config", "profile_index", "input", "operation", "outcome", "http_status", "detail",
-    "cleanup_timeout_s", "elapsed_s", "source_id", "name", "kind", "state", "run_id", "stale", "error_code",
+    "cleanup_timeout_s", "warmup_timeout_s", "elapsed_s", "source_id", "name", "kind", "state", "run_id", "stale", "error_code",
     "target_fps", "observed_fps", "result_age_ms", "sequence", "processing_latency_ms", *COUNTERS,
     "decode_time_ms", *TIMINGS,
 )
@@ -219,8 +220,35 @@ def collect_samples(client, started, duration, interval, owned, run_start, write
             record("process", owned[source_id], RunError("Нет обработанных кадров."))
 
 
-def run(client, selected, duration, interval, output, *, config=None, cleanup_timeout=None):
+def warm_up(client, started, timeout, owned, record):
+    pending = set(started)
+    deadline = monotonic() + timeout
+    while pending and monotonic() < deadline:
+        try:
+            items = request(client, "GET", "/api/sources")["items"]
+        except OPERATION_ERRORS as error:
+            record("warmup", {}, error)
+            return
+        for source in items:
+            source_id = source["source_id"]
+            if source_id not in pending:
+                continue
+            if source["state"] == "failed":
+                record("warmup", owned[source_id], RunError((source.get("error") or {}).get("code", "failed")))
+                pending.remove(source_id)
+            elif source["state"] == "running" and source["stats"]["processed_frames"] > 0:
+                record("warmup", owned[source_id])
+                pending.remove(source_id)
+        if pending:
+            sleep(min(0.1, max(0, deadline - monotonic())))
+    for source_id in sorted(pending):
+        record("warmup", owned[source_id], RunError("Источник не выдал результат за время прогрева."))
+
+
+def run(client, selected, duration, interval, output, *, config=None, cleanup_timeout=None, warmup_timeout=0):
     cleanup_timeout = CLEANUP_TIMEOUT_S if cleanup_timeout is None else cleanup_timeout
+    if not math.isfinite(warmup_timeout) or warmup_timeout < 0:
+        raise ValueError("Время прогрева должно быть конечным неотрицательным числом.")
     owned = {}
     started = []
     samples = []
@@ -234,6 +262,7 @@ def run(client, selected, duration, interval, output, *, config=None, cleanup_ti
         "started_at": datetime.now(UTC).isoformat(), "requested_sources": len(selected),
         "requested_duration_s": duration, "sample_interval_s": interval,
         "cleanup_timeout_s": cleanup_timeout,
+        "warmup_timeout_s": warmup_timeout,
         "config": str(config) if config else None,
         "base_url": str(client.base_url.copy_with(username=None, password=None, query=None, fragment=None)),
     }
@@ -269,6 +298,8 @@ def run(client, selected, duration, interval, output, *, config=None, cleanup_ti
                 else:
                     started.append(source_id)
                     record("start", {**owned[source_id], "state": state, "run_id": run_id})
+            if warmup_timeout:
+                warm_up(client, started, warmup_timeout, owned, record)
             collect_samples(client, started, duration, interval, owned, run_start, write_sample, record)
         except KeyboardInterrupt:
             record("run", {}, RunError("Прогон прерван пользователем."))
@@ -302,6 +333,8 @@ def main():
     parser.add_argument("--interval", type=positive, default=1)
     parser.add_argument("--cleanup-timeout", type=positive, default=CLEANUP_TIMEOUT_S,
                         help="Окно повторной остановки и удаления, по умолчанию 60 с")
+    parser.add_argument("--warmup-timeout", type=positive, default=0,
+                        help="Дождаться первого результата всех источников перед измерением; по умолчанию выключено")
     parser.add_argument("--output", type=Path, required=True, help="Новая папка для CSV и JSON")
     args = parser.parse_args()
     try:
@@ -313,7 +346,7 @@ def main():
             selected = list(islice(cycle(list(profiles(args.config))), args.count))
             args.output.mkdir(parents=True)
             return run(client, selected, args.duration, args.interval, args.output, config=args.config,
-                       cleanup_timeout=args.cleanup_timeout)
+                       cleanup_timeout=args.cleanup_timeout, warmup_timeout=args.warmup_timeout)
     except (RunError, OSError, ValueError, httpx.InvalidURL) as error:
         print(error, file=sys.stderr)
         return 1
