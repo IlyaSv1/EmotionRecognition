@@ -1,0 +1,1793 @@
+{
+  "mode": "original",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 8,
+    "torch_interop_threads": 8,
+    "opencv": "5.0.0",
+    "opencv_threads": 16,
+    "logical_cpus": 16
+  },
+  "analysis_fps": 2,
+  "weight_hashes": {},
+  "protocol": "Original MVP collect, JPEG roundtrip and metrics. Fixed BGR crops, no redetection or tuning; reused labels.",
+  "input_sha256": "f9cdf69595dc729bc98357fc1753ba82365b10843fd29228de0b6cac9e80faee",
+  "videos": [
+    {
+      "video": "utemo_angry_actor7_001.mp4",
+      "video_sha256": "10511287cb33aeb5fb8933a07de34f3c67403193ba8b5af54390aef0b30854ff",
+      "label_sha256": "f4569410da1b0c030d30e447bf2ea70407b37d4503663991a52874f264938d99",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_angry_actor8_002.mp4",
+      "video_sha256": "b1cf7b0cf9d4c996f9c54514a94dde79c0f757b7bdff47eb5a293431631fe38a",
+      "label_sha256": "6e5d6c1ad07f327b1539fc34b3316bef86a09f127a6814070370ff93ddc9447a",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 1
+    },
+    {
+      "video": "utemo_disgust_actor4_003.mp4",
+      "video_sha256": "f92c0a027d14d4693a9c5e5f5d2d2a92dd3cdeca4e79ad4b3fb53c3dd23c3578",
+      "label_sha256": "75ba4c3494135cd78bada54194d5474eed752367eabe8fca75a2c9903051e2c7",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_disgust_actor9_004.mp4",
+      "video_sha256": "f6ce90c8ed9fd49d46f6e905719c6314febd621d00dad2d80d5878d4e86f9b2f",
+      "label_sha256": "02ef33e35bc3f95fc7bb16746ae7785c6bcb2e7e79a2098d4a5e1ddba60164ce",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 2
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "video_sha256": "11dc128aa3e817e6c03376d520b91d52fbbfc7d8cfd020f7dd570afe0eac5744",
+      "label_sha256": "e8be8ae50c8d4ae7b02eb0c23ae20205abe50798fcc790683c659bebad50a8ed",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_neutral_actor2_006.mp4",
+      "video_sha256": "aee3901b66dd68761916e4dd985801edd22a2dc19606c1f6694ea72b7d74ebcb",
+      "label_sha256": "ae1e9cb775765920aceb51a51e699acbdf24dead11dcd60177beb969cc90de04",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_sad_actor2_008.mp4",
+      "video_sha256": "b18b6db550e2b5f60f8895584716445f89e661e6f8f5d9595a927e07f35e2f16",
+      "label_sha256": "5b7be727b72b03ee2c441dca8b9dfb867d34d592b222238f5b374629eff1b751",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_sad_actor8_007.mp4",
+      "video_sha256": "fef913e8b16b9bbaa9a69f3b98bd6c09c6a9d13e143df1483046ab2e4d504611",
+      "label_sha256": "8656365bed4840a5a3342dd05794ac2ba85cb1aac7196197bfd53d88e36c6250",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    },
+    {
+      "video": "utemo_surprise_actor3_009.mp4",
+      "video_sha256": "351781d88ea10852adcc7b818e92c2ededfea32b4dcdf14f6685cc5808d5bfb1",
+      "label_sha256": "7ffb1bb54d9a17805a8780f01ec5bb607ee7477e7d2993e96a8f38989c97f94a",
+      "n_gt": 3,
+      "n_sampled_gt": 3,
+      "n_matched": 3
+    }
+  ],
+  "samples": [
+    {
+      "video": "utemo_angry_actor7_001.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        816,
+        202,
+        1142,
+        657
+      ],
+      "true": "neutral",
+      "crop_sha256": "985406a1bfc3693620b59f9d4e8295de212be342486a43b4181655dabe1c3a41",
+      "crop_shape": [
+        455,
+        326,
+        3
+      ]
+    },
+    {
+      "video": "utemo_angry_actor7_001.mp4",
+      "frame_id": 76,
+      "timestamp_ms": 2536,
+      "gt_index": 0,
+      "bbox": [
+        811,
+        226,
+        1161,
+        676
+      ],
+      "true": "angry",
+      "crop_sha256": "034dc6a7b749472083fe921345be2d96ad2c76a9529202c7680ab069f6e4724e",
+      "crop_shape": [
+        450,
+        350,
+        3
+      ]
+    },
+    {
+      "video": "utemo_angry_actor7_001.mp4",
+      "frame_id": 92,
+      "timestamp_ms": 3070,
+      "gt_index": 0,
+      "bbox": [
+        820,
+        228,
+        1158,
+        677
+      ],
+      "true": "angry",
+      "crop_sha256": "e6fdf5bf5aa5a6f6d143888bf250fa71b85de209ef698acd1988d6aee63b7209",
+      "crop_shape": [
+        449,
+        338,
+        3
+      ]
+    },
+    {
+      "video": "utemo_angry_actor8_002.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        810,
+        322,
+        1156,
+        807
+      ],
+      "true": "neutral",
+      "crop_sha256": "5c83b063ed0aec79721b497bc093e1e546ae3e06271b64c12a51e47e0b30965e",
+      "crop_shape": [
+        485,
+        346,
+        3
+      ]
+    },
+    {
+      "video": "utemo_disgust_actor4_003.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        780,
+        237,
+        1082,
+        649
+      ],
+      "true": "neutral",
+      "crop_sha256": "e4ed0b052b99f49fc6ab260549f994c372ce68f8cd6db5a3fc018ac37c9d5bb7",
+      "crop_shape": [
+        412,
+        302,
+        3
+      ]
+    },
+    {
+      "video": "utemo_disgust_actor4_003.mp4",
+      "frame_id": 60,
+      "timestamp_ms": 2002,
+      "gt_index": 0,
+      "bbox": [
+        783,
+        239,
+        1086,
+        646
+      ],
+      "true": "disgust",
+      "crop_sha256": "070691aef7ce5e40d8a4cc931a0f1e0542674c15e1d775ad22d46f252b7437ff",
+      "crop_shape": [
+        407,
+        303,
+        3
+      ]
+    },
+    {
+      "video": "utemo_disgust_actor4_003.mp4",
+      "frame_id": 92,
+      "timestamp_ms": 3070,
+      "gt_index": 0,
+      "bbox": [
+        784,
+        241,
+        1088,
+        644
+      ],
+      "true": "disgust",
+      "crop_sha256": "5c2152a673a040ab5f11e9426eb3edfcf922174ee78064855edc172d4447636d",
+      "crop_shape": [
+        403,
+        304,
+        3
+      ]
+    },
+    {
+      "video": "utemo_disgust_actor9_004.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        835,
+        246,
+        1175,
+        700
+      ],
+      "true": "neutral",
+      "crop_sha256": "dafcbe6c1ca5ccfff38bf5a9bb8164b498a4160c8aed81a96f090866663871ff",
+      "crop_shape": [
+        454,
+        340,
+        3
+      ]
+    },
+    {
+      "video": "utemo_disgust_actor9_004.mp4",
+      "frame_id": 107,
+      "timestamp_ms": 3570,
+      "gt_index": 0,
+      "bbox": [
+        888,
+        324,
+        1245,
+        778
+      ],
+      "true": "disgust",
+      "crop_sha256": "17f3347bc3744d80e5cc9d693b31164f3b4cffb08e840ab734f4331c0e126bfc",
+      "crop_shape": [
+        454,
+        357,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        774,
+        422,
+        1118,
+        865
+      ],
+      "true": "neutral",
+      "crop_sha256": "163106873aa2397c181cc85635890c43198da920f956b9544af7f3f9f9f615ee",
+      "crop_shape": [
+        443,
+        344,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "frame_id": 60,
+      "timestamp_ms": 2002,
+      "gt_index": 0,
+      "bbox": [
+        763,
+        421,
+        1109,
+        881
+      ],
+      "true": "neutral",
+      "crop_sha256": "9c66b5bd29ac210250423d123fb6d4a8f14309337a8faf1781dcd33e2c6ba059",
+      "crop_shape": [
+        460,
+        346,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "frame_id": 105,
+      "timestamp_ms": 3504,
+      "gt_index": 0,
+      "bbox": [
+        761,
+        425,
+        1111,
+        868
+      ],
+      "true": "neutral",
+      "crop_sha256": "1a5e212fecdd681ba0240c59ac0a37b86bf3c367f497e00cd3b943f8ff9ade28",
+      "crop_shape": [
+        443,
+        350,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor2_006.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        838,
+        430,
+        1142,
+        816
+      ],
+      "true": "neutral",
+      "crop_sha256": "9c65e7e40acc78e625576107681677fb0fccee78252f3af49c1e728ed93006aa",
+      "crop_shape": [
+        386,
+        304,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor2_006.mp4",
+      "frame_id": 76,
+      "timestamp_ms": 2536,
+      "gt_index": 0,
+      "bbox": [
+        840,
+        423,
+        1146,
+        821
+      ],
+      "true": "neutral",
+      "crop_sha256": "bb0af9aed9523947a6b68a0d17961d799f305791b34f33fa6c516f8ac510a696",
+      "crop_shape": [
+        398,
+        306,
+        3
+      ]
+    },
+    {
+      "video": "utemo_neutral_actor2_006.mp4",
+      "frame_id": 92,
+      "timestamp_ms": 3070,
+      "gt_index": 0,
+      "bbox": [
+        839,
+        433,
+        1137,
+        804
+      ],
+      "true": "neutral",
+      "crop_sha256": "495e4c1fd088a9cda40b1802b0aa2dd95252d4d50a34c6641184409a39189b5c",
+      "crop_shape": [
+        371,
+        298,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor2_008.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        812,
+        289,
+        1124,
+        728
+      ],
+      "true": "sad",
+      "crop_sha256": "c967f4f4972d3129eddb6ff42d283b00694269e6df5d68ba83155fba8c847079",
+      "crop_shape": [
+        439,
+        312,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor2_008.mp4",
+      "frame_id": 136,
+      "timestamp_ms": 4538,
+      "gt_index": 0,
+      "bbox": [
+        820,
+        301,
+        1137,
+        735
+      ],
+      "true": "sad",
+      "crop_sha256": "40ed224e7a1c666cd65e76adbc17e122f1d9f1d616bfb01dabe9c1ebdd484354",
+      "crop_shape": [
+        434,
+        317,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor2_008.mp4",
+      "frame_id": 165,
+      "timestamp_ms": 5506,
+      "gt_index": 0,
+      "bbox": [
+        812,
+        278,
+        1134,
+        717
+      ],
+      "true": "sad",
+      "crop_sha256": "f102ff969d485f7488b5851a711d531b8b388f02e59ac5fb18beb713b963fd82",
+      "crop_shape": [
+        439,
+        322,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor8_007.mp4",
+      "frame_id": 16,
+      "timestamp_ms": 534,
+      "gt_index": 0,
+      "bbox": [
+        810,
+        366,
+        1145,
+        831
+      ],
+      "true": "sad",
+      "crop_sha256": "176a190eb4cf57cc20b1d35876559f69159a7df09ad3c6a08520139dce024260",
+      "crop_shape": [
+        465,
+        335,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor8_007.mp4",
+      "frame_id": 120,
+      "timestamp_ms": 4004,
+      "gt_index": 0,
+      "bbox": [
+        792,
+        363,
+        1132,
+        852
+      ],
+      "true": "sad",
+      "crop_sha256": "f74af37015a7cec093a06a3be977d4b4baac171db4b0eeab56eecaad4db88512",
+      "crop_shape": [
+        489,
+        340,
+        3
+      ]
+    },
+    {
+      "video": "utemo_sad_actor8_007.mp4",
+      "frame_id": 136,
+      "timestamp_ms": 4538,
+      "gt_index": 0,
+      "bbox": [
+        788,
+        381,
+        1120,
+        855
+      ],
+      "true": "sad",
+      "crop_sha256": "6ecc95a7d262540f63ab0f483b35b9fb2d14e0c44e1d958fad97ccada90ed35f",
+      "crop_shape": [
+        474,
+        332,
+        3
+      ]
+    },
+    {
+      "video": "utemo_surprise_actor3_009.mp4",
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "gt_index": 0,
+      "bbox": [
+        832,
+        273,
+        1149,
+        672
+      ],
+      "true": "neutral",
+      "crop_sha256": "5e388979cb45cbc7717ac9aedfa6ce57a856afae4b34830a398e9c99e857df36",
+      "crop_shape": [
+        399,
+        317,
+        3
+      ]
+    },
+    {
+      "video": "utemo_surprise_actor3_009.mp4",
+      "frame_id": 60,
+      "timestamp_ms": 2002,
+      "gt_index": 0,
+      "bbox": [
+        819,
+        266,
+        1122,
+        664
+      ],
+      "true": "surprise",
+      "crop_sha256": "94f3b945f7b9a1c7349483802ace439e56497b562f87eac7d42a369cc26cca5f",
+      "crop_shape": [
+        398,
+        303,
+        3
+      ]
+    },
+    {
+      "video": "utemo_surprise_actor3_009.mp4",
+      "frame_id": 120,
+      "timestamp_ms": 4004,
+      "gt_index": 0,
+      "bbox": [
+        814,
+        294,
+        1125,
+        692
+      ],
+      "true": "neutral",
+      "crop_sha256": "89cbe3599e2618912c4071b70acfbfa72748e42ba9aa8c00a5fe108412cfcb01",
+      "crop_shape": [
+        398,
+        311,
+        3
+      ]
+    }
+  ],
+  "label_patch": [
+    {
+      "video": "utemo_angry_actor8_002.mp4",
+      "frame_id": 105,
+      "old": "neutral",
+      "new": "angry"
+    },
+    {
+      "video": "utemo_surprise_actor3_009.mp4",
+      "frame_id": 120,
+      "old": "neutral",
+      "new": "surprise"
+    }
+  ],
+  "conditions": {
+    "clean": {
+      "metrics": {
+        "n_matched": 24,
+        "n_correct": 20,
+        "accuracy_matched": 0.8333333333333334,
+        "macro_f1_all7_matched": 0.5117382617382618,
+        "macro_f1_union_matched": 0.597027972027972,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 12,
+          "sad": 6,
+          "surprise": 1
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "metrics_corrected": {
+        "n_matched": 24,
+        "n_correct": 19,
+        "accuracy_matched": 0.7916666666666666,
+        "macro_f1_all7_matched": 0.45669806384092093,
+        "macro_f1_union_matched": 0.5328144078144078,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 11,
+          "sad": 6,
+          "surprise": 2
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "image_sha256": "bbacb4ee6729c8adbe4fe77651a18f1657d97d8e7d86e84fdf338019e19b47a7",
+      "predictions": [
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5469565391540527
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.759262204170227
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.7075020670890808
+        },
+        {
+          "true": "neutral",
+          "pred": "sad",
+          "confidence": 0.5446069836616516
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.4846534729003906
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.9161787033081055
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.7693921327590942
+        },
+        {
+          "true": "neutral",
+          "pred": "happy",
+          "confidence": 0.4040270447731018
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.47661980986595154
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5985284447669983
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.37536728382110596
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.45525500178337097
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.7006738781929016
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6906930208206177
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6764279007911682
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9952996969223022
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9321712255477905
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9870725870132446
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9949297308921814
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9984577894210815
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9990733861923218
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6852174997329712
+        },
+        {
+          "true": "surprise",
+          "pred": "surprise",
+          "confidence": 0.3583900034427643
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.39070865511894226
+        }
+      ]
+    },
+    "jpeg_75": {
+      "metrics": {
+        "n_matched": 24,
+        "n_correct": 20,
+        "accuracy_matched": 0.8333333333333334,
+        "macro_f1_all7_matched": 0.5117382617382618,
+        "macro_f1_union_matched": 0.597027972027972,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 12,
+          "sad": 6,
+          "surprise": 1
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "metrics_corrected": {
+        "n_matched": 24,
+        "n_correct": 19,
+        "accuracy_matched": 0.7916666666666666,
+        "macro_f1_all7_matched": 0.45669806384092093,
+        "macro_f1_union_matched": 0.5328144078144078,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 11,
+          "sad": 6,
+          "surprise": 2
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "image_sha256": "0ff7753358850a47cbed3ff2262d719e6483bc89b359173b7877b43d16c555c8",
+      "predictions": [
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5336246490478516
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.7491110563278198
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.6896453499794006
+        },
+        {
+          "true": "neutral",
+          "pred": "sad",
+          "confidence": 0.5486863255500793
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.47769880294799805
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.9228360056877136
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.7617934942245483
+        },
+        {
+          "true": "neutral",
+          "pred": "happy",
+          "confidence": 0.40526634454727173
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.5189278721809387
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5931244492530823
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.3690817058086395
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.466759592294693
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.690037190914154
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.697831928730011
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.711945116519928
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9959094524383545
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9289443492889404
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.986328661441803
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9928209185600281
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9985178112983704
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9990528225898743
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6867845058441162
+        },
+        {
+          "true": "surprise",
+          "pred": "surprise",
+          "confidence": 0.36064815521240234
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.37832123041152954
+        }
+      ]
+    },
+    "jpeg_50": {
+      "metrics": {
+        "n_matched": 24,
+        "n_correct": 20,
+        "accuracy_matched": 0.8333333333333334,
+        "macro_f1_all7_matched": 0.5117382617382618,
+        "macro_f1_union_matched": 0.597027972027972,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 12,
+          "sad": 6,
+          "surprise": 1
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "metrics_corrected": {
+        "n_matched": 24,
+        "n_correct": 19,
+        "accuracy_matched": 0.7916666666666666,
+        "macro_f1_all7_matched": 0.45669806384092093,
+        "macro_f1_union_matched": 0.5328144078144078,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 11,
+          "sad": 6,
+          "surprise": 2
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "image_sha256": "ea69bf71acbe020a21c75fe23565094705cafa1ad7a0399ca60b8c0a929fa2fa",
+      "predictions": [
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5512760281562805
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.7598550319671631
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.717862606048584
+        },
+        {
+          "true": "neutral",
+          "pred": "sad",
+          "confidence": 0.47369590401649475
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5297736525535583
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.9286749958992004
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.7518772482872009
+        },
+        {
+          "true": "neutral",
+          "pred": "happy",
+          "confidence": 0.38549527525901794
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.5500230193138123
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.619300901889801
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.4110088646411896
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.47725075483322144
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.703879714012146
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.7157703042030334
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6950915455818176
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.994850218296051
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9235379695892334
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.984779417514801
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9899285435676575
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9983136653900146
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9989610910415649
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6911380290985107
+        },
+        {
+          "true": "surprise",
+          "pred": "surprise",
+          "confidence": 0.3709402084350586
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.4317648112773895
+        }
+      ]
+    },
+    "jpeg_25": {
+      "metrics": {
+        "n_matched": 24,
+        "n_correct": 20,
+        "accuracy_matched": 0.8333333333333334,
+        "macro_f1_all7_matched": 0.5117382617382618,
+        "macro_f1_union_matched": 0.597027972027972,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 12,
+          "sad": 6,
+          "surprise": 1
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "metrics_corrected": {
+        "n_matched": 24,
+        "n_correct": 19,
+        "accuracy_matched": 0.7916666666666666,
+        "macro_f1_all7_matched": 0.45669806384092093,
+        "macro_f1_union_matched": 0.5328144078144078,
+        "changed_vs_clean": 0,
+        "support_gt_by_class": {
+          "angry": 2,
+          "disgust": 3,
+          "fear": 0,
+          "happy": 0,
+          "neutral": 11,
+          "sad": 6,
+          "surprise": 2
+        },
+        "confusion_labels": [
+          "angry",
+          "disgust",
+          "fear",
+          "happy",
+          "neutral",
+          "sad",
+          "surprise"
+        ],
+        "confusion_matrix_matched": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "image_sha256": "721ba2e56780675cbc4194fc9d06e3e838a828ec7ac4bc04dbecbd842f9e8072",
+      "predictions": [
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5068902373313904
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.7089314460754395
+        },
+        {
+          "true": "angry",
+          "pred": "disgust",
+          "confidence": 0.6770520806312561
+        },
+        {
+          "true": "neutral",
+          "pred": "sad",
+          "confidence": 0.48910558223724365
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6039929986000061
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.9021401405334473
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.7892922759056091
+        },
+        {
+          "true": "neutral",
+          "pred": "happy",
+          "confidence": 0.4787646532058716
+        },
+        {
+          "true": "disgust",
+          "pred": "disgust",
+          "confidence": 0.49316415190696716
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6476949453353882
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.43424558639526367
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.5461408495903015
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.7180668115615845
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.7715610861778259
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.7432060837745667
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9876991510391235
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.950893759727478
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9857083559036255
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9910652041435242
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9982060194015503
+        },
+        {
+          "true": "sad",
+          "pred": "sad",
+          "confidence": 0.9992607235908508
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.6930838823318481
+        },
+        {
+          "true": "surprise",
+          "pred": "surprise",
+          "confidence": 0.347307950258255
+        },
+        {
+          "true": "neutral",
+          "pred": "neutral",
+          "confidence": 0.4428527355194092
+        }
+      ]
+    }
+  }
+}

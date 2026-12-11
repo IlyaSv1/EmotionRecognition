@@ -1,0 +1,133 @@
+{
+  "job_id": "9ec46c32-9f00-44dc-9b5e-aec778089f03",
+  "schema_version": "1.0",
+  "analysis_mode": "model",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "duration_ms": 3937
+  },
+  "analysis_fps": 2,
+  "frames": [
+    {
+      "timestamp_ms": 0,
+      "faces": [
+        {
+          "bbox": [
+            774,
+            422,
+            1118,
+            865
+          ],
+          "emotion": "neutral",
+          "confidence": 0.8142999410629272
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 534,
+      "faces": [
+        {
+          "bbox": [
+            759,
+            420,
+            1112,
+            873
+          ],
+          "emotion": "neutral",
+          "confidence": 0.8150219917297363
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1068,
+      "faces": [
+        {
+          "bbox": [
+            758,
+            426,
+            1105,
+            857
+          ],
+          "emotion": "neutral",
+          "confidence": 0.7064712047576904
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1502,
+      "faces": [
+        {
+          "bbox": [
+            767,
+            423,
+            1119,
+            871
+          ],
+          "emotion": "neutral",
+          "confidence": 0.5099866986274719
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2002,
+      "faces": [
+        {
+          "bbox": [
+            763,
+            421,
+            1109,
+            881
+          ],
+          "emotion": "neutral",
+          "confidence": 0.4762651026248932
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2536,
+      "faces": [
+        {
+          "bbox": [
+            763,
+            431,
+            1105,
+            866
+          ],
+          "emotion": "neutral",
+          "confidence": 0.7723577618598938
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 3070,
+      "faces": [
+        {
+          "bbox": [
+            758,
+            416,
+            1112,
+            875
+          ],
+          "emotion": "neutral",
+          "confidence": 0.5396678447723389
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 3504,
+      "faces": [
+        {
+          "bbox": [
+            761,
+            425,
+            1111,
+            868
+          ],
+          "emotion": "neutral",
+          "confidence": 0.6245719194412231
+        }
+      ]
+    }
+  ]
+}
