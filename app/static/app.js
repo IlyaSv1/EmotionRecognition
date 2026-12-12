@@ -2,15 +2,10 @@ const $ = (selector) => document.querySelector(selector);
 
 const elements = {
   input: $("#file-input"),
-  mediaOptions: [...document.querySelectorAll(".media-option")],
-  sourceTitle: $("#source-title"),
-  dropTitle: $("#drop-title"),
-  dropRequirements: $("#drop-requirements"),
   dropzone: $("#dropzone"),
   fileCard: $("#file-card"),
   preview: $("#source-preview"),
-  audioPreview: $("#source-audio"),
-  audioVisual: $("#audio-visual"),
+  analyzeHint: $("#analyze-hint"),
   formatBadge: $("#format-badge"),
   fileName: $("#file-name"),
   fileDetails: $("#file-details"),
@@ -49,26 +44,7 @@ const emotionLabels = {
 let selectedFile = null;
 let videoAnalysisState = "idle";
 let videoAnalysisMessage = [];
-let mediaMode = "video";
-const mediaSelections = {
-  video: null,
-  audio: null,
-};
-
-const mediaConfig = {
-  video: {
-    accept: "video/mp4,.mp4",
-    title: "Исходное видео",
-    dropTitle: "Перетащите видео сюда",
-    requirements: "MP4 · H.264 · до 100 МиБ · до 60 секунд",
-  },
-  audio: {
-    accept: "audio/mpeg,audio/wav,audio/mp4,audio/aac,audio/ogg,audio/flac,.mp3,.wav,.m4a,.aac,.ogg,.flac",
-    title: "Исходное аудио",
-    dropTitle: "Перетащите аудио или музыку сюда",
-    requirements: "MP3 · WAV · M4A · AAC · OGG · FLAC · до 100 МиБ",
-  },
-};
+let videoSelection = null;
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return "—";
@@ -126,75 +102,32 @@ function resetResult() {
 }
 
 function updateAnalysisControls() {
-  const isVideo = mediaMode === "video";
-  const running = isVideo && videoAnalysisState === "running";
+  const running = videoAnalysisState === "running";
   elements.replace.disabled = running;
-  elements.analyze.disabled = !isVideo || !selectedFile || running;
+  elements.analyze.disabled = !selectedFile || running;
   const label = elements.analyze.querySelector("span");
   if (running) label.textContent = "Анализируем…";
-  else if (isVideo && videoAnalysisState === "finished") label.textContent = "Запустить повторно";
+  else if (videoAnalysisState === "finished") label.textContent = "Запустить повторно";
   else label.textContent = "Начать анализ";
-}
-
-function clearSourceDisplay() {
-  selectedFile = null;
-  elements.input.value = "";
-  elements.preview.removeAttribute("src");
-  elements.audioPreview.removeAttribute("src");
-  elements.preview.load();
-  elements.audioPreview.load();
-  elements.fileCard.classList.add("is-hidden");
-  elements.dropzone.classList.remove("is-hidden");
-  elements.replace.classList.add("is-hidden");
+  elements.analyzeHint.textContent = running
+    ? "Анализ идёт. Не закрывайте страницу — результат появится справа."
+    : selectedFile
+      ? "Файл выбран. Нажмите «Начать анализ»."
+      : "Сначала выберите видео в формате MP4.";
 }
 
 function showSourceSelection(selection) {
   const { file, url } = selection;
   const extension = file.name.toLowerCase().split(".").pop();
-  const isAudio = mediaMode === "audio";
   selectedFile = file;
-  elements.preview.classList.toggle("is-hidden", isAudio);
-  elements.audioPreview.classList.toggle("is-hidden", !isAudio);
-  elements.audioVisual.classList.toggle("is-hidden", !isAudio);
-  if (isAudio) elements.audioPreview.src = url;
-  else elements.preview.src = url;
+  elements.preview.src = url;
   elements.formatBadge.textContent = extension.toUpperCase();
   elements.fileName.textContent = file.name;
-  elements.fileDetails.textContent = isAudio
-    ? `${formatBytes(file.size)} · доступно для прослушивания`
-    : `${formatBytes(file.size)} · готово к анализу`;
+  elements.fileDetails.textContent = `${formatBytes(file.size)} · готово к анализу`;
   elements.meter.style.width = `${Math.max(4, Math.min(100, file.size / (100 * 1024 * 1024) * 100))}%`;
   elements.dropzone.classList.add("is-hidden");
   elements.fileCard.classList.remove("is-hidden");
   elements.replace.classList.remove("is-hidden");
-}
-
-function setMediaMode(mode) {
-  if (!mediaConfig[mode] || mode === mediaMode) return;
-  mediaMode = mode;
-  const config = mediaConfig[mode];
-  for (const option of elements.mediaOptions) {
-    const active = option.dataset.mode === mode;
-    option.classList.toggle("active", active);
-    option.setAttribute("aria-pressed", String(active));
-  }
-  elements.input.accept = config.accept;
-  elements.sourceTitle.textContent = config.title;
-  elements.dropTitle.textContent = config.dropTitle;
-  elements.dropRequirements.textContent = config.requirements;
-  elements.input.value = "";
-  if (mode === "video") elements.audioPreview.pause();
-  const selection = mediaSelections[mode];
-  if (selection) showSourceSelection(selection);
-  else clearSourceDisplay();
-  updateAnalysisControls();
-  if (mode === "audio") {
-    showMessage(selection
-      ? "Аудио выбрано. Распознавание станет доступно после подключения аудиомодели к backend."
-      : "Аудиофайл можно выбрать и прослушать. Для распознавания эмоций требуется подключение отдельной аудиомодели к backend.");
-  } else {
-    showMessage(...videoAnalysisMessage);
-  }
 }
 
 function selectFile(file) {
@@ -203,13 +136,8 @@ function selectFile(file) {
   if (!file) return;
   const extension = file.name.toLowerCase().split(".").pop();
   const validVideo = extension === "mp4" || file.type === "video/mp4";
-  const validAudio = ["mp3", "wav", "m4a", "aac", "ogg", "flac"].includes(extension) || file.type.startsWith("audio/");
-  if (mediaMode === "video" && !validVideo) {
+  if (!validVideo) {
     showMessage("Выберите видео в формате MP4.");
-    return;
-  }
-  if (mediaMode === "audio" && !validAudio) {
-    showMessage("Выберите аудиофайл MP3, WAV, M4A, AAC, OGG или FLAC.");
     return;
   }
   if (file.size === 0) {
@@ -221,14 +149,11 @@ function selectFile(file) {
     return;
   }
 
-  const previousSelection = mediaSelections[mediaMode];
-  if (previousSelection) URL.revokeObjectURL(previousSelection.url);
-  const selection = { file, url: URL.createObjectURL(file) };
-  mediaSelections[mediaMode] = selection;
-  showSourceSelection(selection);
-  if (mediaMode === "video") resetResult();
+  if (videoSelection) URL.revokeObjectURL(videoSelection.url);
+  videoSelection = { file, url: URL.createObjectURL(file) };
+  showSourceSelection(videoSelection);
+  resetResult();
   updateAnalysisControls();
-  if (mediaMode === "audio") showMessage("Аудио выбрано. Распознавание станет доступно после подключения аудиомодели к backend.");
 }
 
 function openPicker() {
@@ -240,14 +165,9 @@ elements.dropzone.addEventListener("click", openPicker);
 elements.replace.addEventListener("click", openPicker);
 elements.newUpload.addEventListener("click", openPicker);
 elements.input.addEventListener("change", () => selectFile(elements.input.files[0]));
-for (const option of elements.mediaOptions) {
-  option.addEventListener("click", () => setMediaMode(option.dataset.mode));
-}
 
 window.addEventListener("beforeunload", () => {
-  for (const selection of Object.values(mediaSelections)) {
-    if (selection) URL.revokeObjectURL(selection.url);
-  }
+  if (videoSelection) URL.revokeObjectURL(videoSelection.url);
 });
 
 for (const eventName of ["dragenter", "dragover"]) {
@@ -379,6 +299,6 @@ elements.analyze.addEventListener("click", async () => {
   } finally {
     videoAnalysisState = "finished";
     updateAnalysisControls();
-    if (mediaMode === "video") showMessage(...videoAnalysisMessage);
+    showMessage(...videoAnalysisMessage);
   }
 });
