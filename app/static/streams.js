@@ -8,7 +8,6 @@
   const formSuccess = document.querySelector('#stream-form-success');
   const submitButton = document.querySelector('#stream-submit');
   const bulk = document.querySelector('#stream-bulk');
-  const count = document.querySelector('#stream-count');
   const actionLabels = {start: 'Запустить', stop: 'Остановить', delete: 'Удалить'};
   const cards = new Map();
   const previewRetryDelay = 2000;
@@ -202,8 +201,6 @@
       if (!card.busy) draw(card, source);
     }
     message(empty, sources.length ? '' : 'Источников пока нет. Добавьте MP4-файл или RTSP-камеру в форме выше.');
-    count.textContent = `(${sources.length})`;
-    count.hidden = !sources.length;
     bulk.hidden = !sources.length;
     updateBulk();
   }

@@ -156,8 +156,12 @@
     </section>
 
     <section class="panel stream-panel" id="streams" aria-labelledby="stream-heading">
-      <h2 id="stream-heading">Потоковые источники <span class="stream-count" id="stream-count" hidden></span></h2>
-      <p class="panel-hint">1. Добавьте источник: MP4-файл или RTSP-камеру. 2. Нажмите «Запустить» на карточке или «Запустить все». 3. Следите за эмоциями на последнем кадре.</p>
+      <h2 id="stream-heading">Потоковые источники</h2>
+      <ol class="panel-hint stream-steps">
+        <li>Добавьте источник: MP4-файл или RTSP-камеру.</li>
+        <li>Нажмите «Запустить» на карточке или «Запустить все».</li>
+        <li>Следите за эмоциями на последнем кадре.</li>
+      </ol>
       <form id="stream-form" class="stream-form" method="post">
         <label>Название <input name="name" maxlength="100" required placeholder="Например, Камера 1"></label>
         <label>Тип источника

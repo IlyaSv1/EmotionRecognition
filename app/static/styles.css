@@ -213,6 +213,7 @@ footer a:hover { color: var(--text); } footer a span { color: var(--lime); }
 .stream-panel button:disabled { opacity: .45; cursor: default; }
 .panel-hint { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .primary-button + .panel-hint { margin: 10px 0 0; }
-.stream-count { color: var(--muted); font-weight: 400; }
 .stream-bulk { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .stream-success { color: var(--lime); overflow-wrap: anywhere; }
+.stream-steps { padding-left: 20px; }
+.stream-steps li { margin: 2px 0; }
