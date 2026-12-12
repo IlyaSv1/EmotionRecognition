@@ -92,6 +92,8 @@ def main():
     sys.path.insert(0, str(repo))
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     hashes = {}
     if args.mode == 'v35':
         verify_file(args.weights, V35_SHA)
