@@ -9,7 +9,7 @@ import pytest
 def isolate_runtime_configuration(monkeypatch):
     # Тесты должны проходить и из терминала, настроенного для GPU-прогонов.
     for name in ("EMOTION_DEVICE", "EMOTION_TORCH_THREADS", "EMOTION_STREAM_FPS",
-                 "EMOTION_STREAM_BATCH", "EMOTION_DETECTOR_MAX_SIDE",
+                 "EMOTION_STREAM_BATCH", "EMOTION_DETECTOR_MAX_SIDE", "EMOTION_DETECTOR_SCORE_THRESHOLD",
                  "EMOTION_ML_V33_WEIGHTS", "EMOTION_ML_V35"):
         monkeypatch.delenv(name, raising=False)
 

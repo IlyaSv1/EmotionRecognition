@@ -67,12 +67,20 @@ def sample_frames(source: Path, analysis_fps: int) -> Iterator[tuple[int, Frame]
 
 
 class FaceDetector:
-    def __init__(self, max_side: int = 0) -> None:
+    def __init__(self, max_side: int = 0, score_threshold: float | None = None) -> None:
         if not isinstance(max_side, int) or max_side < 0:
             raise ValueError("max_side must be a non-negative integer.")
+        value = os.environ.get("EMOTION_DETECTOR_SCORE_THRESHOLD", "0.9") if score_threshold is None else score_threshold
+        try:
+            threshold = float(value)
+        except (TypeError, ValueError):
+            raise ValueError("score_threshold must be finite and in (0, 1].") from None
+        if not math.isfinite(threshold) or not 0 < threshold <= 1:
+            raise ValueError("score_threshold must be finite and in (0, 1].")
         self.max_side = max_side
+        self.score_threshold = threshold
         model_path = Path(__file__).with_name("models") / "face_detection_yunet_2023mar.onnx"
-        self.model = cv2.FaceDetectorYN.create(str(model_path), "", (320, 320), 0.9)
+        self.model = cv2.FaceDetectorYN.create(str(model_path), "", (320, 320), threshold)
 
     def detect(self, frame: Frame) -> list[tuple[Box, Frame]]:
         height, width = frame.shape[:2]
