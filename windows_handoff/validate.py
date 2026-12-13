@@ -85,6 +85,7 @@ def preflight(output):
         x = torch.ones((32, 32), device='cuda')
         assert (x @ x).sum().item() == 32768
     detector = FaceDetector()
+    info['detector_score_threshold'] = detector.score_threshold
     cap = cv2.VideoCapture(str(ROOT / 'testdata/raw/mixkit/mixkit_happy_007.mp4'))
     found = []
     try:
@@ -180,7 +181,8 @@ def benchmark(args):
     out.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, EMOTION_STREAM_BATCH=str(args.batch),
                EMOTION_DETECTOR_MAX_SIDE=str(args.detector), EMOTION_STREAM_FPS=str(args.fps),
-               EMOTION_TORCH_THREADS=str(args.threads))
+               EMOTION_TORCH_THREADS=str(args.threads),
+               EMOTION_DETECTOR_SCORE_THRESHOLD=os.environ.get('EMOTION_DETECTOR_SCORE_THRESHOLD', '0.9'))
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
@@ -227,7 +229,7 @@ def benchmark(args):
                     command += ['--warmup-timeout', str(args.warmup)]
                 save(out / 'command.json', {'argv': command, 'environment': {k: v for k, v in env.items()
                      if k in ('EMOTION_DEVICE', 'EMOTION_STREAM_BATCH', 'EMOTION_DETECTOR_MAX_SIDE',
-                              'EMOTION_STREAM_FPS', 'EMOTION_TORCH_THREADS')}, 'first_call_delay_s': args.delay})
+                              'EMOTION_STREAM_FPS', 'EMOTION_TORCH_THREADS', 'EMOTION_DETECTOR_SCORE_THRESHOLD')}, 'first_call_delay_s': args.delay})
                 with (out / 'cli.log').open('wb') as cli_log:
                     cli = subprocess.run(command, cwd=ROOT, env=env, stdout=cli_log,
                                          stderr=subprocess.STDOUT, timeout=args.duration + args.warmup + 240)

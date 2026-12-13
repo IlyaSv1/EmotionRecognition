@@ -13,6 +13,7 @@
 | EMOTION_TORCH_THREADS | 1 | CPU-потоки PyTorch, включая предобработку |
 | EMOTION_STREAM_BATCH | 1 | До 1–20 уже готовых кадров разных источников за обход |
 | EMOTION_DETECTOR_MAX_SIDE | 0 | Длинная сторона входа YuNet; 0 сохраняет исходный размер |
+| EMOTION_DETECTOR_SCORE_THRESHOLD | 0.9 | Порог принятия лица YuNet; вариант 0.8 и ограничения — в issue-51-face-quality.md |
 | EMOTION_STREAM_FPS | не задана | Частота выборки HTTP-источников; иначе Settings.analysis_fps, обычно 2 |
 
 Нужен перезапуск сервера после изменения настроек. Один процесс Uvicorn.
@@ -194,3 +195,6 @@ docs/examples/mvp/load-all-faces.json. Для сравнений менять п
 ```sh
 EMOTION_DEVICE=mps EMOTION_TORCH_THREADS=1 EMOTION_STREAM_BATCH=8 EMOTION_DETECTOR_MAX_SIDE=640 EMOTION_STREAM_FPS=3 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
+
+Измерения #46 выше выполнены с исходным порогом 0.9. Проверка нового порога
+0.8 и его влияния на качество/скорость — [отдельный отчёт #51](issue-51-face-quality.md).

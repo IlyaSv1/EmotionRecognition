@@ -11,7 +11,7 @@ def isolate_runtime_configuration(monkeypatch):
     for name in ("EMOTION_DEVICE", "EMOTION_TORCH_THREADS", "EMOTION_STREAM_FPS",
                  "EMOTION_STREAM_BATCH", "EMOTION_DETECTOR_MAX_SIDE",
                  "EMOTION_ML_V33_WEIGHTS", "EMOTION_ML_V35",
-                 "EMOTION_ML_AN36_HEAD", "EMOTION_ML_AN36_PAIR"):
+                 "EMOTION_ML_AN36_HEAD", "EMOTION_ML_AN36_PAIR", "EMOTION_DETECTOR_SCORE_THRESHOLD"):
         monkeypatch.delenv(name, raising=False)
 
 
