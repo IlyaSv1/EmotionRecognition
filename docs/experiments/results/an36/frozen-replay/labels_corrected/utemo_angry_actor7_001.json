@@ -1,0 +1,43 @@
+{
+  "video": "utemo_angry_actor7_001.mp4",
+  "annotator": "SuvorovOleg19",
+  "annotated_at": "2026-11-18",
+  "fps": null,
+  "frame_sampling": "start / peak / end",
+  "faces": [
+    {
+      "frame_id": 0,
+      "timestamp_ms": null,
+      "bbox": [
+        773,
+        267,
+        1158,
+        662
+      ],
+      "emotion": "neutral"
+    },
+    {
+      "frame_id": 76,
+      "timestamp_ms": null,
+      "bbox": [
+        788,
+        252,
+        1153,
+        687
+      ],
+      "emotion": "angry"
+    },
+    {
+      "frame_id": 92,
+      "timestamp_ms": null,
+      "bbox": [
+        792,
+        245,
+        1153,
+        680
+      ],
+      "emotion": "angry"
+    }
+  ],
+  "ambiguous": []
+}

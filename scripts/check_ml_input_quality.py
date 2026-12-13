@@ -115,6 +115,8 @@ def main():
         parser.error('Video and label directories must exist')
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     if args.mode == 'v35':
         if args.weights is None or not args.weights.is_file():
             parser.error('V35 requires --weights')

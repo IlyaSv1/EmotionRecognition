@@ -1,0 +1,118 @@
+{
+  "job_id": "5ab3679c-84df-4d80-a7a7-f393859a0be3",
+  "schema_version": "1.0",
+  "analysis_mode": "model",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "duration_ms": 3437
+  },
+  "analysis_fps": 2,
+  "frames": [
+    {
+      "timestamp_ms": 0,
+      "faces": [
+        {
+          "bbox": [
+            780,
+            237,
+            1082,
+            649
+          ],
+          "emotion": "neutral",
+          "confidence": 0.8337457776069641
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 534,
+      "faces": [
+        {
+          "bbox": [
+            775,
+            234,
+            1085,
+            650
+          ],
+          "emotion": "neutral",
+          "confidence": 0.8187487125396729
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1068,
+      "faces": [
+        {
+          "bbox": [
+            784,
+            234,
+            1088,
+            649
+          ],
+          "emotion": "neutral",
+          "confidence": 0.6992431282997131
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1502,
+      "faces": [
+        {
+          "bbox": [
+            788,
+            237,
+            1087,
+            650
+          ],
+          "emotion": "neutral",
+          "confidence": 0.538274884223938
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2002,
+      "faces": [
+        {
+          "bbox": [
+            783,
+            239,
+            1086,
+            646
+          ],
+          "emotion": "disgust",
+          "confidence": 0.7469157576560974
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2536,
+      "faces": [
+        {
+          "bbox": [
+            789,
+            242,
+            1084,
+            636
+          ],
+          "emotion": "disgust",
+          "confidence": 0.523442804813385
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 3070,
+      "faces": [
+        {
+          "bbox": [
+            784,
+            241,
+            1088,
+            644
+          ],
+          "emotion": "disgust",
+          "confidence": 0.5646865963935852
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "scope": "raw video replay of reused corrected benchmark; not independent; not deployed",
+  "expected_counts_reproduced": true,
+  "metrics": {
+    "V55_10": {
+      "n_gt_total": 27,
+      "n_gt_on_sampled_frames": 27,
+      "n_gt_not_on_sampled_frames": 0,
+      "n_evaluated_faces": 24,
+      "n_correct": 22,
+      "n_missed_detection_on_sampled_frames": 3,
+      "support_gt_by_class": {
+        "angry": 4,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 7,
+        "surprise": 2
+      },
+      "support_sampled_gt_by_class": {
+        "angry": 4,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 7,
+        "surprise": 2
+      },
+      "support_matched_by_class": {
+        "angry": 2,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 6,
+        "surprise": 2
+      },
+      "macro_f1_labels": [
+        "angry",
+        "disgust",
+        "fear",
+        "neutral",
+        "sad",
+        "surprise"
+      ],
+      "macro_f1_all7_matched": 0.6313,
+      "confusion_labels": [
+        "angry",
+        "disgust",
+        "fear",
+        "happy",
+        "neutral",
+        "sad",
+        "surprise"
+      ],
+      "confusion_matrix_matched": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "accuracy_matched": 0.9167,
+      "macro_f1_matched": 0.7365,
+      "detection_recall": 0.8889,
+      "false_positives": 0,
+      "false_positives_scope": "sampled frames with ground truth only",
+      "end_to_end_accuracy_sampled_gt": 0.8148,
+      "end_to_end_accuracy_all_gt": 0.8148,
+      "classification_errors": [
+        {
+          "video": "utemo_angry_actor8_002.mp4",
+          "frame_id": 0,
+          "true": "neutral",
+          "pred": "angry"
+        },
+        {
+          "video": "utemo_surprise_actor3_009.mp4",
+          "frame_id": 120,
+          "true": "surprise",
+          "pred": "fear"
+        }
+      ],
+      "per_video": {
+        "utemo_angry_actor7_001.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_angry_actor8_002.mp4": {
+          "gt": 3,
+          "matched": 1,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_disgust_actor4_003.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_disgust_actor9_004.mp4": {
+          "gt": 3,
+          "matched": 2,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_neutral_actor1_005.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_neutral_actor2_006.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_sad_actor2_008.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_sad_actor8_007.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_surprise_actor3_009.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        }
+      }
+    },
+    "AN36": {
+      "n_gt_total": 27,
+      "n_gt_on_sampled_frames": 27,
+      "n_gt_not_on_sampled_frames": 0,
+      "n_evaluated_faces": 24,
+      "n_correct": 23,
+      "n_missed_detection_on_sampled_frames": 3,
+      "support_gt_by_class": {
+        "angry": 4,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 7,
+        "surprise": 2
+      },
+      "support_sampled_gt_by_class": {
+        "angry": 4,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 7,
+        "surprise": 2
+      },
+      "support_matched_by_class": {
+        "angry": 2,
+        "disgust": 3,
+        "fear": 0,
+        "happy": 0,
+        "neutral": 11,
+        "sad": 6,
+        "surprise": 2
+      },
+      "macro_f1_labels": [
+        "angry",
+        "disgust",
+        "fear",
+        "neutral",
+        "sad",
+        "surprise"
+      ],
+      "macro_f1_all7_matched": 0.6667,
+      "confusion_labels": [
+        "angry",
+        "disgust",
+        "fear",
+        "happy",
+        "neutral",
+        "sad",
+        "surprise"
+      ],
+      "confusion_matrix_matched": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "accuracy_matched": 0.9583,
+      "macro_f1_matched": 0.7778,
+      "detection_recall": 0.8889,
+      "false_positives": 0,
+      "false_positives_scope": "sampled frames with ground truth only",
+      "end_to_end_accuracy_sampled_gt": 0.8519,
+      "end_to_end_accuracy_all_gt": 0.8519,
+      "classification_errors": [
+        {
+          "video": "utemo_surprise_actor3_009.mp4",
+          "frame_id": 120,
+          "true": "surprise",
+          "pred": "fear"
+        }
+      ],
+      "per_video": {
+        "utemo_angry_actor7_001.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_angry_actor8_002.mp4": {
+          "gt": 3,
+          "matched": 1,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_disgust_actor4_003.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_disgust_actor9_004.mp4": {
+          "gt": 3,
+          "matched": 2,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_neutral_actor1_005.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_neutral_actor2_006.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_sad_actor2_008.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_sad_actor8_007.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        },
+        "utemo_surprise_actor3_009.mp4": {
+          "gt": 3,
+          "matched": 3,
+          "fp": 0,
+          "gt_not_on_sampled_frames": 0
+        }
+      }
+    }
+  },
+  "head_sha256": "679fc59b47503669e11958342e1b3a4d31e344ac845c2b77fc3782fbc353b4ab",
+  "pair_sha256": "8f3bff18af61ac63a50c1704ba8688e2b24fb37f3c034e26a299bb9155d80b14",
+  "max_feature_delta": 0.0,
+  "frames": 76,
+  "faces": 72,
+  "elapsed_replay_seconds": 13.646713800000725,
+  "changes": [
+    {
+      "video": "utemo_angry_actor8_002.mp4",
+      "timestamp_ms": 0,
+      "face_index": 0,
+      "before": "angry",
+      "after": "neutral"
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "timestamp_ms": 2536,
+      "face_index": 0,
+      "before": "angry",
+      "after": "neutral"
+    },
+    {
+      "video": "utemo_neutral_actor1_005.mp4",
+      "timestamp_ms": 3070,
+      "face_index": 0,
+      "before": "angry",
+      "after": "neutral"
+    }
+  ]
+}

@@ -23,6 +23,8 @@ def main():
     os.environ.pop('PYTHONUTF8', None)
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     if args.phase == 'tests':
         commands = [('versions', ['-c', 'import sys,locale; print(sys.version); print(locale.getencoding(),sys.flags.utf8_mode)']),
                     ('pip-check', ['-m', 'pip', 'check']), ('pip-freeze', ['-m', 'pip', 'freeze']),

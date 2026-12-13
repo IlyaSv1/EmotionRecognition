@@ -37,6 +37,8 @@ def _get_model():
         raise RuntimeError("MPS is unavailable on this machine.")
     if device != "cpu" and os.environ.get(V33_WEIGHTS_ENV):
         raise ValueError("V33/V35 GPU inference has not been validated; use EMOTION_DEVICE=cpu.")
+    if device != "cpu" and (AN36_HEAD_ENV in os.environ or AN36_PAIR_ENV in os.environ):
+        raise ValueError("AN36 GPU inference has not been validated; use EMOTION_DEVICE=cpu.")
     # Original weights contain CUDA storages. Loading through CPU also works
     # on MPS-only machines; the selected device is applied afterwards.
     model = EmotiEffLibRecognizer(
@@ -53,6 +55,8 @@ def _get_model():
 # Opt-in local experiment. No model files are distributed with the repository.
 V33_WEIGHTS_ENV = "EMOTION_ML_V33_WEIGHTS"
 V35_MODE_ENV = "EMOTION_ML_V35"
+AN36_HEAD_ENV = "EMOTION_ML_AN36_HEAD"
+AN36_PAIR_ENV = "EMOTION_ML_AN36_PAIR"
 V35_NEUTRAL_OFFSET = 0.375
 V33_HEAD_SHA256 = "5df377edda8c3056b225411261a7cbf601bc27e92c4e682b4dbdd26a893e84c2"
 V33_BACKBONE_SHA256 = "4f4d8eaa688c56f4d8585a9fe9cbd9a567ccec5b9182212f35a857647007d2b2"
@@ -147,6 +151,17 @@ def predict(faces_bgr: list[np.ndarray]) -> list[dict]:
     mode = os.environ.get(V35_MODE_ENV, "0")
     if mode not in ("0", "1"):
         raise ValueError("EMOTION_ML_V35 must be 0 or 1.")
+    an36_head = os.environ.get(AN36_HEAD_ENV)
+    an36_pair = os.environ.get(AN36_PAIR_ENV)
+    if an36_head is not None or an36_pair is not None:
+        if not an36_head or not an36_head.strip() or not an36_pair or not an36_pair.strip():
+            raise ValueError("AN36 requires both EMOTION_ML_AN36_HEAD and EMOTION_ML_AN36_PAIR.")
+        if candidate_path or mode == "1":
+            raise ValueError("AN36 cannot be combined with V33/V35.")
+        if os.environ.get("EMOTION_DEVICE", "cpu").strip().lower() != "cpu":
+            raise ValueError("AN36 requires EMOTION_DEVICE=cpu.")
+        from app.ml_an36 import predict_rgb
+        return predict_rgb(faces_rgb, str(Path(an36_head).resolve()), str(Path(an36_pair).resolve()))
     if mode == "1" and not candidate_path:
         raise ValueError("V35 requires EMOTION_ML_V33_WEIGHTS.")
     if candidate_path:

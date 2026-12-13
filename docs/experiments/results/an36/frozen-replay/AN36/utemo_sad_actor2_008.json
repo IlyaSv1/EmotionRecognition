@@ -1,0 +1,193 @@
+{
+  "job_id": "0d27a636-9bb2-4b1b-94bf-2f1ea53c6f5f",
+  "schema_version": "1.0",
+  "analysis_mode": "model",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "duration_ms": 5939
+  },
+  "analysis_fps": 2,
+  "frames": [
+    {
+      "timestamp_ms": 0,
+      "faces": [
+        {
+          "bbox": [
+            812,
+            289,
+            1124,
+            728
+          ],
+          "emotion": "sad",
+          "confidence": 0.972309947013855
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 534,
+      "faces": [
+        {
+          "bbox": [
+            811,
+            284,
+            1119,
+            727
+          ],
+          "emotion": "sad",
+          "confidence": 0.9802812933921814
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1068,
+      "faces": [
+        {
+          "bbox": [
+            800,
+            291,
+            1119,
+            731
+          ],
+          "emotion": "sad",
+          "confidence": 0.978239119052887
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1502,
+      "faces": [
+        {
+          "bbox": [
+            812,
+            282,
+            1130,
+            702
+          ],
+          "emotion": "sad",
+          "confidence": 0.9760947227478027
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2002,
+      "faces": [
+        {
+          "bbox": [
+            805,
+            287,
+            1120,
+            730
+          ],
+          "emotion": "sad",
+          "confidence": 0.7831161022186279
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 2536,
+      "faces": [
+        {
+          "bbox": [
+            826,
+            336,
+            1121,
+            739
+          ],
+          "emotion": "sad",
+          "confidence": 0.83787602186203
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 3070,
+      "faces": [
+        {
+          "bbox": [
+            806,
+            306,
+            1120,
+            737
+          ],
+          "emotion": "sad",
+          "confidence": 0.783316969871521
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 3504,
+      "faces": [
+        {
+          "bbox": [
+            807,
+            306,
+            1121,
+            763
+          ],
+          "emotion": "sad",
+          "confidence": 0.8032774329185486
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 4004,
+      "faces": [
+        {
+          "bbox": [
+            823,
+            303,
+            1154,
+            738
+          ],
+          "emotion": "sad",
+          "confidence": 0.7472259402275085
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 4538,
+      "faces": [
+        {
+          "bbox": [
+            820,
+            301,
+            1137,
+            735
+          ],
+          "emotion": "sad",
+          "confidence": 0.6878610253334045
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 5072,
+      "faces": [
+        {
+          "bbox": [
+            820,
+            295,
+            1148,
+            737
+          ],
+          "emotion": "sad",
+          "confidence": 0.8552859425544739
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 5506,
+      "faces": [
+        {
+          "bbox": [
+            812,
+            278,
+            1134,
+            717
+          ],
+          "emotion": "sad",
+          "confidence": 0.9108028411865234
+        }
+      ]
+    }
+  ]
+}

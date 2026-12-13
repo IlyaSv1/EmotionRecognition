@@ -1,0 +1,1891 @@
+{
+  "mode": "original",
+  "round": 2,
+  "position": 3,
+  "utc": "2026-12-11T17:39:56.666015+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "python": "3.13.1",
+    "logical_cpus": 16,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 8,
+    "torch_interop_threads": 8,
+    "opencv": "5.0.0",
+    "opencv_threads": 16,
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "device": "cpu"
+  },
+  "source": {
+    "git_head": "046a90843546ac9a03613847c5c70bba8a89b15a",
+    "ml": "0c52b2befb2c4f50989faf483eceb99be4f4f7fa8760b8a05ebb1154fd655d74",
+    "ml_an36": "f5b46d117efabbee70b0ad610ce865007ec2142a6c6064e58d1a24c0264ee987",
+    "video": "919748dc4503075105dafaa4a68bfc2c78651732b1d613c084667f8ec3a1295c",
+    "script": "5f45a6a22f8e8a5dcc9a4500514fbc719700c88b4cb59e1e7c08b009327f8a3d"
+  },
+  "input": {
+    "video_sha256": "e3ae937d4e249587b5cae7b5ae52097a2127686da7b2fa640bb26f72426afe7a",
+    "crop_sha256": "0ca03ded59a620971f917ce3a34bbf62e721d53e3934e2977d5be4b64d2e259c",
+    "locations": [
+      {
+        "timestamp_ms": 0,
+        "bbox": [
+          342,
+          278,
+          626,
+          644
+        ]
+      },
+      {
+        "timestamp_ms": 500,
+        "bbox": [
+          371,
+          290,
+          651,
+          648
+        ]
+      },
+      {
+        "timestamp_ms": 1001,
+        "bbox": [
+          369,
+          308,
+          632,
+          659
+        ]
+      },
+      {
+        "timestamp_ms": 1502,
+        "bbox": [
+          379,
+          304,
+          662,
+          662
+        ]
+      },
+      {
+        "timestamp_ms": 2002,
+        "bbox": [
+          385,
+          302,
+          666,
+          655
+        ]
+      },
+      {
+        "timestamp_ms": 2502,
+        "bbox": [
+          393,
+          308,
+          703,
+          666
+        ]
+      },
+      {
+        "timestamp_ms": 3003,
+        "bbox": [
+          398,
+          275,
+          685,
+          654
+        ]
+      },
+      {
+        "timestamp_ms": 3504,
+        "bbox": [
+          405,
+          280,
+          697,
+          652
+        ]
+      },
+      {
+        "timestamp_ms": 4004,
+        "bbox": [
+          390,
+          283,
+          687,
+          666
+        ]
+      },
+      {
+        "timestamp_ms": 4504,
+        "bbox": [
+          404,
+          263,
+          702,
+          649
+        ]
+      },
+      {
+        "timestamp_ms": 5005,
+        "bbox": [
+          427,
+          284,
+          726,
+          680
+        ]
+      },
+      {
+        "timestamp_ms": 5506,
+        "bbox": [
+          426,
+          287,
+          729,
+          679
+        ]
+      }
+    ],
+    "video_info": {
+      "width": 1080,
+      "height": 1920,
+      "duration_ms": 16099
+    },
+    "analysis_fps": 2
+  },
+  "weights": {
+    "v35": "5df377edda8c3056b225411261a7cbf601bc27e92c4e682b4dbdd26a893e84c2",
+    "head": "679fc59b47503669e11958342e1b3a4d31e344ac845c2b77fc3782fbc353b4ab",
+    "pair": "8f3bff18af61ac63a50c1704ba8688e2b24fb37f3c034e26a299bb9155d80b14",
+    "backbone": "4f4d8eaa688c56f4d8585a9fe9cbd9a567ccec5b9182212f35a857647007d2b2"
+  },
+  "protocol": {
+    "calls": 60,
+    "warmup": 5,
+    "batch_sizes": [
+      1,
+      4
+    ],
+    "p95": "nearest rank"
+  },
+  "cold": {
+    "setup_s": 3.4999975468963385e-06,
+    "setup_cpu_s": 0.0,
+    "first_predict_s": 0.7134420000074897,
+    "first_predict_cpu_s": 0.921875,
+    "combined_s": 0.7134455000050366
+  },
+  "ml": {
+    "1": {
+      "calls": 60,
+      "units_processed": 60,
+      "wall_seconds": 2.5093365999346133,
+      "cpu_seconds_python_process": 19.828125,
+      "mean_call_ms": 41.822276665576894,
+      "median_call_ms": 40.74994999973569,
+      "p95_call_ms_nearest_rank": 46.37609999917913,
+      "units_per_second": 23.910702136000186,
+      "cpu_percent_one_logical_core": 790.1739846506312,
+      "cpu_percent_of_logical_capacity": 49.38587404066445,
+      "process_lifetime_peak_rss_mib": 657.65625,
+      "wall_samples_seconds": [
+        0.04135259999020491,
+        0.03914199999417178,
+        0.04160319999209605,
+        0.0451759999996284,
+        0.04487699999299366,
+        0.04466349999711383,
+        0.039591299995663576,
+        0.04133459999866318,
+        0.043971099992631935,
+        0.039900200004922226,
+        0.040132800000719726,
+        0.039148600000771694,
+        0.04465150000760332,
+        0.04461890000675339,
+        0.0394081999984337,
+        0.0407751000020653,
+        0.04538330000650603,
+        0.04054289999476168,
+        0.0375204999872949,
+        0.040493200009223074,
+        0.043541200007894076,
+        0.04065399999672081,
+        0.04637609999917913,
+        0.0398228999983985,
+        0.0439224000001559,
+        0.04987630000687204,
+        0.04757650000101421,
+        0.042702899998403154,
+        0.04169199999887496,
+        0.04398259999288712,
+        0.04567089999909513,
+        0.049134499990032054,
+        0.04466480000701267,
+        0.04434029999538325,
+        0.039320500000030734,
+        0.03949270000157412,
+        0.04072479999740608,
+        0.039573900008690543,
+        0.0401650999992853,
+        0.04530179999710526,
+        0.04028249999100808,
+        0.041594399997848086,
+        0.03983179999340791,
+        0.038008300005458295,
+        0.03961540000454988,
+        0.04008199999225326,
+        0.040164799997000955,
+        0.038458600000012666,
+        0.040060300001641735,
+        0.046165499996277504,
+        0.03895909999846481,
+        0.04103870000108145,
+        0.037283300000126474,
+        0.041091599996434525,
+        0.043486599999596365,
+        0.04421609999553766,
+        0.03892449999693781,
+        0.038981100005912594,
+        0.03848279999510851,
+        0.03978649999771733
+      ],
+      "cpu_samples_seconds": [
+        0.28125,
+        0.359375,
+        0.25,
+        0.375,
+        0.375,
+        0.375,
+        0.296875,
+        0.328125,
+        0.375,
+        0.3125,
+        0.3125,
+        0.375,
+        0.265625,
+        0.359375,
+        0.375,
+        0.28125,
+        0.328125,
+        0.359375,
+        0.25,
+        0.375,
+        0.375,
+        0.25,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.25,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.234375,
+        0.359375,
+        0.34375,
+        0.265625,
+        0.359375,
+        0.375,
+        0.25,
+        0.375,
+        0.25,
+        0.375,
+        0.25,
+        0.375,
+        0.203125,
+        0.375,
+        0.328125,
+        0.328125,
+        0.34375,
+        0.375,
+        0.21875,
+        0.375,
+        0.25,
+        0.375,
+        0.359375,
+        0.25,
+        0.375,
+        0.25
+      ]
+    },
+    "4": {
+      "calls": 60,
+      "units_processed": 240,
+      "wall_seconds": 9.300423799955752,
+      "cpu_seconds_python_process": 73.875,
+      "mean_call_ms": 155.00706333259586,
+      "median_call_ms": 153.34585000528023,
+      "p95_call_ms_nearest_rank": 166.1238999950001,
+      "units_per_second": 25.80527566938851,
+      "cpu_percent_one_logical_core": 794.3186416983651,
+      "cpu_percent_of_logical_capacity": 49.64491510614782,
+      "process_lifetime_peak_rss_mib": 657.65625,
+      "wall_samples_seconds": [
+        0.1615462000045227,
+        0.19021800000336953,
+        0.18042679999780376,
+        0.16121799999382347,
+        0.17620240000542253,
+        0.1600136999913957,
+        0.15069429999857675,
+        0.14989069999137428,
+        0.14951550000114366,
+        0.1593960999889532,
+        0.14988010001252405,
+        0.14375099999597296,
+        0.16067610000027344,
+        0.1463371999998344,
+        0.15558049999526702,
+        0.13958410000486765,
+        0.14553529999102466,
+        0.1609426000068197,
+        0.1518380000052275,
+        0.15800490000401624,
+        0.15323050000006333,
+        0.1661238999950001,
+        0.14953229999809992,
+        0.1582565999997314,
+        0.15034619999642018,
+        0.15842959999281447,
+        0.15263289998983964,
+        0.15054679999593645,
+        0.16303599999810103,
+        0.15082869998877868,
+        0.15346120001049712,
+        0.1453194999921834,
+        0.15116150000540074,
+        0.1546152999944752,
+        0.14957439999852795,
+        0.14548709998780396,
+        0.1601964000001317,
+        0.1525169999949867,
+        0.142841100008809,
+        0.16203300000051968,
+        0.15197630001057405,
+        0.14435810000577476,
+        0.16271210000559222,
+        0.15672070000437088,
+        0.1581648999999743,
+        0.14708779999637045,
+        0.15843780001159757,
+        0.15905669999483507,
+        0.16280059999553487,
+        0.14088739998987876,
+        0.1437151999998605,
+        0.15540869999676943,
+        0.14980599998671096,
+        0.1465065000083996,
+        0.15807889999996405,
+        0.15991469999426045,
+        0.16284520000044722,
+        0.14912360000016633,
+        0.1593532000115374,
+        0.152047900002799
+      ],
+      "cpu_samples_seconds": [
+        1.375,
+        1.46875,
+        1.390625,
+        1.328125,
+        1.359375,
+        1.234375,
+        1.234375,
+        1.25,
+        1.09375,
+        1.25,
+        1.25,
+        1.109375,
+        1.234375,
+        1.234375,
+        1.25,
+        1.109375,
+        1.125,
+        1.25,
+        1.25,
+        1.25,
+        1.25,
+        1.375,
+        1.078125,
+        1.234375,
+        1.234375,
+        1.25,
+        1.25,
+        1.125,
+        1.359375,
+        1.234375,
+        1.125,
+        1.234375,
+        1.109375,
+        1.25,
+        1.234375,
+        1.09375,
+        1.25,
+        1.21875,
+        1.078125,
+        1.375,
+        1.125,
+        1.296875,
+        1.234375,
+        1.25,
+        1.234375,
+        1.25,
+        1.234375,
+        1.25,
+        1.25,
+        1.125,
+        1.25,
+        1.203125,
+        1.046875,
+        1.21875,
+        1.28125,
+        1.234375,
+        1.25,
+        1.234375,
+        1.25,
+        1.25
+      ]
+    }
+  },
+  "predictions": {
+    "1": [
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.38117849826812744
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.32400816679000854
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.689035952091217
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7003618478775024
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267754077911377
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.6944599151611328
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5104843974113464
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.35669901967048645
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017154693603516
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5096165537834167
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.3624035120010376
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.38117849826812744
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.32400816679000854
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.689035952091217
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7003618478775024
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267754077911377
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.6944599151611328
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5104843974113464
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.35669901967048645
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017154693603516
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5096165537834167
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.3624035120010376
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.38117849826812744
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.32400816679000854
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.689035952091217
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7003618478775024
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267754077911377
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.6944599151611328
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5104843974113464
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.35669901967048645
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017154693603516
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5096165537834167
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.3624035120010376
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.38117849826812744
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.32400816679000854
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.689035952091217
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7003618478775024
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267754077911377
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.6944599151611328
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5104843974113464
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.35669901967048645
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017154693603516
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5096165537834167
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.3624035120010376
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.38117849826812744
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.32400816679000854
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.689035952091217
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7003618478775024
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267754077911377
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.6944599151611328
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5104843974113464
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.35669901967048645
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017154693603516
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.5096165537834167
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.3624035120010376
+        }
+      ],
+      [
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ]
+    ],
+    "4": [
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.381178617477417
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.3240082859992981
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6890358328819275
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.7003619074821472
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7267753481864929
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.6944603323936462
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.510484516620636
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.35669922828674316
+        }
+      ],
+      [
+        {
+          "emotion": "sad",
+          "confidence": 0.7017155885696411
+        },
+        {
+          "emotion": "sad",
+          "confidence": 0.5096161961555481
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.36240339279174805
+        },
+        {
+          "emotion": "angry",
+          "confidence": 0.46362876892089844
+        }
+      ]
+    ]
+  }
+}

@@ -231,6 +231,8 @@ def main():
     os.environ['XDG_CACHE_HOME'] = str(ROOT / '.cache')
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     parser = argparse.ArgumentParser()
     parser.add_argument('check', choices=['quality', 'faults', 'file', 'rtsp'])
     parser.add_argument('--output', type=Path, required=True)

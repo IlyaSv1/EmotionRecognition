@@ -1,0 +1,508 @@
+{
+  "policy": {
+    "ridge": 1.0,
+    "bias_ridge": 0.1,
+    "maxiter": 300,
+    "folds": 5,
+    "domain_weights": {
+      "KDEF": 1.0,
+      "UTeMo": 0.15,
+      "CREMA": 0.35
+    },
+    "route": "top two exactly pair; retain pair probability mass and all other scores; reject changes to a third class",
+    "fit_domains": {
+      "AN": [
+        "KDEF",
+        "UTeMo",
+        "CREMA"
+      ],
+      "FS": [
+        "KDEF"
+      ]
+    }
+  },
+  "base_head_sha256": "679fc59b47503669e11958342e1b3a4d31e344ac845c2b77fc3782fbc353b4ab",
+  "candidate_sha256": "8f3bff18af61ac63a50c1704ba8688e2b24fb37f3c034e26a299bb9155d80b14",
+  "fits": {
+    "AN": {
+      "n": 350,
+      "classes": {
+        "angry": 166,
+        "neutral": 184
+      },
+      "domains": {
+        "CREMA": 11,
+        "KDEF": 320,
+        "UTeMo": 19
+      },
+      "actors": 43,
+      "loss_before": 0.20611069608943364,
+      "loss_after": 0.09088733992853537,
+      "iterations": 20
+    },
+    "FS": {
+      "n": 320,
+      "classes": {
+        "fear": 160,
+        "surprise": 160
+      },
+      "domains": {
+        "KDEF": 320
+      },
+      "actors": 28,
+      "loss_before": 0.2034716620258457,
+      "loss_after": 0.12231965571605778,
+      "iterations": 21
+    }
+  },
+  "folds": [
+    {
+      "AN": {
+        "n": 276,
+        "classes": {
+          "angry": 135,
+          "neutral": 141
+        },
+        "domains": {
+          "CREMA": 8,
+          "KDEF": 260,
+          "UTeMo": 8
+        },
+        "actors": 33,
+        "loss_before": 0.2262860460879984,
+        "loss_after": 0.09356245136027194,
+        "iterations": 23
+      },
+      "FS": {
+        "n": 260,
+        "classes": {
+          "fear": 130,
+          "surprise": 130
+        },
+        "domains": {
+          "KDEF": 260
+        },
+        "actors": 23,
+        "loss_before": 0.19239098757140582,
+        "loss_after": 0.10802702006862132,
+        "iterations": 21
+      }
+    },
+    {
+      "AN": {
+        "n": 282,
+        "classes": {
+          "angry": 132,
+          "neutral": 150
+        },
+        "domains": {
+          "CREMA": 11,
+          "KDEF": 252,
+          "UTeMo": 19
+        },
+        "actors": 37,
+        "loss_before": 0.1821719298086366,
+        "loss_after": 0.07424230529998917,
+        "iterations": 20
+      },
+      "FS": {
+        "n": 252,
+        "classes": {
+          "fear": 126,
+          "surprise": 126
+        },
+        "domains": {
+          "KDEF": 252
+        },
+        "actors": 22,
+        "loss_before": 0.1753251577112835,
+        "loss_after": 0.08856355925893043,
+        "iterations": 21
+      }
+    },
+    {
+      "AN": {
+        "n": 282,
+        "classes": {
+          "angry": 132,
+          "neutral": 150
+        },
+        "domains": {
+          "CREMA": 11,
+          "KDEF": 252,
+          "UTeMo": 19
+        },
+        "actors": 37,
+        "loss_before": 0.20325526059901003,
+        "loss_after": 0.08718052384349577,
+        "iterations": 20
+      },
+      "FS": {
+        "n": 252,
+        "classes": {
+          "fear": 126,
+          "surprise": 126
+        },
+        "domains": {
+          "KDEF": 252
+        },
+        "actors": 22,
+        "loss_before": 0.22922727617770383,
+        "loss_after": 0.13186893094621804,
+        "iterations": 22
+      }
+    },
+    {
+      "AN": {
+        "n": 284,
+        "classes": {
+          "angry": 133,
+          "neutral": 151
+        },
+        "domains": {
+          "CREMA": 11,
+          "KDEF": 254,
+          "UTeMo": 19
+        },
+        "actors": 37,
+        "loss_before": 0.21776178621597245,
+        "loss_after": 0.09469568527521095,
+        "iterations": 22
+      },
+      "FS": {
+        "n": 254,
+        "classes": {
+          "fear": 127,
+          "surprise": 127
+        },
+        "domains": {
+          "KDEF": 254
+        },
+        "actors": 22,
+        "loss_before": 0.22739932240207358,
+        "loss_after": 0.13182752398110892,
+        "iterations": 23
+      }
+    },
+    {
+      "AN": {
+        "n": 276,
+        "classes": {
+          "angry": 132,
+          "neutral": 144
+        },
+        "domains": {
+          "CREMA": 3,
+          "KDEF": 262,
+          "UTeMo": 11
+        },
+        "actors": 28,
+        "loss_before": 0.21844639387742695,
+        "loss_after": 0.07833654639860492,
+        "iterations": 19
+      },
+      "FS": {
+        "n": 262,
+        "classes": {
+          "fear": 131,
+          "surprise": 131
+        },
+        "domains": {
+          "KDEF": 262
+        },
+        "actors": 23,
+        "loss_before": 0.19395194758039314,
+        "loss_after": 0.11691239153864137,
+        "iterations": 21
+      }
+    }
+  ],
+  "oof": {
+    "AN": {
+      "n": 1169,
+      "correct": 1031,
+      "accuracy": 0.8819503849443969,
+      "macro_f1_present": 0.8807016793948315,
+      "confusion": [
+        [
+          144,
+          6,
+          5,
+          0,
+          10,
+          1,
+          0
+        ],
+        [
+          8,
+          139,
+          2,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          4,
+          6,
+          129,
+          1,
+          2,
+          11,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          168,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          4,
+          0,
+          170,
+          4,
+          0
+        ],
+        [
+          3,
+          14,
+          2,
+          0,
+          9,
+          133,
+          4
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          4,
+          0,
+          148
+        ]
+      ],
+      "recall": {
+        "angry": 0.8674698795180723,
+        "disgust": 0.8633540372670807,
+        "fear": 0.7818181818181819,
+        "happy": 1.0,
+        "neutral": 0.9239130434782609,
+        "sad": 0.806060606060606,
+        "surprise": 0.925
+      },
+      "support": {
+        "angry": 166,
+        "disgust": 161,
+        "fear": 165,
+        "happy": 168,
+        "neutral": 184,
+        "sad": 165,
+        "surprise": 160
+      },
+      "neutral_to_sad": 4,
+      "sad_to_neutral": 9,
+      "angry_to_disgust": 6,
+      "fixed": 6,
+      "lost": 2,
+      "changed": 9
+    },
+    "FS": {
+      "n": 1169,
+      "correct": 1027,
+      "accuracy": 0.8785286569717707,
+      "macro_f1_present": 0.8774467511570826,
+      "confusion": [
+        [
+          141,
+          6,
+          5,
+          0,
+          13,
+          1,
+          0
+        ],
+        [
+          7,
+          139,
+          2,
+          0,
+          1,
+          12,
+          0
+        ],
+        [
+          4,
+          6,
+          129,
+          1,
+          2,
+          11,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          168,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          3,
+          0,
+          169,
+          4,
+          1
+        ],
+        [
+          3,
+          14,
+          2,
+          0,
+          9,
+          133,
+          4
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          4,
+          0,
+          148
+        ]
+      ],
+      "recall": {
+        "angry": 0.8493975903614458,
+        "disgust": 0.8633540372670807,
+        "fear": 0.7818181818181819,
+        "happy": 1.0,
+        "neutral": 0.9184782608695652,
+        "sad": 0.806060606060606,
+        "surprise": 0.925
+      },
+      "support": {
+        "angry": 166,
+        "disgust": 161,
+        "fear": 165,
+        "happy": 168,
+        "neutral": 184,
+        "sad": 165,
+        "surprise": 160
+      },
+      "neutral_to_sad": 4,
+      "sad_to_neutral": 9,
+      "angry_to_disgust": 6,
+      "fixed": 2,
+      "lost": 2,
+      "changed": 5
+    },
+    "AN_FS": {
+      "n": 1169,
+      "correct": 1031,
+      "accuracy": 0.8819503849443969,
+      "macro_f1_present": 0.8806775237689719,
+      "confusion": [
+        [
+          144,
+          6,
+          5,
+          0,
+          10,
+          1,
+          0
+        ],
+        [
+          8,
+          139,
+          2,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          4,
+          6,
+          129,
+          1,
+          2,
+          11,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          168,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          3,
+          0,
+          170,
+          4,
+          1
+        ],
+        [
+          3,
+          14,
+          2,
+          0,
+          9,
+          133,
+          4
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          4,
+          0,
+          148
+        ]
+      ],
+      "recall": {
+        "angry": 0.8674698795180723,
+        "disgust": 0.8633540372670807,
+        "fear": 0.7818181818181819,
+        "happy": 1.0,
+        "neutral": 0.9239130434782609,
+        "sad": 0.806060606060606,
+        "surprise": 0.925
+      },
+      "support": {
+        "angry": 166,
+        "disgust": 161,
+        "fear": 165,
+        "happy": 168,
+        "neutral": 184,
+        "sad": 165,
+        "surprise": 160
+      },
+      "neutral_to_sad": 4,
+      "sad_to_neutral": 9,
+      "angry_to_disgust": 6,
+      "fixed": 8,
+      "lost": 4,
+      "changed": 14
+    }
+  },
+  "scope": "New update uses TRAIN only. UTeMo benchmark actor IDs excluded from new fit; frozen base previously trained. FS KDEF only. Prior DEV and app are reused."
+}

@@ -1,0 +1,43 @@
+{
+  "video": "utemo_sad_actor8_007.mp4",
+  "annotator": "SuvorovOleg19",
+  "annotated_at": "2026-11-18",
+  "fps": null,
+  "frame_sampling": "start / peak / end",
+  "faces": [
+    {
+      "frame_id": 16,
+      "timestamp_ms": null,
+      "bbox": [
+        793,
+        362,
+        1143,
+        785
+      ],
+      "emotion": "sad"
+    },
+    {
+      "frame_id": 120,
+      "timestamp_ms": null,
+      "bbox": [
+        784,
+        384,
+        1142,
+        796
+      ],
+      "emotion": "sad"
+    },
+    {
+      "frame_id": 136,
+      "timestamp_ms": null,
+      "bbox": [
+        787,
+        360,
+        1140,
+        819
+      ],
+      "emotion": "sad"
+    }
+  ],
+  "ambiguous": []
+}
