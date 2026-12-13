@@ -5,6 +5,10 @@
   const listError = document.querySelector('#stream-list-error');
   const formError = document.querySelector('#stream-form-error');
   const template = document.querySelector('#stream-card');
+  const formSuccess = document.querySelector('#stream-form-success');
+  const submitButton = document.querySelector('#stream-submit');
+  const bulk = document.querySelector('#stream-bulk');
+  const actionLabels = {start: 'Запустить', stop: 'Остановить', delete: 'Удалить'};
   const cards = new Map();
   const previewRetryDelay = 2000;
   const states = {
@@ -20,6 +24,7 @@
   let refreshPending = false;
   let generation = 0;
   let timer;
+  let bulkBusy = false;
 
   function message(element, value) {
     element.textContent = value;
@@ -146,6 +151,7 @@
   }
 
   async function act(card, action) {
+    if (action === 'delete' && !confirm(`Удалить источник «${card.source.name}»?`)) return;
     const id = card.source.source_id;
     card.busy = true;
     card.actionError = '';
@@ -194,7 +200,35 @@
       }
       if (!card.busy) draw(card, source);
     }
-    message(empty, sources.length ? '' : 'Добавленных источников пока нет.');
+    message(empty, sources.length ? '' : 'Источников пока нет. Добавьте MP4-файл или RTSP-камеру в форме выше.');
+    bulk.hidden = !sources.length;
+    updateBulk();
+  }
+
+  function updateBulk() {
+    for (const button of bulk.querySelectorAll('button')) {
+      const action = button.dataset.bulk;
+      button.disabled = bulkBusy || ![...cards.values()].some(
+        (card) => !card.busy && allowedActions[card.source.state]?.includes(action));
+    }
+  }
+
+  async function actAll(action) {
+    bulkBusy = true;
+    updateBulk();
+    const targets = [...cards.values()].filter(
+      (card) => !card.busy && allowedActions[card.source.state]?.includes(action));
+    for (const card of targets) {
+      if (cards.has(card.source.source_id)) await act(card, action);
+    }
+    bulkBusy = false;
+    updateBulk();
+    message(listError, targets.some((card) => card.actionError)
+      ? `Не для всех источников удалось выполнить «${actionLabels[action]}». Подробности — на карточках.` : '');
+  }
+
+  for (const button of bulk.querySelectorAll('button')) {
+    button.addEventListener('click', () => actAll(button.dataset.bulk));
   }
 
   async function refresh() {
@@ -249,7 +283,9 @@
       return;
     }
     submit.disabled = true;
+    submitButton.textContent = payload.kind === 'video' ? 'Загружаем файл…' : 'Добавляем…';
     message(formError, '');
+    message(formSuccess, '');
     try {
       if (payload.kind === 'video') {
         const upload = new FormData();
@@ -262,12 +298,14 @@
       await request('/api/sources', json('POST', payload));
       form.reset();
       updateInput();
+      message(formSuccess, `Источник «${payload.name}» добавлен. Нажмите «Запустить» на его карточке.`);
       generation++;
       refresh();
     } catch (error) {
       message(formError, error.message);
     } finally {
       submit.disabled = false;
+      submitButton.textContent = 'Добавить источник';
     }
   });
 

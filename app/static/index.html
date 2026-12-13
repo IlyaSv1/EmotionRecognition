@@ -12,7 +12,7 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Считываем эмоции.</h1>
-      <p class="hero-copy">Программный комплекс для распознавания эмоций человека в режиме реального времени на основе анализа видеопотока и/или аудиопотока — данных с видеокамер.</p>
+      <p class="hero-copy">Программный комплекс для распознавания эмоций человека в режиме реального времени на основе анализа видеопотока — данных с видеокамер.</p>
       <p><a class="text-button" href="#streams">Перейти к потоковым источникам ↓</a></p>
       <div class="hero-meta" aria-label="Особенности системы">
         <details class="emotion-details">
@@ -54,16 +54,7 @@
           <button class="text-button is-hidden" id="replace-button" type="button">Заменить файл</button>
         </div>
 
-        <div class="media-switch" role="group" aria-label="Тип медиаконтента">
-          <button class="media-option active" type="button" data-mode="video" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h7A2.5 2.5 0 0 1 16 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="m16 10 4-2v8l-4-2"/></svg>
-            Видео
-          </button>
-          <button class="media-option" type="button" data-mode="audio" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
-            Аудио / музыка
-          </button>
-        </div>
+        <p class="panel-hint">Загрузите видео, нажмите «Начать анализ» и дождитесь результата справа.</p>
 
         <input type="file" id="file-input" accept="video/mp4,.mp4" hidden>
         <button class="dropzone" id="dropzone" type="button">
@@ -79,10 +70,6 @@
         <div class="file-card is-hidden" id="file-card">
           <div class="file-preview">
             <video id="source-preview" muted playsinline></video>
-            <div class="audio-visual is-hidden" id="audio-visual" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <audio class="is-hidden" id="source-audio" controls preload="metadata"></audio>
             <span class="video-badge" id="format-badge">MP4</span>
           </div>
           <div class="file-info">
@@ -101,6 +88,7 @@
           <span>Начать анализ</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
         </button>
+        <p class="panel-hint" id="analyze-hint">Сначала выберите видео в формате MP4.</p>
       </div>
 
       <div class="flow-line" aria-hidden="true">
@@ -169,15 +157,25 @@
 
     <section class="panel stream-panel" id="streams" aria-labelledby="stream-heading">
       <h2 id="stream-heading">Потоковые источники</h2>
+      <ol class="panel-hint stream-steps">
+        <li>Добавьте источник: MP4-файл или RTSP-камеру.</li>
+        <li>Нажмите «Запустить» на карточке или «Запустить все».</li>
+        <li>Следите за эмоциями на последнем кадре.</li>
+      </ol>
       <form id="stream-form" class="stream-form" method="post">
-        <label>Название <input name="name" maxlength="100" required></label>
+        <label>Название <input name="name" maxlength="100" required placeholder="Например, Камера 1"></label>
         <label>Тип источника
           <select name="kind"><option value="video">Видео MP4</option><option value="rtsp">Камера RTSP</option></select>
         </label>
-        <label id="stream-file">Файл MP4 <input name="file" type="file" accept="video/mp4,.mp4" required></label>
-        <label id="stream-url" hidden>Адрес RTSP <input name="url" type="password" autocomplete="off" disabled></label>
-        <button class="secondary-button" type="submit">Добавить источник</button>
+        <label id="stream-file">Файл MP4 (до 100 МиБ) <input name="file" type="file" accept="video/mp4,.mp4" required></label>
+        <label id="stream-url" hidden>Адрес RTSP <input name="url" type="password" autocomplete="off" disabled placeholder="rtsp://…"></label>
+        <button class="secondary-button" id="stream-submit" type="submit">Добавить источник</button>
       </form>
+      <div class="stream-bulk" id="stream-bulk" hidden>
+        <button class="secondary-button" data-bulk="start" type="button">Запустить все</button>
+        <button class="secondary-button" data-bulk="stop" type="button">Остановить все</button>
+      </div>
+      <p class="stream-success" id="stream-form-success" role="status" hidden></p>
       <p class="stream-error" id="stream-form-error" role="alert" hidden></p>
       <p class="stream-error" id="stream-list-error" role="status" hidden></p>
       <p id="stream-empty" role="status">Загружаем список источников…</p>
