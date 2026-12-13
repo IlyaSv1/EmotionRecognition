@@ -94,6 +94,8 @@ def main():
         parser.error('V35 requires --weights pointing to the verified classifier')
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     if args.mode == 'v35':
         os.environ['EMOTION_ML_V33_WEIGHTS'] = str(args.weights.resolve())
         os.environ['EMOTION_ML_V35'] = '1'

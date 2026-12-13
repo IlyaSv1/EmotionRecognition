@@ -1,0 +1,43 @@
+{
+  "video": "utemo_surprise_actor3_009.mp4",
+  "annotator": "SuvorovOleg19",
+  "annotated_at": "2026-11-18",
+  "fps": null,
+  "frame_sampling": "start / peak / end",
+  "faces": [
+    {
+      "frame_id": 0,
+      "timestamp_ms": null,
+      "bbox": [
+        831,
+        270,
+        1132,
+        661
+      ],
+      "emotion": "neutral"
+    },
+    {
+      "frame_id": 60,
+      "timestamp_ms": null,
+      "bbox": [
+        835,
+        280,
+        1128,
+        669
+      ],
+      "emotion": "surprise"
+    },
+    {
+      "frame_id": 120,
+      "timestamp_ms": null,
+      "bbox": [
+        827,
+        307,
+        1137,
+        690
+      ],
+      "emotion": "surprise"
+    }
+  ],
+  "ambiguous": []
+}

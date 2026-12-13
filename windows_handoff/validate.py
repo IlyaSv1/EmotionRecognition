@@ -304,6 +304,8 @@ def main():
     os.environ.setdefault('EMOTION_TORCH_THREADS', '1')
     os.environ.pop('EMOTION_ML_V33_WEIGHTS', None)
     os.environ.pop('EMOTION_ML_V35', None)
+    os.environ.pop('EMOTION_ML_AN36_HEAD', None)
+    os.environ.pop('EMOTION_ML_AN36_PAIR', None)
     os.environ['TORCH_HOME'] = str(ROOT / '.cache/torch')
     os.environ['XDG_CACHE_HOME'] = str(ROOT / '.cache')
     parser = argparse.ArgumentParser(description=__doc__)

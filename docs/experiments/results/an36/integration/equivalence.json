@@ -1,0 +1,96 @@
+{
+  "videos": 9,
+  "reference_frames": 76,
+  "actual_frames": 76,
+  "reference_faces": 72,
+  "actual_faces": 72,
+  "matched_faces": 72,
+  "same_classes": 72,
+  "max_abs_confidence_delta": 2.980232238769531e-07,
+  "confidence_atol": 1e-05,
+  "differences": [],
+  "per_video": [
+    {
+      "video": "utemo_angry_actor7_001.json",
+      "reference_faces": 7,
+      "actual_faces": 7,
+      "matched_faces": 7,
+      "same_classes": 7,
+      "max_abs_confidence_delta": 1.1920928955078125e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_angry_actor8_002.json",
+      "reference_faces": 5,
+      "actual_faces": 5,
+      "matched_faces": 5,
+      "same_classes": 5,
+      "max_abs_confidence_delta": 2.682209014892578e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_disgust_actor4_003.json",
+      "reference_faces": 7,
+      "actual_faces": 7,
+      "matched_faces": 7,
+      "same_classes": 7,
+      "max_abs_confidence_delta": 1.7881393432617188e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_disgust_actor9_004.json",
+      "reference_faces": 7,
+      "actual_faces": 7,
+      "matched_faces": 7,
+      "same_classes": 7,
+      "max_abs_confidence_delta": 2.086162567138672e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_neutral_actor1_005.json",
+      "reference_faces": 8,
+      "actual_faces": 8,
+      "matched_faces": 8,
+      "same_classes": 8,
+      "max_abs_confidence_delta": 1.7881393432617188e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_neutral_actor2_006.json",
+      "reference_faces": 7,
+      "actual_faces": 7,
+      "matched_faces": 7,
+      "same_classes": 7,
+      "max_abs_confidence_delta": 1.1920928955078125e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_sad_actor2_008.json",
+      "reference_faces": 12,
+      "actual_faces": 12,
+      "matched_faces": 12,
+      "same_classes": 12,
+      "max_abs_confidence_delta": 1.1920928955078125e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_sad_actor8_007.json",
+      "reference_faces": 10,
+      "actual_faces": 10,
+      "matched_faces": 10,
+      "same_classes": 10,
+      "max_abs_confidence_delta": 2.980232238769531e-07,
+      "differences": 0
+    },
+    {
+      "video": "utemo_surprise_actor3_009.json",
+      "reference_faces": 9,
+      "actual_faces": 9,
+      "matched_faces": 9,
+      "same_classes": 9,
+      "max_abs_confidence_delta": 1.7881393432617188e-07,
+      "differences": 0
+    }
+  ],
+  "pass": true
+}
